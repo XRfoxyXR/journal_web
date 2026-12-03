@@ -143,7 +143,7 @@ async def admin(request: Request):
 
     return templates.TemplateResponse(
         request=request,
-        name="admin/index.html",
+        name="admin/admin.html",
         context={
             "user": user,
             "is_admin": True
