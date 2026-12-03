@@ -1,0 +1,271 @@
+/* ========================================
+   Страница ошибки
+======================================== */
+
+.error-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--background);
+}
+
+
+/* ========================================
+   Верхняя панель
+======================================== */
+
+.error-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 24px 32px;
+}
+
+
+/* ========================================
+   Основная область
+======================================== */
+
+.error-main {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px 24px;
+}
+
+.error-content {
+    width: 100%;
+    max-width: 560px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   Логотип Journal
+======================================== */
+
+.error-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.error-brand img {
+    width: 64px;
+    height: 64px;
+
+    object-fit: contain;
+}
+
+.error-brand span {
+    color: var(--text);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -0.8px;
+}
+
+
+/* ========================================
+   Код ошибки
+======================================== */
+
+.error-code {
+    color: var(--accent);
+
+    font-size: clamp(100px, 16vw, 180px);
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -8px;
+
+    user-select: none;
+}
+
+.error-status {
+    margin-top: 12px;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   Описание ошибки
+======================================== */
+
+.error-content h1 {
+    margin: 30px 0 12px;
+
+    color: var(--text);
+
+    font-size: 32px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+.error-description {
+    max-width: 420px;
+
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   Кнопки навигации
+======================================== */
+
+.error-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 32px;
+}
+
+.error-actions .button {
+    min-height: 44px;
+
+    padding: 10px 20px;
+}
+
+.error-actions .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Основной бренд XR
+======================================== */
+
+.error-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 24px 20px 30px;
+
+    text-align: center;
+}
+
+.error-footer span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.error-footer img {
+    width: 90px;
+    height: 52px;
+
+    object-fit: contain;
+}
+
+.error-footer-link {
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    transition: color var(--transition);
+}
+
+.error-footer-link:hover {
+    color: var(--accent);
+}
+
+
+/* ========================================
+   Мобильные устройства
+======================================== */
+
+@media (max-width: 480px) {
+
+    .error-topbar {
+        padding: 16px;
+    }
+
+    .error-main {
+        padding: 24px 20px;
+    }
+
+    .error-brand {
+        margin-bottom: 24px;
+    }
+
+    .error-brand img {
+        width: 54px;
+        height: 54px;
+    }
+
+    .error-brand span {
+        font-size: 26px;
+    }
+
+    .error-code {
+        letter-spacing: -4px;
+    }
+
+    .error-status {
+        font-size: 11px;
+    }
+
+    .error-content h1 {
+        margin-top: 24px;
+
+        font-size: 25px;
+    }
+
+    .error-description {
+        font-size: 14px;
+    }
+
+    .error-actions {
+        width: 100%;
+
+        flex-direction: column;
+
+        margin-top: 24px;
+    }
+
+    .error-actions .button {
+        width: 100%;
+    }
+
+    .error-footer {
+        padding: 20px;
+    }
+}

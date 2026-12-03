@@ -1,0 +1,808 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Journal{% endblock %}
+
+{% block breadcrumb %}Главная{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/index.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Главная</h1>
+            <p>Обзор учебной деятельности</p>
+        </div>
+
+        <form class="page-actions" id="dashboard-filter-form" method="get" action="/">
+
+            <select class="form-control dashboard-filter"
+                    id="year-filter"
+                    name="years_id"
+                    aria-label="Учебный год">
+
+                <option value="">
+                    Все учебные годы
+                </option>
+
+                {% for year_id, year_name in years %}
+                    <option value="{{ year_id }}"{% if year_id == selected_year %} selected{% endif %}>
+                        {{ year_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit"
+                    class="icon-button"
+                    id="dashboard-refresh"
+                    title="Обновить статистику"
+                    aria-label="Обновить статистику">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 7v5h-5"/>
+                    <path d="M4 17v-5h5"/>
+                    <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                    <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                </svg>
+
+            </button>
+
+        </form>
+
+    </header>
+
+
+    <!-- Приветствие пользователя -->
+
+    <section class="dashboard-welcome card">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                Рабочее пространство
+            </span>
+
+            <h2>Добро пожаловать!</h2>
+
+            <p class="welcome-username">
+                {{ user.name }}
+            </p>
+
+            <div class="welcome-roles">
+
+                {% set role_names = {
+                    'admin': 'Администратор',
+                    'teacher': 'Преподаватель',
+                    'assistant': 'Ассистент',
+                    'group': 'Групповой аккаунт'
+                } %}
+
+                {% for role in user.roles %}
+
+                    <span class="dashboard-role">
+                        {{ role_names.get(role, role) }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <img src="/file/logo.png"
+             class="welcome-logo"
+             alt=""
+             aria-hidden="true">
+
+    </section>
+
+
+    <!-- Ошибка загрузки статистики -->
+
+    <div class="dashboard-error"
+         id="dashboard-error"
+         role="alert"
+         {% if not dashboard_error %}hidden{% endif %}>
+
+        {{ dashboard_error or "" }}
+
+    </div>
+
+
+    <!-- Общая статистика -->
+
+    <section class="dashboard-section"
+             id="dashboard-statistics"
+             aria-busy="false">
+
+        <div class="section-header">
+
+            <h2>Общая статистика</h2>
+
+            <span class="section-description"
+                  id="dashboard-update-time"
+                  data-updated-at="{{ updated_at or '' }}">
+                {{ 'Данные обновлены' if updated_at else 'Данные недоступны' }}
+            </span>
+
+        </div>
+
+        <div class="dashboard-stats-grid">
+
+
+            <!-- Учебные журналы -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Учебные журналы</span>
+
+                    <div class="stat-icon stat-icon-accent">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M12 7c-3-3-6-3-10-2v14c4-1 7-1 10 2"/>
+                            <path d="M12 7c3-3 6-3 10-2v14c-4-1-7-1-10 2"/>
+                            <path d="M12 7v14"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value"
+                        id="journals-count">
+                    {{ format_number(journals.get("journals_count")) }}
+                </strong>
+
+                <span class="stat-description">
+
+                    Активных:
+                    <span id="active-journals-count">{{ format_number(journals.get("active_journals_count")) }}</span>
+
+                </span>
+
+            </article>
+
+
+            <!-- Учебные группы -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Учебные группы</span>
+
+                    <div class="stat-icon stat-icon-info">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="9" cy="7" r="3"/>
+                            <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+                            <path d="M17 4a3 3 0 0 1 0 6"/>
+                            <path d="M22 21v-3a7 7 0 0 0-5-7"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value"
+                        id="groups-count">
+                    {{ format_number(journals.get("groups_count")) }}
+                </strong>
+
+                <span class="stat-description">
+
+                    Дисциплин:
+                    <span id="subjects-count">{{ format_number(journals.get("subjects_count")) }}</span>
+
+                </span>
+
+            </article>
+
+
+            <!-- Студенты -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Студенты</span>
+
+                    <div class="stat-icon stat-icon-accent">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 22v-2a8 8 0 0 1 16 0v2"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value"
+                        id="students-count">
+                    {{ format_number(journals.get("students_count")) }}
+                </strong>
+
+                <span class="stat-description">
+
+                    Активных:
+                    <span id="active-students-count">{{ format_number(journals.get("active_students_count")) }}</span>
+
+                </span>
+
+            </article>
+
+
+            <!-- Посещаемость -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Посещаемость</span>
+
+                    <div class="stat-icon stat-icon-success">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M7 3v4M17 3v4M3 10h18"/>
+                            <path d="m8 15 3 3 5-5"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value"
+                        id="attendance-percentage">
+                    {{ format_percent(journals.get("attendance_percentage")) }}
+                </strong>
+
+                <span class="stat-description">
+
+                    Занятий:
+                    <span id="lessons-count">{{ format_number(journals.get("lessons_count")) }}</span>
+
+                </span>
+
+            </article>
+
+
+            <!-- Выполнение учебной программы -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Выполнение тем</span>
+
+                    <div class="stat-icon stat-icon-success">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m8 12 3 3 5-6"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value"
+                        id="completion-percentage">
+                    {{ format_percent(journals.get("completion_percentage")) }}
+                </strong>
+
+                <span class="stat-description">
+
+                    Сдано:
+                    <span id="active-passed-count">{{ format_number(journals.get("active_passed_count")) }}</span>
+                    из
+                    <span id="expected-grades-count">{{ format_number(journals.get("expected_grades_count")) }}</span>
+
+                </span>
+
+            </article>
+
+
+            <!-- Средний балл -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Средний балл</span>
+
+                    <div class="stat-icon stat-icon-info">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M3 3v18h18"/>
+                            <path d="m6 16 5-5 4 2 6-8"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value"
+                        id="average-grade">
+                    {{ format_number(journals.get("average_grade")) }}
+                </strong>
+
+                <span class="stat-description">
+
+                    Выставлено оценок:
+                    <span id="grades-count">{{ format_number(journals.get("grades_count")) }}</span>
+
+                </span>
+
+            </article>
+
+
+            <!-- Оценки, ожидающие переноса -->
+
+            {% if 'teacher' in user.roles or 'admin' in user.roles %}
+
+                <article class="card stat-card">
+
+                    <div class="stat-header">
+
+                        <span>Ожидают переноса</span>
+
+                        <div class="stat-icon stat-icon-warning">
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M12 3v12"/>
+                                <path d="m7 10 5 5 5-5"/>
+                                <path d="M4 16v5h16v-5"/>
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <strong class="stat-value stat-value-warning"
+                            id="pending-transfer-count">
+                    {{ format_number(journals.get("pending_transfer_count")) }}
+                    </strong>
+
+                    <span class="stat-description">
+                        Оценки для государственного журнала
+                    </span>
+
+                </article>
+
+            {% endif %}
+
+
+            <!-- Несданные темы -->
+
+            <article class="card stat-card">
+
+                <div class="stat-header">
+
+                    <span>Несданные темы</span>
+
+                    <div class="stat-icon stat-icon-danger">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v6M12 17h.01"/>
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong class="stat-value stat-value-danger"
+                        id="unfinished-count">
+                    {{ format_number(journals.get("unfinished_count")) }}
+                </strong>
+
+                <span class="stat-description">
+                    Пустые оценки и неудовлетворительные результаты
+                </span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Статистика выполнения программы -->
+
+    <section class="dashboard-section">
+
+        <div class="section-header">
+            <h2>Выполнение учебной программы</h2>
+        </div>
+
+        <div class="card dashboard-progress-card">
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Выполнение тем</span>
+
+                    <strong id="completion-progress-label">
+                    {{ format_percent(journals.get("completion_percentage")) }}
+                    </strong>
+
+                </div>
+
+                <progress class="dashboard-progress progress-success"
+                          id="completion-progress"
+                          value="{{ progress_value(journals.get('completion_percentage')) }}"
+                          aria-valuetext="{{ format_percent(journals.get('completion_percentage')) }}"
+                          max="100">
+                </progress>
+
+                <div class="progress-details">
+
+                    <span>
+                        Сдано:
+                        <strong id="progress-passed">{{ format_number(journals.get("active_passed_count")) }}</strong>
+                    </span>
+
+                    <span>
+                        Не сдано:
+                        <strong id="progress-unfinished">{{ format_number(journals.get("unfinished_count")) }}</strong>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Посещаемость -->
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Посещаемость</span>
+
+                    <strong id="attendance-progress-label">
+                    {{ format_percent(journals.get("attendance_percentage")) }}
+                    </strong>
+
+                </div>
+
+                <progress class="dashboard-progress progress-info"
+                          id="attendance-progress"
+                          value="{{ progress_value(journals.get('attendance_percentage')) }}"
+                          aria-valuetext="{{ format_percent(journals.get('attendance_percentage')) }}"
+                          max="100">
+                </progress>
+
+                <div class="progress-details">
+
+                    <span>
+                        Присутствия:
+                        <strong id="present-count">{{ format_number(journals.get("present_count")) }}</strong>
+                    </span>
+
+                    <span>
+                        Отсутствия:
+                        <strong id="absence-count">{{ format_number(journals.get("absence_count")) }}</strong>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Перенос оценок -->
+
+            {% if 'teacher' in user.roles or 'admin' in user.roles %}
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span>Перенос оценок</span>
+
+                        <strong id="transfer-progress-label">
+                    {{ format_percent(journals.get("transfer_percentage")) }}
+                        </strong>
+
+                    </div>
+
+                    <progress class="dashboard-progress progress-accent"
+                              id="transfer-progress"
+                              value="{{ progress_value(journals.get('transfer_percentage')) }}"
+                          aria-valuetext="{{ format_percent(journals.get('transfer_percentage')) }}"
+                              max="100">
+                    </progress>
+
+                    <div class="progress-details">
+
+                        <span>
+                            Перенесено:
+                            <strong id="transferred-count">{{ format_number(journals.get("transferred_count")) }}</strong>
+                        </span>
+
+                        <span>
+                            Ожидают переноса:
+                            <strong id="transfer-pending-count">{{ format_number(journals.get("pending_transfer_count")) }}</strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Аттестации -->
+
+    {% if can_view_assessments and ('teacher' in user.roles or 'admin' in user.roles) %}
+
+        <section class="dashboard-section"
+                 id="assessment-section">
+
+            <div class="section-header">
+
+                <h2>Аттестации</h2>
+
+                <a href="/reports" class="section-link">
+                    Подробная отчётность
+                </a>
+
+            </div>
+
+            <div class="dashboard-stats-grid">
+
+                <article class="card stat-card">
+
+                    <div class="stat-header">
+                        <span>Ведомости аттестаций</span>
+                    </div>
+
+                    <strong class="stat-value"
+                            id="assessments-count">
+                    {{ format_number(assessments.get("assessments_count")) }}
+                    </strong>
+
+                    <span class="stat-description">
+
+                        Открытых:
+                        <span id="active-assessments-count">{{ format_number(assessments.get("active_assessments_count")) }}</span>
+
+                    </span>
+
+                </article>
+
+
+                <article class="card stat-card">
+
+                    <div class="stat-header">
+                        <span>Успеваемость</span>
+                    </div>
+
+                    <strong class="stat-value"
+                            id="performance-percentage">
+                    {{ format_percent(assessments.get("performance_percentage")) }}
+                    </strong>
+
+                    <span class="stat-description">
+                        С учётом пересдач
+                    </span>
+
+                </article>
+
+
+                <article class="card stat-card">
+
+                    <div class="stat-header">
+                        <span>Качество знаний</span>
+                    </div>
+
+                    <strong class="stat-value"
+                            id="quality-percentage">
+                    {{ format_percent(assessments.get("quality_percentage")) }}
+                    </strong>
+
+                    <span class="stat-description">
+                        По оцениваемым аттестациям
+                    </span>
+
+                </article>
+
+
+                <article class="card stat-card">
+
+                    <div class="stat-header">
+                        <span>Задолженности по аттестациям</span>
+                    </div>
+
+                    <strong class="stat-value stat-value-danger"
+                            id="assessment-debt-count">
+                    {{ format_number(assessments.get("debt_count")) }}
+                    </strong>
+
+                    <span class="stat-description">
+                        По текущим результатам
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- Быстрый доступ -->
+
+    <section class="dashboard-section">
+
+        <div class="section-header">
+            <h2>Быстрый доступ</h2>
+        </div>
+
+        <div class="dashboard-links-grid">
+
+            <a href="/journals" class="card dashboard-link">
+
+                <div class="quick-link-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M12 7c-3-3-6-3-10-2v14c4-1 7-1 10 2"/>
+                        <path d="M12 7c3-3 6-3 10-2v14c-4-1-7-1-10 2"/>
+                        <path d="M12 7v14"/>
+                    </svg>
+
+                </div>
+
+                <div class="quick-link-info">
+
+                    <strong>Учебные журналы</strong>
+
+                    <span>Оценки и посещаемость</span>
+
+                </div>
+
+                <span class="quick-link-arrow">›</span>
+
+            </a>
+
+
+            {% if 'admin' in user.roles or 'teacher' in user.roles or 'group' in user.roles %}
+
+                <a href="/assessments" class="card dashboard-link">
+
+                    <div class="quick-link-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <rect x="5" y="4" width="14" height="18" rx="2"/>
+                            <rect x="9" y="2" width="6" height="4" rx="1"/>
+                            <path d="m9 12 2 2 4-4"/>
+                            <path d="M9 18h6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="quick-link-info">
+
+                        <strong>Аттестации</strong>
+
+                        <span>Ведомости и результаты</span>
+
+                    </div>
+
+                    <span class="quick-link-arrow">›</span>
+
+                </a>
+
+            {% endif %}
+
+
+            {% if 'admin' in user.roles or 'teacher' in user.roles %}
+
+                <a href="/reports" class="card dashboard-link">
+
+                    <div class="quick-link-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M3 3v18h18"/>
+                            <path d="M8 16v-5M13 16V7M18 16V4"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="quick-link-info">
+
+                        <strong>Отчётность</strong>
+
+                        <span>Статистика успеваемости</span>
+
+                    </div>
+
+                    <span class="quick-link-arrow">›</span>
+
+                </a>
+
+            {% endif %}
+
+
+            {% if 'admin' in user.roles %}
+
+                <a href="/admin" class="card dashboard-link">
+
+                    <div class="quick-link-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="quick-link-info">
+
+                        <strong>Администрирование</strong>
+
+                        <span>Управление системой</span>
+
+                    </div>
+
+                    <span class="quick-link-arrow">›</span>
+
+                </a>
+
+            {% endif %}
+
+
+            <a href="/profile" class="card dashboard-link">
+
+                <div class="quick-link-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 22v-2a8 8 0 0 1 16 0v2"/>
+                    </svg>
+
+                </div>
+
+                <div class="quick-link-info">
+
+                    <strong>Мой профиль</strong>
+
+                    <span>Информация об аккаунте</span>
+
+                </div>
+
+                <span class="quick-link-arrow">›</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/index.js" defer></script>
+{% endblock %}

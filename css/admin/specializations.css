@@ -1,0 +1,619 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-specializations-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение в административную панель
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Панель специальностей
+======================================== */
+
+.admin-specializations-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поиск
+======================================== */
+
+.specializations-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.specializations-search-input {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.specializations-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.specializations-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+
+/* ========================================
+   Информация о количестве специальностей
+======================================== */
+
+.specializations-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.specializations-list-info strong {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Таблица специальностей
+======================================== */
+
+.specializations-table {
+    width: 100%;
+    min-width: 650px;
+}
+
+.specializations-table th:first-child {
+    width: 70px;
+}
+
+.specializations-table th:nth-child(2) {
+    width: 130px;
+}
+
+.specializations-table th:nth-child(4) {
+    width: 170px;
+}
+
+.specializations-table th:last-child {
+    width: 120px;
+}
+
+.specializations-table td {
+    vertical-align: middle;
+}
+
+.specializations-id {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Код специальности
+======================================== */
+
+.specialization-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Наименование специальности
+======================================== */
+
+.specialization-name {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Количество учебных групп
+======================================== */
+
+.specialization-groups-count {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   Действия со специальностью
+======================================== */
+
+.specialization-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.specialization-actions form {
+    margin: 0;
+}
+
+.specialization-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.edit-specialization-button:hover:not(:disabled) {
+    background: var(--accent-background);
+    color: var(--accent-text);
+}
+
+.specialization-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+    color: var(--danger);
+}
+
+.specialization-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Пустой список специальностей
+======================================== */
+
+.specializations-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.specializations-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.specializations-pagination .icon-button {
+    text-decoration: none;
+}
+
+.specializations-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.specializations-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.specializations-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.specializations-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.specializations-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.specializations-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.specializations-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.specializations-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.specializations-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.specializations-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.specializations-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.specializations-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.specializations-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.specializations-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Форма специальности
+======================================== */
+
+#specialization-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#specialization-form .form-group {
+    margin: 0;
+}
+
+
+/* ========================================
+   Информационные сообщения формы
+======================================== */
+
+.specializations-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.specializations-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.specializations-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Предупреждение об удалении
+======================================== */
+
+.specializations-form-notice.notice-warning {
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border-color: var(--danger);
+}
+
+.specializations-form-notice.notice-warning .nav-icon {
+    color: var(--danger);
+}
+
+#delete-specialization-message {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.specializations-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 768px) {
+
+    .admin-specializations-page {
+        gap: 18px;
+    }
+
+    .admin-specializations-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .specializations-search {
+        flex-wrap: wrap;
+    }
+
+    .specializations-search-input {
+        flex-basis: 100%;
+    }
+
+    .specializations-search > .button {
+        flex: 1;
+    }
+
+    .specializations-pagination {
+        flex-wrap: wrap;
+    }
+
+    .specializations-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-specializations-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-specializations-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-specializations-page .page-actions .button {
+        width: 100%;
+    }
+
+    .specializations-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .specializations-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .specializations-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .specializations-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}

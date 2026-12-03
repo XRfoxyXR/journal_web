@@ -1,0 +1,350 @@
+/* ========================================
+   Административная панель
+======================================== */
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+
+    gap: 30px;
+}
+
+.admin-page .page-header {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Приветственный блок
+======================================== */
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 26px;
+
+    background: linear-gradient(
+        115deg,
+        var(--surface),
+        var(--surface-secondary)
+    );
+}
+
+.admin-welcome-icon {
+    width: 68px;
+    height: 68px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent-background);
+
+    border-radius: var(--radius-large);
+
+    color: var(--accent-text);
+}
+
+.admin-welcome-icon .nav-icon {
+    width: 34px;
+    height: 34px;
+}
+
+.admin-welcome-content {
+    min-width: 0;
+}
+
+.admin-welcome-content h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 23px;
+    font-weight: 600;
+
+    letter-spacing: -0.3px;
+}
+
+.admin-welcome-content p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Разделы административной панели
+======================================== */
+
+.admin-section {
+    min-width: 0;
+}
+
+.admin-section-header {
+    margin-bottom: 18px;
+}
+
+.admin-section-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--text);
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.admin-section-header p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   Сетка разделов
+======================================== */
+
+.admin-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+
+    gap: 18px;
+}
+
+
+/* ========================================
+   Карточки разделов
+======================================== */
+
+.admin-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-height: 180px;
+
+    padding: 22px;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.admin-card:hover {
+    background: var(--surface-hover);
+
+    border-color: var(--accent);
+}
+
+
+/* Верхняя часть карточки */
+
+.admin-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+
+/* Иконка раздела */
+
+.admin-card-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent-background);
+
+    border-radius: var(--radius);
+
+    color: var(--accent-text);
+}
+
+.admin-card-icon .nav-icon {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* Стрелка перехода */
+
+.admin-card-arrow {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    fill: none;
+
+    stroke: var(--text-muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        stroke var(--transition),
+        transform var(--transition);
+}
+
+.admin-card:hover .admin-card-arrow {
+    stroke: var(--accent);
+
+    transform: translateX(3px);
+}
+
+
+/* Информация о разделе */
+
+.admin-card-content {
+    min-width: 0;
+}
+
+.admin-card-content h3 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.admin-card-content p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информационное сообщение
+======================================== */
+
+.admin-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    color: var(--text-muted);
+}
+
+.admin-notice .nav-icon {
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.admin-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Мобильные устройства
+======================================== */
+
+@media (max-width: 768px) {
+
+    .admin-page {
+        gap: 24px;
+    }
+
+    .admin-welcome {
+        gap: 16px;
+
+        padding: 20px;
+    }
+
+    .admin-welcome-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .admin-welcome-icon .nav-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .admin-welcome-content h2 {
+        font-size: 19px;
+    }
+
+    .admin-welcome-content p {
+        font-size: 13px;
+    }
+
+    .admin-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .admin-card {
+        min-height: 170px;
+
+        gap: 16px;
+
+        padding: 18px;
+    }
+}
+
+
+@media (max-width: 540px) {
+
+    .admin-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-card {
+        min-height: 150px;
+    }
+
+    .admin-card-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .admin-welcome {
+        align-items: flex-start;
+    }
+
+    .admin-welcome-content h2 {
+        font-size: 17px;
+    }
+}

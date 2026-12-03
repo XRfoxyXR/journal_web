@@ -1,0 +1,792 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-groups-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение в административную панель
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Панель учебных групп
+======================================== */
+
+.admin-groups-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поиск учебных групп
+======================================== */
+
+.groups-search {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.groups-search-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.groups-search-input {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.groups-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.groups-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+
+/* ========================================
+   Фильтры учебных групп
+======================================== */
+
+.groups-filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 16px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.groups-filters .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.groups-filters .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.groups-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.groups-filter-actions .button {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве учебных групп
+======================================== */
+
+.groups-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.groups-list-info strong {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Таблица учебных групп
+======================================== */
+
+.groups-table {
+    width: 100%;
+    min-width: 850px;
+}
+
+.groups-table th:first-child {
+    width: 70px;
+}
+
+.groups-table th:nth-child(2) {
+    width: 150px;
+}
+
+.groups-table th:nth-child(4) {
+    width: 130px;
+}
+
+.groups-table th:nth-child(5) {
+    width: 130px;
+}
+
+.groups-table th:last-child {
+    width: 160px;
+}
+
+.groups-table td {
+    vertical-align: middle;
+}
+
+.groups-id {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Наименование учебной группы
+======================================== */
+
+.group-name {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Специальность учебной группы
+======================================== */
+
+.group-specialization {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.group-specialization-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.group-specialization-name {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Количество студентов
+======================================== */
+
+.group-students {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.group-students-count {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.group-active-students {
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Статус учебной группы
+======================================== */
+
+.groups-table .status {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Действия с учебной группой
+======================================== */
+
+.group-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.group-actions form {
+    margin: 0;
+}
+
+.group-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.group-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Редактирование */
+
+.edit-group-button:hover:not(:disabled) {
+    background: var(--accent-background);
+    color: var(--accent-text);
+}
+
+
+/* Активация */
+
+.group-activate-button:hover:not(:disabled) {
+    background: var(--success-background);
+    color: var(--success);
+}
+
+
+/* Деактивация */
+
+.group-deactivate-button:hover:not(:disabled) {
+    background: var(--danger-background);
+    color: var(--danger);
+}
+
+
+/* Удаление */
+
+.group-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пустой список учебных групп
+======================================== */
+
+.groups-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.groups-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.groups-pagination .icon-button {
+    text-decoration: none;
+}
+
+.groups-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.groups-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.groups-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.groups-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.groups-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.groups-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.groups-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.groups-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.groups-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.groups-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.groups-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.groups-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.groups-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.groups-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Форма учебной группы
+======================================== */
+
+#group-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#group-form .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+#group-form .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.groups-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.groups-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.groups-form-notice > div {
+    min-width: 0;
+}
+
+.groups-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.groups-form-notice a {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.groups-form-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Подтверждение операции
+======================================== */
+
+#confirm-dialog-message {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.groups-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .groups-filters {
+        grid-template-columns:
+            minmax(0, 2fr)
+            minmax(0, 1fr);
+    }
+
+    .groups-filter-actions {
+        grid-column: 1 / -1;
+
+        justify-content: flex-end;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .admin-groups-page {
+        gap: 18px;
+    }
+
+    .admin-groups-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .groups-search {
+        gap: 16px;
+    }
+
+    .groups-search-row {
+        flex-wrap: wrap;
+    }
+
+    .groups-search-input {
+        flex-basis: 100%;
+    }
+
+    .groups-search-row > .button {
+        flex: 1;
+    }
+
+    .groups-filters {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding-bottom: 16px;
+    }
+
+    .groups-filter-actions {
+        grid-column: auto;
+    }
+
+    .groups-filter-actions .button {
+        flex: 1;
+    }
+
+    .groups-pagination {
+        flex-wrap: wrap;
+    }
+
+    .groups-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-groups-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-groups-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-groups-page .page-actions .button {
+        width: 100%;
+    }
+
+    .groups-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .groups-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .groups-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .groups-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}

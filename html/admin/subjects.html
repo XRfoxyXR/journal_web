@@ -1,0 +1,898 @@
+{% extends "base.html" %}
+
+{% block title %}Дисциплины — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Дисциплины{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/subjects.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-subjects-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Дисциплины</h1>
+            <p>Управление справочником учебных дисциплин</p>
+        </div>
+
+        <div class="page-actions">
+
+            <button type="button"
+                    class="button button-primary"
+                    id="create-subject-button"
+                    {% if not years %}disabled{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                <span>Создать дисциплину</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="subjects-notice" role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="subjects-error" role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка загрузки учебных годов -->
+
+    {% if years_error %}
+
+        <div class="subjects-error" role="alert">
+
+            {{ years_error }}
+
+        </div>
+
+    {% elif not years %}
+
+        <div class="subjects-form-notice">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5M12 7h.01"/>
+            </svg>
+
+            <div>
+
+                <p>
+                    Для создания дисциплины необходимо
+                    добавить хотя бы один учебный год.
+                </p>
+
+                <a href="/admin/years">
+                    Перейти к учебным годам
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Список дисциплин -->
+
+    <section class="card admin-subjects-panel">
+
+        <!-- Поиск и фильтрация -->
+
+        <form class="subjects-search"
+              method="get"
+              action="/admin/subjects">
+
+            <div class="subjects-search-row">
+
+                <div class="subjects-search-input">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input type="search"
+                           class="form-control"
+                           name="q"
+                           value="{{ q }}"
+                           placeholder="Поиск по наименованию или коду"
+                           aria-label="Поиск дисциплин"
+                           maxlength="255"
+                           autocomplete="off">
+
+                </div>
+
+                <button type="submit"
+                        class="button button-secondary">
+
+                    Найти
+
+                </button>
+
+                <a href="{{ refresh_url }}"
+                   class="icon-button"
+                   title="Обновить список"
+                   aria-label="Обновить список">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                        <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+
+            <!-- Фильтр по учебному году -->
+
+            <div class="subjects-filters">
+
+                <div class="form-group">
+
+                    <label for="filter-year">
+                        Учебный год
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-year"
+                            name="years_id">
+
+                        <option value="">
+                            Все учебные годы
+                        </option>
+
+                        {% if selected_years_id is not none
+                              and selected_years_id not in years_by_id %}
+
+                            <option value="{{ selected_years_id }}"
+                                    selected>
+
+                                Учебный год #{{ selected_years_id }}
+
+                            </option>
+
+                        {% endif %}
+
+                        {% for year in years %}
+
+                            <option value="{{ year.id }}"
+                                    {% if selected_years_id == year.id %}selected{% endif %}>
+
+                                {{ year.name }}{% if year.is_current %} (текущий){% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Управление фильтрами -->
+
+                <div class="subjects-filter-actions">
+
+                    <button type="submit"
+                            class="button button-secondary">
+
+                        Применить
+
+                    </button>
+
+                    <a href="/admin/subjects"
+                       class="button button-secondary">
+
+                        Сбросить
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- Количество дисциплин -->
+
+        <div class="subjects-list-info">
+
+            <span>
+
+                Всего дисциплин:
+
+                <strong>
+
+                    {{ '—' if subjects_error else total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки дисциплин -->
+
+        {% if subjects_error %}
+
+            <div class="subjects-error" role="alert">
+
+                {{ subjects_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table subjects-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Код</th>
+                        <th>Наименование</th>
+                        <th>Учебный год</th>
+                        <th>Темы</th>
+                        <th>Журналы</th>
+                        <th>Действия</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for subject in subjects %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="subjects-id">
+
+                                {{ subject.id }}
+
+                            </td>
+
+
+                            <!-- Код дисциплины -->
+
+                            <td>
+
+                                <span class="subject-code">
+
+                                    {{ subject.code }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Наименование дисциплины -->
+
+                            <td>
+
+                                <span class="subject-name">
+
+                                    {{ subject.name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Учебный год -->
+
+                            <td>
+
+                                <div class="subject-year">
+
+                                    <span class="subject-year-name">
+
+                                        {{ subject.year_name }}
+
+                                    </span>
+
+                                    {% if current_year
+                                          and current_year.id == subject.years_id %}
+
+                                        <span class="subject-current-year">
+
+                                            Текущий
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Количество тем -->
+
+                            <td>
+
+                                <span class="subject-count">
+
+                                    {{ subject.topics_count }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Количество журналов -->
+
+                            <td>
+
+                                <span class="subject-count">
+
+                                    {{ subject.journals_count }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Действия -->
+
+                            <td>
+
+                                <div class="subject-actions">
+
+                                    <!-- Редактирование -->
+
+                                    <button type="button"
+                                            class="icon-button edit-subject-button"
+                                            data-id="{{ subject.id }}"
+                                            data-name="{{ subject.name }}"
+                                            data-code="{{ subject.code }}"
+                                            data-years-id="{{ subject.years_id }}"
+                                            data-year-locked="{{ 'true' if subject.journals_count > 0 else 'false' }}"
+                                            title="Редактировать дисциплину"
+                                            aria-label="Редактировать дисциплину"
+                                            {% if not years %}disabled{% endif %}>
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="m16 3 5 5"/>
+                                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                        </svg>
+
+                                    </button>
+
+
+                                    <!-- Управление темами -->
+
+                                    <a href="/admin/topics?subject_id={{ subject.id }}"
+                                    class="icon-button subject-topics-button"
+                                    title="Управление темами дисциплины"
+                                    aria-label="Управление темами дисциплины">
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="M8 6h13M8 12h13M8 18h13"/>
+                                            <path d="M3 6h.01M3 12h.01M3 18h.01"/>
+                                        </svg>
+
+                                    </a>
+
+
+                                    <!-- Удаление -->
+
+                                    {% if subject.topics_count == 0
+                                          and subject.journals_count == 0 %}
+
+                                        <form method="post"
+                                              action="/admin/subjects/{{ subject.id }}/delete"
+                                              class="delete-subject-form"
+                                              data-confirm="Удалить дисциплину «{{ subject.name }}»? Это действие невозможно отменить.">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <button type="submit"
+                                                    class="icon-button subject-delete-button"
+                                                    title="Удалить дисциплину"
+                                                    aria-label="Удалить дисциплину">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V3h8v3"/>
+                                                    <path d="m5 6 1 15h12l1-15"/>
+                                                    <path d="M10 10v7M14 10v7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="icon-button subject-delete-button"
+                                                title="К дисциплине привязаны темы или журналы"
+                                                aria-label="Удаление недоступно"
+                                                disabled>
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V3h8v3"/>
+                                                <path d="m5 6 1 15h12l1-15"/>
+                                                <path d="M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="subjects-empty">
+
+                                {% if subjects_error %}
+
+                                    Не удалось отобразить дисциплины
+
+                                {% elif q or selected_years_id is not none %}
+
+                                    Дисциплины не найдены
+
+                                {% else %}
+
+                                    Дисциплины отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация -->
+
+        <div class="subjects-pagination">
+
+            <span class="pagination-info">
+
+                {% if subjects_error %}
+
+                    —
+
+                {% else %}
+
+                    {{ first_subject }}–{{ last_subject }} из {{ total }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page > 1 %}
+
+                    <a href="{{ previous_url }}"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Предыдущая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page">
+
+                    {{ page }} / {{ total_pages }}
+
+                </span>
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ next_url }}"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Следующая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Диалог создания и редактирования дисциплины -->
+
+{% set year_locked = edit_subject and edit_subject.journals_count > 0 %}
+
+{% set form_years_id = edit_subject.years_id if year_locked else form_data.years_id %}
+
+<dialog class="subjects-dialog"
+        id="subject-dialog"
+        aria-labelledby="subject-dialog-title"
+        data-open="{{ 'true' if open_create or edit_subject_id else 'false' }}"
+        data-edit-id="{{ edit_subject_id or '' }}"
+        data-default-years-id="{{ default_years_id }}">
+
+    <div class="subjects-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="subject-dialog-title">
+
+                    {% if edit_subject_id %}
+
+                        Редактирование дисциплины
+
+                    {% else %}
+
+                        Создание дисциплины
+
+                    {% endif %}
+
+                </h2>
+
+                <p id="subject-dialog-description">
+
+                    {% if edit_subject_id %}
+
+                        Измените данные дисциплины
+
+                    {% else %}
+
+                        Укажите данные новой дисциплины
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-close-dialog
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="subject-form"
+              method="post"
+              action="{{ '/admin/subjects/' ~ edit_subject_id ~ '/update' if edit_subject_id else '/admin/subjects/create' }}"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Наименование -->
+
+            <div class="form-group">
+
+                <label for="subject-name">
+
+                    Наименование
+
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="subject-name"
+                       name="name"
+                       value="{{ form_data.name }}"
+                       maxlength="255"
+                       placeholder="Введите наименование дисциплины"
+                       required>
+
+            </div>
+
+
+            <!-- Код дисциплины -->
+
+            <div class="form-group">
+
+                <label for="subject-code">
+
+                    Код
+
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="subject-code"
+                       name="code"
+                       value="{{ form_data.code }}"
+                       maxlength="64"
+                       placeholder="Введите код дисциплины"
+                       required>
+
+                <span class="form-hint">
+
+                    Например, ОП.07 или МДК.01.03.
+
+                </span>
+
+            </div>
+
+
+            <!-- Учебный год -->
+
+            <div class="form-group">
+
+                <label for="subject-year">
+
+                    Учебный год
+
+                </label>
+
+                <select class="form-control"
+                        id="subject-year"
+                        name="years_id"
+                        {% if year_locked %}disabled{% endif %}
+                        required>
+
+                    <option value="">
+
+                        Выберите учебный год
+
+                    </option>
+
+                    {% if year_locked and edit_subject.years_id not in years_by_id %}
+
+                        <option value="{{ edit_subject.years_id }}"
+                                selected>
+
+                            {{ edit_subject.year_name }}
+
+                        </option>
+
+                    {% endif %}
+
+                    {% for year in years %}
+
+                        <option value="{{ year.id }}"
+                                {% if (form_years_id | string) == (year.id | string) %}selected{% endif %}>
+
+                            {{ year.name }}{% if year.is_current %} (текущий){% endif %}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <!-- Сохранение значения заблокированного поля -->
+
+                <input type="hidden"
+                       id="subject-year-hidden"
+                       name="years_id"
+                       value="{{ edit_subject.years_id if year_locked else '' }}"
+                       {% if not year_locked %}disabled{% endif %}>
+
+
+                <span class="form-hint">
+
+                    Учебный год, к которому относится дисциплина.
+
+                </span>
+
+            </div>
+
+
+            <!-- Ограничение изменения учебного года -->
+
+            <div class="subjects-form-notice"
+                 id="subject-year-warning"
+                 {% if not year_locked %}hidden{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <rect x="5" y="10" width="14" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+
+                <p>
+
+                    Учебный год нельзя изменить, поскольку
+                    для дисциплины уже созданы учебные журналы.
+
+                </p>
+
+            </div>
+
+
+            <!-- Ошибка загрузки учебных годов -->
+
+            {% if years_error %}
+
+                <div class="subjects-error" role="alert">
+
+                    {{ years_error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Ошибка формы -->
+
+            <div class="subjects-error"
+                 id="subject-form-error"
+                 role="alert"
+                 {% if not form_error %}hidden{% endif %}>
+
+                {{ form_error or '' }}
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        data-close-dialog>
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="subject-submit"
+                        {% if not years %}disabled{% endif %}>
+
+                    {% if edit_subject_id %}
+
+                        Сохранить изменения
+
+                    {% else %}
+
+                        Создать
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/subjects.js" defer></script>
+{% endblock %}

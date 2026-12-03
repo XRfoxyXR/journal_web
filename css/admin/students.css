@@ -1,0 +1,993 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-students-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение в административную панель
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Панель студентов
+======================================== */
+
+.admin-students-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поиск студентов
+======================================== */
+
+.students-search {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.students-search-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.students-search-input {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.students-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.students-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+
+/* ========================================
+   Фильтры студентов
+======================================== */
+
+.students-filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 16px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.students-filters .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.students-filters .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.students-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.students-filter-actions .button {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве студентов
+======================================== */
+
+.students-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.students-list-info strong {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Таблица студентов
+======================================== */
+
+.students-table {
+    width: 100%;
+    min-width: 750px;
+}
+
+.students-table th:first-child {
+    width: 70px;
+}
+
+.students-table th:nth-child(3) {
+    width: 180px;
+}
+
+.students-table th:nth-child(4) {
+    width: 130px;
+}
+
+.students-table th:last-child {
+    width: 160px;
+}
+
+.students-table td {
+    vertical-align: middle;
+}
+
+.students-id {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   ФИО студента
+======================================== */
+
+.student-fullname {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Учебная группа студента
+======================================== */
+
+.student-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.student-group-name {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.student-group-inactive {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Статус студента
+======================================== */
+
+.students-table .status {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Действия со студентом
+======================================== */
+
+.student-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-actions form {
+    margin: 0;
+}
+
+.student-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.student-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Редактирование */
+
+.edit-student-button:hover:not(:disabled) {
+    background: var(--accent-background);
+    color: var(--accent-text);
+}
+
+
+/* Активация */
+
+.student-activate-button:hover:not(:disabled) {
+    background: var(--success-background);
+    color: var(--success);
+}
+
+
+/* Деактивация */
+
+.student-deactivate-button:hover:not(:disabled) {
+    background: var(--danger-background);
+    color: var(--danger);
+}
+
+
+/* Удаление */
+
+.student-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пустой список студентов
+======================================== */
+
+.students-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.students-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.students-pagination .icon-button {
+    text-decoration: none;
+}
+
+.students-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.students-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.students-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.students-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.students-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.students-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.students-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.students-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.students-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.students-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.students-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.students-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.students-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.students-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Формы добавления студентов
+======================================== */
+
+#student-form,
+#bulk-students-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#student-form .form-group,
+#bulk-students-form .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+#student-form .form-control,
+#bulk-students-form .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.students-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.students-form-notice[hidden] {
+    display: none;
+}
+
+.students-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.students-form-notice > div {
+    min-width: 0;
+}
+
+.students-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.students-form-notice p + p {
+    margin-top: 8px;
+}
+
+.students-form-notice a {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.students-form-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Подтверждение операции
+======================================== */
+
+#confirm-dialog-message {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.students-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+/* ========================================
+   Массовое добавление студентов
+======================================== */
+
+.students-dialog.students-bulk-dialog {
+    width: min(850px, calc(100% - 32px));
+}
+
+#bulk-students-text {
+    min-height: 180px;
+
+    resize: vertical;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    tab-size: 4;
+}
+
+
+/* ========================================
+   Разделы массового добавления
+======================================== */
+
+.bulk-students-preview,
+.bulk-students-errors {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.bulk-students-preview[hidden],
+.bulk-students-errors[hidden] {
+    display: none;
+}
+
+.bulk-students-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bulk-students-section-header h3 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bulk-students-section-header span {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   Таблица предварительного просмотра
+======================================== */
+
+.bulk-students-table-wrapper {
+    max-height: 320px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    overflow: auto;
+}
+
+.bulk-students-table {
+    width: 100%;
+    min-width: 550px;
+}
+
+.bulk-students-table th {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1;
+
+    background: var(--surface-secondary);
+}
+
+.bulk-students-table th:first-child {
+    width: 80px;
+}
+
+.bulk-students-table td {
+    vertical-align: middle;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.bulk-students-table td:first-child {
+    color: var(--text-muted);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Ошибки отдельных строк
+======================================== */
+
+.bulk-students-errors
+.bulk-students-section-header h3 {
+    color: var(--danger);
+}
+
+.bulk-students-error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 280px;
+
+    overflow-y: auto;
+}
+
+.bulk-students-error-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.bulk-students-error-item strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bulk-students-error-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bulk-students-error-item p {
+    margin: 0;
+}
+
+
+/* ========================================
+   Кнопки массового добавления
+======================================== */
+
+.students-dialog .bulk-students-dialog-actions {
+    flex-wrap: wrap;
+}
+
+.bulk-students-dialog-actions .button {
+    white-space: normal;
+
+    text-align: center;
+}
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .students-filters {
+        grid-template-columns:
+            minmax(0, 2fr)
+            minmax(0, 1fr);
+    }
+
+    .students-filter-actions {
+        grid-column: 1 / -1;
+
+        justify-content: flex-end;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .admin-students-page .page-actions {
+        flex-wrap: wrap;
+    }
+
+    .bulk-students-table-wrapper {
+        max-height: 280px;
+    }
+
+    .bulk-students-error-list {
+        max-height: 240px;
+    }
+
+    .bulk-students-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    #bulk-students-text {
+        min-height: 160px;
+    }
+
+    .admin-students-page {
+        gap: 18px;
+    }
+
+    .admin-students-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .students-search {
+        gap: 16px;
+    }
+
+    .students-search-row {
+        flex-wrap: wrap;
+    }
+
+    .students-search-input {
+        flex-basis: 100%;
+    }
+
+    .students-search-row > .button {
+        flex: 1;
+    }
+
+    .students-filters {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding-bottom: 16px;
+    }
+
+    .students-filter-actions {
+        grid-column: auto;
+    }
+
+    .students-filter-actions .button {
+        flex: 1;
+    }
+
+    .students-pagination {
+        flex-wrap: wrap;
+    }
+
+    .students-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-students-page .page-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .students-dialog .bulk-students-dialog-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bulk-students-dialog-actions .button {
+        width: 100%;
+    }
+
+    .bulk-students-error-item {
+        padding: 12px;
+    }
+
+    .bulk-students-table-wrapper {
+        max-height: 240px;
+    }
+
+    .admin-students-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-students-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-students-page .page-actions .button {
+        width: 100%;
+    }
+
+    .students-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .students-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .students-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .students-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}

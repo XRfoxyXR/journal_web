@@ -1,0 +1,1082 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-years-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение в административную панель
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Карточка текущего учебного года
+======================================== */
+
+.current-year-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Заголовок текущего учебного года
+======================================== */
+
+.current-year-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.current-year-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    min-width: 0;
+}
+
+.current-year-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-large);
+}
+
+.current-year-icon .nav-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.current-year-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.current-year-label {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.current-year-info h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.current-year-period {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.current-year-header .status {
+    flex-shrink: 0;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Статистика текущего учебного года
+======================================== */
+
+.current-year-stats {
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 16px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.current-year-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.current-year-stat-label {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.current-year-stat-value {
+    color: var(--text);
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.current-year-stat-description {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   Отсутствие текущего учебного года
+======================================== */
+
+.current-year-empty {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.current-year-empty .current-year-icon {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+}
+
+.current-year-empty > div:last-child {
+    min-width: 0;
+}
+
+.current-year-empty h2 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.current-year-empty p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Панель учебных годов
+======================================== */
+
+.admin-years-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Заголовок списка учебных годов
+======================================== */
+
+.years-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.years-list-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.years-list-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.years-list-header .icon-button {
+    flex-shrink: 0;
+
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве учебных годов
+======================================== */
+
+.years-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.years-list-info strong {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Таблица учебных годов
+======================================== */
+
+.years-table {
+    width: 100%;
+    min-width: 800px;
+}
+
+.years-table th:first-child {
+    width: 70px;
+}
+
+.years-table th:nth-child(2) {
+    width: 150px;
+}
+
+.years-table th:nth-child(4) {
+    width: 120px;
+}
+
+.years-table th:nth-child(5) {
+    width: 150px;
+}
+
+.years-table th:last-child {
+    width: 120px;
+}
+
+.years-table td {
+    vertical-align: middle;
+}
+
+.years-id {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Наименование учебного года
+======================================== */
+
+.year-name {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Период обучения
+======================================== */
+
+.year-period {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.year-period-dates {
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    white-space: nowrap;
+}
+
+.year-duration {
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Количество дисциплин
+======================================== */
+
+.year-subjects-count {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Статусы учебных годов
+======================================== */
+
+.year-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.year-status::before {
+    content: "";
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+
+    border-radius: 50%;
+}
+
+
+/* Текущий учебный год */
+
+.year-status-current {
+    background: var(--success-background);
+
+    color: var(--success);
+}
+
+
+/* Предстоящий учебный год */
+
+.year-status-upcoming {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Прошедший учебный год */
+
+.year-status-past {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+
+    border-color: var(--border);
+}
+
+
+/* ========================================
+   Действия с учебным годом
+======================================== */
+
+.year-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.year-actions form {
+    margin: 0;
+}
+
+.year-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.year-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Редактирование */
+
+.edit-year-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Удаление */
+
+.year-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пустой список учебных годов
+======================================== */
+
+.years-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.years-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.years-pagination .icon-button {
+    text-decoration: none;
+}
+
+.years-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.years-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.years-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.years-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.years-dialog {
+    width: min(580px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.years-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.years-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.years-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.years-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.years-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.years-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.years-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.years-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.years-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Форма учебного года
+======================================== */
+
+#year-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#year-form .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+#year-form .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поля дат учебного периода
+======================================== */
+
+.year-date-fields {
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 16px;
+}
+
+.year-date-fields input[type="date"] {
+    font-family: inherit;
+
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+}
+
+.year-date-fields input[type="date"]:disabled {
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Предварительная информация
+======================================== */
+
+.year-preview {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 16px;
+
+    padding: 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.year-preview[hidden] {
+    display: none;
+}
+
+.year-preview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.year-preview-label {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.year-preview-value {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.year-preview-value.preview-current {
+    color: var(--success);
+}
+
+.year-preview-value.preview-upcoming {
+    color: var(--accent-text);
+}
+
+.year-preview-value.preview-past {
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.years-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.years-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.years-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Предупреждение об удалении
+======================================== */
+
+.years-form-notice.notice-warning {
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border-color: var(--danger);
+}
+
+.years-form-notice.notice-warning .nav-icon {
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Подтверждение операции
+======================================== */
+
+#confirm-dialog-message {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.years-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 768px) {
+
+    .admin-years-page {
+        gap: 18px;
+    }
+
+    .current-year-card {
+        padding: 18px;
+
+        gap: 20px;
+    }
+
+    .current-year-main {
+        gap: 14px;
+    }
+
+    .current-year-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .current-year-icon .nav-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .current-year-info h2 {
+        font-size: 26px;
+    }
+
+    .current-year-stats {
+        gap: 12px;
+
+        padding-top: 16px;
+    }
+
+    .current-year-stat {
+        padding: 14px;
+    }
+
+    .current-year-stat-value {
+        font-size: 23px;
+    }
+
+    .admin-years-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .years-pagination {
+        flex-wrap: wrap;
+    }
+
+    .years-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-years-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-years-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-years-page .page-actions .button {
+        width: 100%;
+    }
+
+    .current-year-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .current-year-main {
+        align-items: flex-start;
+    }
+
+    .current-year-info h2 {
+        font-size: 24px;
+    }
+
+    .current-year-period {
+        font-size: 13px;
+    }
+
+    .current-year-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .current-year-empty {
+        align-items: flex-start;
+    }
+
+    .current-year-empty h2 {
+        font-size: 16px;
+    }
+
+    .years-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .years-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .year-date-fields {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .year-preview {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .year-preview-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .year-preview-value {
+        text-align: right;
+    }
+
+    .years-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .years-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}

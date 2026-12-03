@@ -1,0 +1,726 @@
+/* ========================================
+   Управление пользователями
+======================================== */
+
+.admin-users-page {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+}
+
+.admin-users-page .page-header {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Ссылка назад
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    gap: 8px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--text);
+}
+
+.admin-back-link .nav-icon {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ========================================
+   Панель пользователей
+======================================== */
+
+.admin-users-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    padding: 22px;
+}
+
+
+/* ========================================
+   Поиск
+======================================== */
+
+.users-search {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.users-search-input {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+    max-width: 450px;
+}
+
+.users-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 12px;
+
+    transform: translateY(-50%);
+
+    color: var(--text-muted);
+
+    pointer-events: none;
+}
+
+.users-search-input .form-control {
+    padding-left: 42px;
+}
+
+.users-search .icon-button {
+    width: 42px;
+    height: 42px;
+}
+
+
+/* ========================================
+   Информация о списке
+======================================== */
+
+.users-list-info {
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.users-list-info strong {
+    margin-left: 4px;
+
+    color: var(--text);
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   Таблица пользователей
+======================================== */
+
+.users-table {
+    min-width: 650px;
+}
+
+.users-table th:first-child {
+    width: 70px;
+}
+
+.users-table th:last-child {
+    width: 130px;
+}
+
+.users-table td {
+    padding: 16px;
+}
+
+.users-id {
+    color: var(--text-muted);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Наименование пользователя */
+
+.users-name {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 150px;
+    max-width: 380px;
+}
+
+.users-name-link {
+    color: var(--text);
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.users-name-link:hover {
+    color: var(--accent);
+}
+
+.users-description {
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Роли пользователей
+======================================== */
+
+.users-role-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+}
+
+.users-role-tag {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--accent-background);
+
+    border-radius: var(--radius-small);
+
+    color: var(--accent-text);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.users-role-empty {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   Кнопка открытия аккаунта
+======================================== */
+
+.users-open-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.users-open-link:hover {
+    background: var(--accent-background);
+
+    border-color: var(--accent);
+
+    color: var(--accent-text);
+}
+
+
+/* ========================================
+   Пустой список
+======================================== */
+
+.users-table .users-empty {
+    padding: 42px 20px;
+
+    color: var(--text-muted);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.users-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.pagination-info {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.pagination-page {
+    min-width: 55px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+}
+
+.pagination-controls .icon-button {
+    width: 34px;
+    height: 34px;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.users-dialog {
+    width: calc(100% - 32px);
+    max-width: 560px;
+
+    max-height: calc(100dvh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    color: var(--text);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.users-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.users-dialog-content {
+    padding: 26px;
+}
+
+html:has(.users-dialog[open]) {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.dialog-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--text);
+
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.dialog-header p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+
+/* Кнопка закрытия */
+
+.dialog-close {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    color: var(--text-muted);
+}
+
+.dialog-close:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+
+/* ========================================
+   Выбор ролей
+======================================== */
+
+.roles-fieldset {
+    min-width: 0;
+
+    margin: 0 0 20px;
+    padding: 0;
+
+    border: none;
+}
+
+.roles-fieldset legend {
+    margin-bottom: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.roles-container {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.role-option {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.role-option:hover {
+    background: var(--surface-hover);
+}
+
+.role-option:has(input:checked) {
+    background: var(--accent-background);
+
+    border-color: var(--accent);
+}
+
+.role-option:has(input:disabled) {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.role-option input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    margin: 3px 0 0;
+
+    accent-color: var(--accent-solid);
+}
+
+.role-option-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.role-option-name {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.role-option-description {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информационный блок
+======================================== */
+
+.users-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding: 14px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    color: var(--text-muted);
+}
+
+.users-notice .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.users-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 22px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.users-error {
+    padding: 12px 14px;
+
+    background: var(--danger-background);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    color: var(--danger);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.users-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Успешное создание пользователя
+======================================== */
+
+.created-user-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 26px;
+
+    text-align: center;
+}
+
+.created-user-icon {
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 8px;
+
+    background: var(--success-background);
+
+    border-radius: 50%;
+
+    color: var(--success);
+}
+
+.created-user-icon .nav-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.created-user-header h2 {
+    margin: 0;
+
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.created-user-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Код доступа
+======================================== */
+
+.created-code-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.created-code {
+    min-width: 0;
+
+    font-family: monospace;
+    font-size: 19px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+.created-code-wrapper .icon-button {
+    width: 42px;
+    height: 42px;
+}
+
+
+/* ========================================
+   Мобильные устройства
+======================================== */
+
+@media (max-width: 600px) {
+
+    .admin-users-page {
+        gap: 18px;
+    }
+
+    .admin-users-panel {
+        padding: 14px;
+    }
+
+    .users-search {
+        flex-wrap: wrap;
+    }
+
+    .users-search-input {
+        flex-basis: 100%;
+
+        max-width: none;
+    }
+
+    .admin-users-page .page-actions {
+        width: 100%;
+    }
+
+    #create-user-button {
+        width: 100%;
+    }
+
+    .users-dialog-content {
+        padding: 20px;
+    }
+
+    .dialog-header h2 {
+        font-size: 19px;
+    }
+
+    .created-code {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .dialog-actions .button {
+        flex: 1;
+    }
+}

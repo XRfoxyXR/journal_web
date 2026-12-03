@@ -1,0 +1,415 @@
+/* ========================================
+   Страница авторизации
+======================================== */
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--background);
+}
+
+
+/* ========================================
+   Верхняя панель
+======================================== */
+
+.login-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 24px 32px;
+}
+
+
+/* ========================================
+   Основная область
+======================================== */
+
+.login-main {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Карточка авторизации
+======================================== */
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 32px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* ========================================
+   Логотип Journal
+======================================== */
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.login-brand img {
+    width: 100px;
+    height: 100px;
+
+    margin-bottom: 12px;
+
+    object-fit: contain;
+}
+
+.login-brand-name {
+    color: var(--text);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -0.8px;
+}
+
+.login-brand-description {
+    margin-top: 2px;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   Разделитель
+======================================== */
+
+.login-divider {
+    height: 1px;
+
+    margin: 24px 0;
+
+    background: var(--border);
+}
+
+
+/* ========================================
+   Заголовок
+======================================== */
+
+.login-header {
+    margin-bottom: 26px;
+
+    text-align: center;
+}
+
+.login-header h1 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 22px;
+    font-weight: 600;
+
+    letter-spacing: -0.3px;
+}
+
+.login-header p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Форма авторизации
+======================================== */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form .form-group {
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   Поле ввода кода
+======================================== */
+
+.code-input-wrapper {
+    position: relative;
+}
+
+.code-input {
+    min-height: 48px;
+
+    padding-right: 50px;
+
+    font-family: monospace;
+    font-size: 16px;
+
+    letter-spacing: 1px;
+}
+
+.code-input::placeholder {
+    font-family: var(--font-family);
+    font-size: 13px;
+
+    letter-spacing: 0;
+}
+
+
+/* ========================================
+   Показ и скрытие кода
+======================================== */
+
+.code-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 7px;
+
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    color: var(--text-muted);
+}
+
+.code-toggle:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.code-toggle .eye-off-icon {
+    display: none;
+}
+
+.code-toggle.is-visible .eye-icon {
+    display: none;
+}
+
+.code-toggle.is-visible .eye-off-icon {
+    display: block;
+}
+
+
+/* ========================================
+   Сообщение об ошибке
+======================================== */
+
+.login-error {
+    margin: 0 0 18px;
+
+    padding: 12px 14px;
+
+    background: var(--danger-background);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    color: var(--danger);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.login-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Кнопка авторизации
+======================================== */
+
+.login-submit {
+    width: 100%;
+    min-height: 46px;
+
+    font-weight: 600;
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+}
+
+
+/* ========================================
+   Индикатор загрузки
+======================================== */
+
+.login-spinner {
+    display: none;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+
+    border-radius: 50%;
+
+    animation: login-spin 0.7s linear infinite;
+}
+
+.login-submit.is-loading .login-spinner {
+    display: block;
+}
+
+@keyframes login-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   Информация для пользователя
+======================================== */
+
+.login-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 24px;
+
+    padding: 14px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    color: var(--text-muted);
+}
+
+.login-help .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.login-help p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Основной бренд XR
+======================================== */
+
+.login-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    padding: 24px 20px 30px;
+
+    text-align: center;
+}
+
+.login-footer span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.login-footer img {
+    width: 90px;
+    height: 52px;
+
+    object-fit: contain;
+}
+
+.login-footer-link {
+    color: var(--text-muted);
+    font-size: 12px;
+
+    transition: color var(--transition);
+}
+
+.login-footer-link:hover {
+    color: var(--accent);
+}
+
+
+/* ========================================
+   Мобильные устройства
+======================================== */
+
+@media (max-width: 480px) {
+
+    .login-topbar {
+        padding: 16px;
+    }
+
+    .login-main {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+
+    .login-brand img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .login-brand-name {
+        font-size: 27px;
+    }
+
+    .login-header h1 {
+        font-size: 20px;
+    }
+
+    .login-footer {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,967 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-topics-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение к дисциплинам
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Карточка дисциплины
+======================================== */
+
+.topic-subject-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+.topic-subject-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topic-subject-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-large);
+}
+
+.topic-subject-icon .nav-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.topic-subject-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.topic-subject-info h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информация о дисциплине
+======================================== */
+
+.topic-subject-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topic-subject-code {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.topic-subject-year {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   Статистика дисциплины
+======================================== */
+
+.topic-subject-stats {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 16px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.topic-subject-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.topic-subject-stat-label {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.topic-subject-stat-value {
+    color: var(--text);
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Панель тем дисциплины
+======================================== */
+
+.admin-topics-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поиск тем
+======================================== */
+
+.topics-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topics-search-input {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.topics-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.topics-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+.topics-search .button {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.topics-search .icon-button {
+    flex-shrink: 0;
+
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве тем
+======================================== */
+
+.topics-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.topics-list-info strong {
+    color: var(--text);
+}
+
+.topics-search-info {
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Таблица тем
+======================================== */
+
+.topics-table {
+    width: 100%;
+    min-width: 700px;
+}
+
+.topics-table th:first-child {
+    width: 70px;
+}
+
+.topics-table th:nth-child(3) {
+    width: 100px;
+}
+
+.topics-table th:nth-child(4) {
+    width: 120px;
+}
+
+.topics-table th:last-child {
+    width: 120px;
+}
+
+.topics-table td {
+    vertical-align: middle;
+}
+
+.topics-table tbody tr {
+    scroll-margin-top: 24px;
+}
+
+
+/* ========================================
+   Порядковый номер темы
+======================================== */
+
+.topic-position {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 30px;
+
+    padding: 5px 8px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Информация о теме
+======================================== */
+
+.topic-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.topic-name {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Раскрывающееся описание темы
+======================================== */
+
+.topic-details {
+    min-width: 0;
+}
+
+.topic-details summary {
+    width: fit-content;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition: color var(--transition);
+}
+
+.topic-details summary:hover {
+    color: var(--accent);
+}
+
+.topic-details[open] summary {
+    color: var(--accent);
+}
+
+.topic-description {
+    max-height: 280px;
+
+    margin-top: 10px;
+    padding: 12px 14px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+
+/* ========================================
+   Количество выставленных оценок
+======================================== */
+
+.topic-grades-count {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Изменение последовательности тем
+======================================== */
+
+.topic-order-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topic-order-actions form {
+    margin: 0;
+}
+
+.topic-order-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.topic-move-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+.topic-move-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Действия с темой
+======================================== */
+
+.topic-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topic-actions form {
+    margin: 0;
+}
+
+.topic-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.topic-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Редактирование */
+
+.edit-topic-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Удаление */
+
+.topic-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пустой список тем
+======================================== */
+
+.topics-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.topics-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.topics-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.topics-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.topics-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.topics-form-notice[hidden] {
+    display: none;
+}
+
+.topics-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.topics-form-notice > div {
+    min-width: 0;
+}
+
+.topics-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.topics-form-notice p + p {
+    margin-top: 8px;
+}
+
+.topics-form-notice a {
+    color: var(--accent);
+
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.topics-form-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.topics-dialog {
+    width: min(600px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.topics-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Диалог массового добавления
+======================================== */
+
+.bulk-topics-dialog {
+    width: min(720px, calc(100% - 32px));
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.topics-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.topics-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topics-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.topics-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.topics-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.topics-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.topics-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.topics-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Формы создания и редактирования
+======================================== */
+
+#topic-form,
+#bulk-topics-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.topics-dialog .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.topics-dialog .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   Многострочные текстовые поля
+======================================== */
+
+.topic-description-input,
+.bulk-topics-input {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    padding: 12px 14px;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+
+    resize: vertical;
+}
+
+.topic-description-input {
+    min-height: 140px;
+}
+
+.bulk-topics-input {
+    min-height: 260px;
+
+    tab-size: 4;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.topics-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 768px) {
+
+    .admin-topics-page {
+        gap: 18px;
+    }
+
+    .admin-topics-page .page-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-topics-page .page-actions {
+        flex-wrap: wrap;
+    }
+
+    .topic-subject-card {
+        padding: 18px;
+
+        gap: 20px;
+    }
+
+    .topic-subject-header {
+        gap: 14px;
+    }
+
+    .topic-subject-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .topic-subject-icon .nav-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .topic-subject-info h2 {
+        font-size: 18px;
+    }
+
+    .topic-subject-stats {
+        gap: 12px;
+
+        padding-top: 16px;
+    }
+
+    .topic-subject-stat {
+        padding: 14px;
+    }
+
+    .topic-subject-stat-value {
+        font-size: 23px;
+    }
+
+    .admin-topics-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .topics-search {
+        flex-wrap: wrap;
+    }
+
+    .topics-search-input {
+        flex-basis: 100%;
+    }
+
+    .topics-search .button {
+        flex: 1;
+    }
+
+    .topics-dialog-content {
+        padding: 20px;
+    }
+
+    .bulk-topics-input {
+        min-height: 220px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-topics-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-topics-page .page-actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .admin-topics-page .page-actions .button {
+        width: 100%;
+    }
+
+    .topic-subject-header {
+        align-items: flex-start;
+    }
+
+    .topic-subject-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .topic-subject-stat {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .topic-subject-stat-value {
+        flex-shrink: 0;
+    }
+
+    .topic-subject-info h2 {
+        font-size: 16px;
+    }
+
+    .topics-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .topics-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .topics-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+    .bulk-topics-input {
+        min-height: 180px;
+    }
+
+}

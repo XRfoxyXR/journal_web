@@ -1,0 +1,1413 @@
+{% extends "base.html" %}
+
+{% block title %}Учебные журналы — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Учебные журналы{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/journals.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-journals-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Учебные журналы</h1>
+            <p>Создание и управление учебными журналами</p>
+        </div>
+
+        <div class="page-actions">
+
+            <button type="button"
+                    class="button button-primary"
+                    id="create-journal-button"
+                    {% if not active_groups or not subjects or not years %}disabled{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                <span>Создать журнал</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="journals-notice" role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="journals-error" role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибки загрузки справочников -->
+
+    {% for directory_error in [groups_error, subjects_error, years_error] %}
+
+        {% if directory_error %}
+
+            <div class="journals-error" role="alert">
+
+                {{ directory_error }}
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    <!-- Отсутствие активных учебных групп -->
+
+    {% if not groups_error and not active_groups %}
+
+        <div class="journals-form-notice">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5M12 7h.01"/>
+            </svg>
+
+            <div>
+
+                <p>
+
+                    Для создания учебного журнала необходима
+                    хотя бы одна активная учебная группа.
+
+                </p>
+
+                <a href="/admin/groups">
+
+                    Перейти к учебным группам
+
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Отсутствие дисциплин -->
+
+    {% if not subjects_error and not subjects %}
+
+        <div class="journals-form-notice">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5M12 7h.01"/>
+            </svg>
+
+            <div>
+
+                <p>
+
+                    Для создания учебного журнала необходимо
+                    добавить хотя бы одну дисциплину.
+
+                </p>
+
+                <a href="/admin/subjects">
+
+                    Перейти к дисциплинам
+
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Список учебных журналов -->
+
+    <section class="card admin-journals-panel">
+
+        <!-- Поиск и фильтрация -->
+
+        <form class="journals-search"
+              method="get"
+              action="/admin/journals">
+
+            <div class="journals-search-row">
+
+                <div class="journals-search-input">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input type="search"
+                           class="form-control"
+                           name="q"
+                           value="{{ q }}"
+                           placeholder="Поиск по группе, дисциплине или коду"
+                           aria-label="Поиск учебных журналов"
+                           maxlength="255"
+                           autocomplete="off">
+
+                </div>
+
+                <button type="submit"
+                        class="button button-secondary">
+
+                    Найти
+
+                </button>
+
+                <a href="{{ refresh_url }}"
+                   class="icon-button"
+                   title="Обновить список"
+                   aria-label="Обновить список">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                        <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+
+            <!-- Фильтры -->
+
+            <div class="journals-filters">
+
+                <!-- Учебный год -->
+
+                <div class="form-group">
+
+                    <label for="filter-year">
+
+                        Учебный год
+
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-year"
+                            name="years_id">
+
+                        <option value="">
+
+                            Все учебные годы
+
+                        </option>
+
+                        {% if selected_years_id is not none
+                              and selected_years_id not in years_by_id %}
+
+                            <option value="{{ selected_years_id }}"
+                                    selected>
+
+                                Учебный год #{{ selected_years_id }}
+
+                            </option>
+
+                        {% endif %}
+
+                        {% for year in years %}
+
+                            <option value="{{ year.id }}"
+                                    {% if selected_years_id == year.id %}selected{% endif %}>
+
+                                {{ year.name }}{% if year.is_current %} (текущий){% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Учебная группа -->
+
+                <div class="form-group">
+
+                    <label for="filter-group">
+
+                        Учебная группа
+
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-group"
+                            name="group_id">
+
+                        <option value="">
+
+                            Все учебные группы
+
+                        </option>
+
+                        {% if selected_group_id is not none
+                              and selected_group_id not in groups_by_id %}
+
+                            <option value="{{ selected_group_id }}"
+                                    selected>
+
+                                Группа #{{ selected_group_id }}
+
+                            </option>
+
+                        {% endif %}
+
+                        {% for group in groups %}
+
+                            <option value="{{ group.id }}"
+                                    {% if selected_group_id == group.id %}selected{% endif %}>
+
+                                {{ group.name }}{% if not group.is_active %} (неактивна){% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Дисциплина -->
+
+                <div class="form-group">
+
+                    <label for="filter-subject">
+
+                        Дисциплина
+
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-subject"
+                            name="subject_id">
+
+                        <option value="">
+
+                            Все дисциплины
+
+                        </option>
+
+                        {% if selected_subject_id is not none
+                              and selected_subject_id not in subjects_by_id %}
+
+                            <option value="{{ selected_subject_id }}"
+                                    selected>
+
+                                Дисциплина #{{ selected_subject_id }}
+
+                            </option>
+
+                        {% endif %}
+
+                        {% for subject in subjects %}
+
+                            <option value="{{ subject.id }}"
+                                    data-years-id="{{ subject.years_id }}"
+                                    {% if selected_subject_id == subject.id %}selected{% endif %}>
+
+                                {{ subject.code }} — {{ subject.name }} ({{ subject.year_name }})
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Курс -->
+
+                <div class="form-group">
+
+                    <label for="filter-course">
+
+                        Курс
+
+                    </label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="filter-course"
+                        name="course_number"
+                        value="{{ selected_course_number or '' }}"
+                        placeholder="Все курсы"
+                        maxlength="64"
+                        pattern="[0-9]+(\s*\-\s*[0-9]+)?"
+                        title="Укажите число или диапазон, например 2-3"
+                        autocomplete="off">
+
+                </div>
+
+
+                <!-- Семестр -->
+
+                <div class="form-group">
+
+                    <label for="filter-semester">
+
+                        Семестр
+
+                    </label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="filter-semester"
+                        name="semester"
+                        value="{{ selected_semester or '' }}"
+                        placeholder="Все семестры"
+                        maxlength="64"
+                        pattern="[0-9]+(\s*\-\s*[0-9]+)?"
+                        title="Укажите число или диапазон, например 3-4"
+                        autocomplete="off">
+
+                </div>
+
+
+                <!-- Активность журнала -->
+
+                <div class="form-group">
+
+                    <label for="filter-active">
+
+                        Статус
+
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-active"
+                            name="is_active">
+
+                        <option value=""
+                                {% if selected_is_active is none %}selected{% endif %}>
+
+                            Все журналы
+
+                        </option>
+
+                        <option value="true"
+                                {% if selected_is_active is sameas true %}selected{% endif %}>
+
+                            Активные
+
+                        </option>
+
+                        <option value="false"
+                                {% if selected_is_active is sameas false %}selected{% endif %}>
+
+                            Неактивные
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Управление фильтрами -->
+
+            <div class="journals-filter-actions">
+
+                <button type="submit"
+                        class="button button-secondary">
+
+                    Применить фильтры
+
+                </button>
+
+                <a href="/admin/journals"
+                   class="button button-secondary">
+
+                    Сбросить
+
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <!-- Количество журналов -->
+
+        <div class="journals-list-info">
+
+            <span>
+
+                Всего журналов:
+
+                <strong>
+
+                    {{ '—' if journals_error else total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки журналов -->
+
+        {% if journals_error %}
+
+            <div class="journals-error" role="alert">
+
+                {{ journals_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table journals-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Учебная группа</th>
+                        <th>Дисциплина</th>
+                        <th>Учебный год</th>
+                        <th>Курс</th>
+                        <th>Семестр</th>
+                        <th>Студенты</th>
+                        <th>Темы</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for journal in journals %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="journals-id">
+
+                                {{ journal.id }}
+
+                            </td>
+
+
+                            <!-- Учебная группа -->
+
+                            <td>
+
+                                <div class="journal-group">
+
+                                    <span class="journal-group-name">
+
+                                        {{ journal.group_name }}
+
+                                    </span>
+
+                                    {% if not journal.group_is_active %}
+
+                                        <span class="journal-group-inactive">
+
+                                            Группа неактивна
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Дисциплина -->
+
+                            <td>
+
+                                <div class="journal-subject">
+
+                                    <span class="journal-subject-code">
+
+                                        {{ journal.subject_code }}
+
+                                    </span>
+
+                                    <span class="journal-subject-name">
+
+                                        {{ journal.subject_name }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Учебный год -->
+
+                            <td>
+
+                                <div class="journal-year">
+
+                                    <span class="journal-year-name">
+
+                                        {{ journal.year_name }}
+
+                                    </span>
+
+                                    {% if current_year
+                                          and current_year.id == journal.years_id %}
+
+                                        <span class="journal-current-year">
+
+                                            Текущий
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Курс -->
+
+                            <td>
+
+                                <span class="journal-number">
+
+                                    {{ journal.course_number }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Семестр -->
+
+                            <td>
+
+                                <span class="journal-number">
+
+                                    {{ journal.semester }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Студенты -->
+
+                            <td>
+
+                                <div class="journal-students">
+
+                                    <span class="journal-students-count">
+
+                                        {{ journal.active_students_count }} / {{ journal.students_count }}
+
+                                    </span>
+
+                                    <span class="journal-students-hint">
+
+                                        Активных / всего
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Темы -->
+
+                            <td>
+
+                                <a href="/admin/topics?subject_id={{ journal.subject_id }}"
+                                   class="journal-topics-count"
+                                   title="Просмотреть темы дисциплины">
+
+                                    {{ journal.topics_count }}
+
+                                </a>
+
+                            </td>
+
+
+                            <!-- Статус журнала -->
+
+                            <td>
+
+                                {% if journal.is_active %}
+
+                                    <span class="status status-success">
+
+                                        Активен
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-danger">
+
+                                        Неактивен
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Действия -->
+
+                            <td>
+
+                                <div class="journal-actions">
+
+                                    <!-- Управление доступом -->
+
+                                    <a href="/admin/access/journals/{{ journal.id }}"
+                                    class="icon-button journal-access-button"
+                                    title="Управление доступом"
+                                    aria-label="Управление доступом">
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                            <path d="m9 12 2 2 4-4"/>
+                                        </svg>
+
+                                    </a>
+
+                                    <!-- Редактирование -->
+
+                                    <button type="button"
+                                            class="icon-button edit-journal-button"
+                                            data-id="{{ journal.id }}"
+                                            data-group-id="{{ journal.group_id }}"
+                                            data-subject-id="{{ journal.subject_id }}"
+                                            data-years-id="{{ journal.years_id }}"
+                                            data-course-number="{{ journal.course_number }}"
+                                            data-semester="{{ journal.semester }}"
+                                            title="Редактировать журнал"
+                                            aria-label="Редактировать журнал"
+                                            {% if not groups or not subjects or not years %}disabled{% endif %}>
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="m16 3 5 5"/>
+                                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                        </svg>
+
+                                    </button>
+
+
+                                    <!-- Изменение активности -->
+
+                                    {% if journal.is_active %}
+
+                                        <form method="post"
+                                              action="/admin/journals/{{ journal.id }}/activity"
+                                              class="journal-action-form"
+                                              data-confirm="Деактивировать журнал «{{ journal.subject_name }}» для группы «{{ journal.group_name }}»?">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <input type="hidden"
+                                                   name="is_active"
+                                                   value="false">
+
+                                            <button type="submit"
+                                                    class="icon-button journal-deactivate-button"
+                                                    title="Деактивировать журнал"
+                                                    aria-label="Деактивировать журнал">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M10 3h4"/>
+                                                    <path d="M12 3v9"/>
+                                                    <path d="M5.6 6.6a9 9 0 1 0 12.8 0"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% elif journal.group_is_active %}
+
+                                        <form method="post"
+                                              action="/admin/journals/{{ journal.id }}/activity"
+                                              class="journal-action-form"
+                                              data-confirm="Активировать журнал «{{ journal.subject_name }}» для группы «{{ journal.group_name }}»?">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <input type="hidden"
+                                                   name="is_active"
+                                                   value="true">
+
+                                            <button type="submit"
+                                                    class="icon-button journal-activate-button"
+                                                    title="Активировать журнал"
+                                                    aria-label="Активировать журнал">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M10 3h4"/>
+                                                    <path d="M12 3v9"/>
+                                                    <path d="M5.6 6.6a9 9 0 1 0 12.8 0"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="icon-button journal-activate-button"
+                                                title="Учебная группа деактивирована"
+                                                aria-label="Активация недоступна"
+                                                disabled>
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M10 3h4"/>
+                                                <path d="M12 3v9"/>
+                                                <path d="M5.6 6.6a9 9 0 1 0 12.8 0"/>
+                                            </svg>
+
+                                        </button>
+
+                                    {% endif %}
+
+
+                                    <!-- Удаление -->
+
+                                    <form method="post"
+                                          action="/admin/journals/{{ journal.id }}/delete"
+                                          class="journal-action-form"
+                                          data-confirm="Удалить журнал «{{ journal.subject_name }}» для группы «{{ journal.group_name }}»? Это действие невозможно отменить.">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token }}">
+
+                                        <button type="submit"
+                                                class="icon-button journal-delete-button"
+                                                title="Удалить журнал"
+                                                aria-label="Удалить журнал">
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V3h8v3"/>
+                                                <path d="m5 6 1 15h12l1-15"/>
+                                                <path d="M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="10"
+                                class="journals-empty">
+
+                                {% if journals_error %}
+
+                                    Не удалось отобразить учебные журналы
+
+                                {% elif q
+                                      or selected_group_id is not none
+                                      or selected_subject_id is not none
+                                      or selected_years_id is not none
+                                      or selected_course_number is not none
+                                      or selected_semester is not none
+                                      or selected_is_active is not none %}
+
+                                    Учебные журналы не найдены
+
+                                {% else %}
+
+                                    Учебные журналы отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация -->
+
+        <div class="journals-pagination">
+
+            <span class="pagination-info">
+
+                {% if journals_error %}
+
+                    —
+
+                {% else %}
+
+                    {{ first_journal }}–{{ last_journal }} из {{ total }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page > 1 %}
+
+                    <a href="{{ previous_url }}"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Предыдущая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page">
+
+                    {{ page }} / {{ total_pages }}
+
+                </span>
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ next_url }}"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Следующая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Подготовка данных диалогового окна -->
+
+{% set form_years_id = namespace(value=default_years_id) %}
+
+{% for subject in subjects %}
+
+    {% if (subject.id | string) == (form_data.subject_id | string) %}
+
+        {% set form_years_id.value = subject.years_id %}
+
+    {% endif %}
+
+{% endfor %}
+
+
+{% if edit_journal and not form_data.subject_id %}
+
+    {% set form_years_id.value = edit_journal.years_id %}
+
+{% endif %}
+
+
+<!-- Диалог создания и редактирования журнала -->
+
+<dialog class="journals-dialog"
+        id="journal-dialog"
+        aria-labelledby="journal-dialog-title"
+        data-open="{{ 'true' if open_create or edit_journal_id else 'false' }}"
+        data-edit-id="{{ edit_journal_id or '' }}"
+        data-original-group-id="{{ edit_journal.group_id if edit_journal else '' }}"
+        data-default-group-id="{{ default_group_id }}"
+        data-default-subject-id="{{ default_subject_id }}"
+        data-default-years-id="{{ default_years_id }}"
+        data-default-course-number="{{ selected_course_number or '' }}"
+        data-default-semester="{{ selected_semester or '' }}">
+
+    <div class="journals-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="journal-dialog-title">
+
+                    {% if edit_journal_id %}
+
+                        Редактирование учебного журнала
+
+                    {% else %}
+
+                        Создание учебного журнала
+
+                    {% endif %}
+
+                </h2>
+
+                <p id="journal-dialog-description">
+
+                    {% if edit_journal_id %}
+
+                        Измените параметры учебного журнала
+
+                    {% else %}
+
+                        Укажите параметры нового учебного журнала
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    data-close-dialog
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="journal-form"
+              method="post"
+              action="{{ '/admin/journals/' ~ edit_journal_id ~ '/update' if edit_journal_id else '/admin/journals/create' }}"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Учебная группа -->
+
+            <div class="form-group">
+
+                <label for="journal-group">
+
+                    Учебная группа
+
+                </label>
+
+                <select class="form-control"
+                        id="journal-group"
+                        name="group_id"
+                        required>
+
+                    <option value="">
+
+                        Выберите учебную группу
+
+                    </option>
+
+                    {% for group in groups %}
+
+                        {% set original_group = edit_journal
+                            and edit_journal.group_id == group.id %}
+
+                        <option value="{{ group.id }}"
+                                data-active="{{ 'true' if group.is_active else 'false' }}"
+                                {% if (form_data.group_id | string) == (group.id | string) %}selected{% endif %}
+                                {% if not group.is_active and not original_group %}disabled hidden{% endif %}>
+
+                            {{ group.name }}{% if not group.is_active %} (неактивна){% endif %}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <span class="form-hint">
+
+                    Учебная группа, для которой создаётся журнал.
+
+                </span>
+
+            </div>
+
+
+            <!-- Учебный год -->
+
+            <div class="form-group">
+
+                <label for="journal-year">
+
+                    Учебный год
+
+                </label>
+
+                <select class="form-control"
+                        id="journal-year"
+                        required>
+
+                    <option value="">
+
+                        Выберите учебный год
+
+                    </option>
+
+                    {% for year in years %}
+
+                        <option value="{{ year.id }}"
+                                {% if (form_years_id.value | string) == (year.id | string) %}selected{% endif %}>
+
+                            {{ year.name }}{% if year.is_current %} (текущий){% endif %}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <span class="form-hint">
+
+                    Используется для выбора дисциплины.
+
+                </span>
+
+            </div>
+
+
+            <!-- Дисциплина -->
+
+            <div class="form-group">
+
+                <label for="journal-subject">
+
+                    Дисциплина
+
+                </label>
+
+                <select class="form-control"
+                        id="journal-subject"
+                        name="subject_id"
+                        required>
+
+                    <option value="">
+
+                        Выберите дисциплину
+
+                    </option>
+
+                    {% for subject in subjects %}
+
+                        <option value="{{ subject.id }}"
+                                data-years-id="{{ subject.years_id }}"
+                                {% if (form_data.subject_id | string) == (subject.id | string) %}selected{% endif %}>
+
+                            {{ subject.code }} — {{ subject.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <span class="form-hint">
+
+                    Отображаются дисциплины выбранного учебного года.
+
+                </span>
+
+            </div>
+
+
+            <!-- Курс и семестр -->
+
+            <div class="journal-number-fields">
+
+                <!-- Курс -->
+
+                <div class="form-group">
+
+                    <label for="journal-course">
+
+                        Курс
+
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="journal-course"
+                           name="course_number"
+                           value="{{ form_data.course_number }}"
+                           placeholder="Например, 2 или 2-3"
+                           maxlength="64"
+                           pattern="[0-9]+(\s*\-\s*[0-9]+)?"
+                           title="Укажите число или диапазон курсов"
+                           autocomplete="off"
+                           required>
+
+                    <span class="form-hint">
+
+                        Номер курса или диапазон курсов через дефис.
+
+                    </span>
+
+                </div>
+
+
+                <!-- Семестр -->
+
+                <div class="form-group">
+
+                    <label for="journal-semester">
+
+                        Семестр
+
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="journal-semester"
+                           name="semester"
+                           value="{{ form_data.semester }}"
+                           placeholder="Например, 3 или 3-4"
+                           maxlength="64"
+                           pattern="[0-9]+(\s*\-\s*[0-9]+)?"
+                           title="Укажите число или диапазон семестров"
+                           autocomplete="off"
+                           required>
+
+                    <span class="form-hint">
+
+                        Номер семестра или диапазон семестров через дефис.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Информация о создании и редактировании -->
+
+            <div class="journals-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <p id="journal-form-notice">
+
+                    {% if edit_journal_id %}
+
+                        Изменение группы или дисциплины невозможно,
+                        если с журналом связаны оценки, посещаемость,
+                        пользователи или ведомости аттестации.
+
+                    {% else %}
+
+                        Новый учебный журнал будет активирован
+                        автоматически. Студенты и темы определяются
+                        выбранной группой и дисциплиной.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- Ошибки загрузки справочников -->
+
+            {% for directory_error in [groups_error, subjects_error, years_error] %}
+
+                {% if directory_error %}
+
+                    <div class="journals-error" role="alert">
+
+                        {{ directory_error }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            <!-- Ошибка формы -->
+
+            <div class="journals-error"
+                 id="journal-form-error"
+                 role="alert"
+                 {% if not form_error %}hidden{% endif %}>
+
+                {{ form_error or '' }}
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        data-close-dialog>
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="journal-submit"
+                        {% if not groups or not subjects or not years %}disabled{% endif %}>
+
+                    {% if edit_journal_id %}
+
+                        Сохранить изменения
+
+                    {% else %}
+
+                        Создать журнал
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/journals.js" defer></script>
+{% endblock %}

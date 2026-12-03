@@ -1,0 +1,1017 @@
+{% extends "base.html" %}
+
+{% block title %}Темы дисциплины — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Дисциплины / Темы{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/topics.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-topics-page">
+
+    <!-- Возвращение к дисциплинам -->
+
+    <a href="{{ subjects_url }}" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Дисциплины</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Темы дисциплины</h1>
+            <p>Управление содержанием учебной дисциплины</p>
+        </div>
+
+        {% if subject %}
+
+            <div class="page-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="bulk-topics-button">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M3 6h12M3 12h12M3 18h8"/>
+                        <path d="M19 11v8M15 15h8"/>
+                    </svg>
+
+                    <span>Массовое добавление</span>
+
+                </button>
+
+                <button type="button"
+                        class="button button-primary"
+                        id="create-topic-button">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+
+                    <span>Добавить тему</span>
+
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="topics-notice" role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="topics-error" role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка загрузки дисциплины -->
+
+    {% if subject_error %}
+
+        <div class="topics-error" role="alert">
+
+            {{ subject_error }}
+
+        </div>
+
+    {% endif %}
+
+
+    {% if subject %}
+
+        <!-- Информация о дисциплине -->
+
+        <section class="card topic-subject-card">
+
+            <div class="topic-subject-header">
+
+                <div class="topic-subject-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2z"/>
+                        <path d="M4 17h16M8 7h8M8 11h6"/>
+                    </svg>
+
+                </div>
+
+                <div class="topic-subject-info">
+
+                    <div class="topic-subject-meta">
+
+                        <span class="topic-subject-code">
+
+                            {{ subject.code }}
+
+                        </span>
+
+                        <span class="topic-subject-year">
+
+                            {{ subject.year_name }}
+
+                        </span>
+
+                    </div>
+
+                    <h2>{{ subject.name }}</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Статистика дисциплины -->
+
+            <div class="topic-subject-stats">
+
+                <div class="topic-subject-stat">
+
+                    <span class="topic-subject-stat-label">
+
+                        Темы дисциплины
+
+                    </span>
+
+                    <strong class="topic-subject-stat-value">
+
+                        {{ subject.topics_count }}
+
+                    </strong>
+
+                </div>
+
+                <div class="topic-subject-stat">
+
+                    <span class="topic-subject-stat-label">
+
+                        Учебные журналы
+
+                    </span>
+
+                    <strong class="topic-subject-stat-value">
+
+                        {{ subject.journals_count }}
+
+                    </strong>
+
+                </div>
+
+                <div class="topic-subject-stat">
+
+                    <span class="topic-subject-stat-label">
+
+                        {% if q %}
+
+                            Оценки по найденным темам
+
+                        {% else %}
+
+                            Выставленные оценки
+
+                        {% endif %}
+
+                    </span>
+
+                    <strong class="topic-subject-stat-value">
+
+                        {{ '—' if topics_error else total_grades }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Список тем -->
+
+        <section class="card admin-topics-panel">
+
+            <!-- Поиск тем -->
+
+            <form class="topics-search"
+                  method="get"
+                  action="/admin/topics">
+
+                <input type="hidden"
+                       name="subject_id"
+                       value="{{ subject_id }}">
+
+                <div class="topics-search-input">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input type="search"
+                           class="form-control"
+                           name="q"
+                           value="{{ q }}"
+                           placeholder="Поиск по наименованию темы"
+                           aria-label="Поиск тем"
+                           maxlength="255"
+                           autocomplete="off">
+
+                </div>
+
+                <button type="submit"
+                        class="button button-secondary">
+
+                    Найти
+
+                </button>
+
+                {% if q %}
+
+                    <a href="{{ reset_url }}"
+                       class="button button-secondary">
+
+                        Сбросить
+
+                    </a>
+
+                {% endif %}
+
+                <a href="{{ refresh_url }}"
+                   class="icon-button"
+                   title="Обновить список"
+                   aria-label="Обновить список">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                        <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                    </svg>
+
+                </a>
+
+            </form>
+
+
+            <!-- Количество тем -->
+
+            <div class="topics-list-info">
+
+                <span>
+
+                    {% if q %}
+
+                        Найдено тем:
+
+                    {% else %}
+
+                        Всего тем:
+
+                    {% endif %}
+
+                    <strong>
+
+                        {{ '—' if topics_error else total }}
+
+                    </strong>
+
+                </span>
+
+                {% if q and not topics_error %}
+
+                    <span class="topics-search-info">
+
+                        Поиск: «{{ q }}»
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Ограничение изменения последовательности -->
+
+            {% if q %}
+
+                <div class="topics-form-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <p>
+
+                        Изменение последовательности тем недоступно
+                        при активном поиске.
+
+                        <a href="{{ reset_url }}">
+                            Сбросить поиск
+                        </a>
+
+                    </p>
+
+                </div>
+
+            {% elif total > max_reorder_topics %}
+
+                <div class="topics-form-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <p>
+
+                        Изменение последовательности недоступно,
+                        поскольку количество тем превышает
+                        {{ max_reorder_topics }}.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Ошибка загрузки тем -->
+
+            {% if topics_error %}
+
+                <div class="topics-error" role="alert">
+
+                    {{ topics_error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Таблица -->
+
+            <div class="table-wrapper">
+
+                <table class="data-table topics-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>№</th>
+                            <th>Наименование</th>
+                            <th>Оценки</th>
+                            <th>Порядок</th>
+                            <th>Действия</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for topic in topics %}
+
+                            <tr id="topic-{{ topic.id }}">
+
+                                <!-- Порядковый номер -->
+
+                                <td>
+
+                                    <span class="topic-position">
+
+                                        {{ topic.position }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Наименование и описание -->
+
+                                <td>
+
+                                    <div class="topic-info">
+
+                                        <span class="topic-name">
+
+                                            {{ topic.name }}
+
+                                        </span>
+
+                                        {% if topic.description %}
+
+                                            <details class="topic-details">
+
+                                                <summary>
+
+                                                    Описание темы
+
+                                                </summary>
+
+                                                <div class="topic-description">
+
+                                                    {{ topic.description }}
+
+                                                </div>
+
+                                            </details>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Количество оценок -->
+
+                                <td>
+
+                                    <span class="topic-grades-count">
+
+                                        {{ topic.grades_count }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Изменение последовательности -->
+
+                                <td>
+
+                                    <div class="topic-order-actions">
+
+                                        <!-- Перемещение вверх -->
+
+                                        <form method="post"
+                                              action="/admin/topics/{{ subject_id }}/{{ topic.id }}/move"
+                                              class="move-topic-form">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <input type="hidden"
+                                                   name="direction"
+                                                   value="up">
+
+                                            <button type="submit"
+                                                    class="icon-button topic-move-button"
+                                                    title="Переместить вверх"
+                                                    aria-label="Переместить тему вверх"
+                                                    {% if not can_reorder or loop.first %}disabled{% endif %}>
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M12 19V5"/>
+                                                    <path d="m5 12 7-7 7 7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+
+                                        <!-- Перемещение вниз -->
+
+                                        <form method="post"
+                                              action="/admin/topics/{{ subject_id }}/{{ topic.id }}/move"
+                                              class="move-topic-form">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <input type="hidden"
+                                                   name="direction"
+                                                   value="down">
+
+                                            <button type="submit"
+                                                    class="icon-button topic-move-button"
+                                                    title="Переместить вниз"
+                                                    aria-label="Переместить тему вниз"
+                                                    {% if not can_reorder or loop.last %}disabled{% endif %}>
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M12 5v14"/>
+                                                    <path d="m5 12 7 7 7-7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Действия -->
+
+                                <td>
+
+                                    <div class="topic-actions">
+
+                                        <!-- Редактирование -->
+
+                                        <button type="button"
+                                                class="icon-button edit-topic-button"
+                                                data-id="{{ topic.id }}"
+                                                data-name="{{ topic.name }}"
+                                                data-description="{{ (topic.description or '') | e }}"
+                                                title="Редактировать тему"
+                                                aria-label="Редактировать тему">
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="m16 3 5 5"/>
+                                                <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                            </svg>
+
+                                        </button>
+
+
+                                        <!-- Удаление -->
+
+                                        {% if topic.grades_count == 0 %}
+
+                                            <form method="post"
+                                                  action="/admin/topics/{{ subject_id }}/{{ topic.id }}/delete"
+                                                  class="delete-topic-form"
+                                                  data-confirm="Удалить тему «{{ topic.name }}»? Это действие невозможно отменить.">
+
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token }}">
+
+                                                <button type="submit"
+                                                        class="icon-button topic-delete-button"
+                                                        title="Удалить тему"
+                                                        aria-label="Удалить тему">
+
+                                                    <svg class="nav-icon" viewBox="0 0 24 24">
+                                                        <path d="M3 6h18"/>
+                                                        <path d="M8 6V3h8v3"/>
+                                                        <path d="m5 6 1 15h12l1-15"/>
+                                                        <path d="M10 10v7M14 10v7"/>
+                                                    </svg>
+
+                                                </button>
+
+                                            </form>
+
+                                        {% else %}
+
+                                            <button type="button"
+                                                    class="icon-button topic-delete-button"
+                                                    title="По теме уже выставлены оценки"
+                                                    aria-label="Удаление недоступно"
+                                                    disabled>
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V3h8v3"/>
+                                                    <path d="m5 6 1 15h12l1-15"/>
+                                                    <path d="M10 10v7M14 10v7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="5"
+                                    class="topics-empty">
+
+                                    {% if topics_error %}
+
+                                        Не удалось отобразить темы
+
+                                    {% elif q %}
+
+                                        Темы не найдены
+
+                                    {% else %}
+
+                                        Темы дисциплины отсутствуют
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+
+{% if subject %}
+
+    <!-- Диалог создания и редактирования темы -->
+
+    <dialog class="topics-dialog"
+            id="topic-dialog"
+            aria-labelledby="topic-dialog-title"
+            data-open="{{ 'true' if open_create or edit_topic_id else 'false' }}"
+            data-subject-id="{{ subject_id }}">
+
+        <div class="topics-dialog-content">
+
+            <header class="dialog-header">
+
+                <div>
+
+                    <h2 id="topic-dialog-title">
+
+                        {% if edit_topic_id %}
+
+                            Редактирование темы
+
+                        {% else %}
+
+                            Добавление темы
+
+                        {% endif %}
+
+                    </h2>
+
+                    <p id="topic-dialog-description">
+
+                        {% if edit_topic_id %}
+
+                            Измените данные темы дисциплины
+
+                        {% else %}
+
+                            Укажите данные новой темы
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <form id="topic-form"
+                  method="post"
+                  action="{{ '/admin/topics/' ~ subject_id ~ '/' ~ edit_topic_id ~ '/update' if edit_topic_id else '/admin/topics/' ~ subject_id ~ '/create' }}"
+                  autocomplete="off">
+
+                <!-- CSRF-защита -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+
+                <!-- Наименование темы -->
+
+                <div class="form-group">
+
+                    <label for="topic-name">
+
+                        Наименование
+
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="topic-name"
+                           name="name"
+                           value="{{ form_data.name }}"
+                           maxlength="255"
+                           placeholder="Введите наименование темы"
+                           required>
+
+                </div>
+
+
+                <!-- Описание темы -->
+
+                <div class="form-group">
+
+                    <label for="topic-description">
+
+                        Описание
+
+                    </label>
+
+                    <textarea class="form-control topic-description-input"
+                              id="topic-description"
+                              name="description"
+                              rows="6"
+                              maxlength="16000"
+                              placeholder="Введите описание темы">{{ form_data.description or '' }}</textarea>
+
+                    <span class="form-hint">
+
+                        Необязательное поле. До 16 000 символов.
+
+                    </span>
+
+                </div>
+
+
+                <!-- Информация о последовательности -->
+
+                <div class="topics-form-notice"
+                     id="topic-create-notice"
+                     {% if edit_topic_id %}hidden{% endif %}>
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <p>
+
+                        Новая тема будет автоматически добавлена
+                        в конец списка дисциплины.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Ошибка формы -->
+
+                <div class="topics-error"
+                     id="topic-form-error"
+                     role="alert"
+                     {% if not form_error %}hidden{% endif %}>
+
+                    {{ form_error or '' }}
+
+                </div>
+
+
+                <!-- Кнопки -->
+
+                <div class="dialog-actions">
+
+                    <button type="button"
+                            class="button button-secondary"
+                            data-close-dialog>
+
+                        Отмена
+
+                    </button>
+
+                    <button type="submit"
+                            class="button button-primary"
+                            id="topic-submit">
+
+                        {% if edit_topic_id %}
+
+                            Сохранить изменения
+
+                        {% else %}
+
+                            Добавить тему
+
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Диалог массового добавления тем -->
+
+    <dialog class="topics-dialog bulk-topics-dialog"
+            id="bulk-topics-dialog"
+            aria-labelledby="bulk-topics-dialog-title"
+            data-open="{{ 'true' if open_bulk else 'false' }}">
+
+        <div class="topics-dialog-content">
+
+            <header class="dialog-header">
+
+                <div>
+
+                    <h2 id="bulk-topics-dialog-title">
+
+                        Массовое добавление тем
+
+                    </h2>
+
+                    <p>
+
+                        Добавление нескольких тем дисциплины
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <form id="bulk-topics-form"
+                  method="post"
+                  action="/admin/topics/{{ subject_id }}/bulk"
+                  autocomplete="off">
+
+                <!-- CSRF-защита -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+
+                <!-- Список тем -->
+
+                <div class="form-group">
+
+                    <label for="bulk-topics-text">
+
+                        Наименования тем
+
+                    </label>
+
+                    <textarea class="form-control bulk-topics-input"
+                              id="bulk-topics-text"
+                              name="topics_text"
+                              rows="12"
+                              placeholder="Компьютерные сети и передача данных&#10;Модель OSI&#10;Физический уровень модели OSI"
+                              required>{{ bulk_text }}</textarea>
+
+                    <span class="form-hint">
+
+                        Каждое наименование указывается с новой строки.
+
+                    </span>
+
+                </div>
+
+
+                <!-- Информация о массовом добавлении -->
+
+                <div class="topics-form-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <div>
+
+                        <p>
+
+                            За одну операцию можно добавить
+                            до {{ max_bulk_topics }} тем.
+
+                        </p>
+
+                        <p>
+
+                            Пустые строки будут пропущены.
+                            Максимальная длина наименования —
+                            255 символов.
+
+                        </p>
+
+                        <p>
+
+                            Темы будут добавлены в конец списка
+                            в указанной последовательности.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Ошибка массового добавления -->
+
+                <div class="topics-error"
+                     id="bulk-topics-error"
+                     role="alert"
+                     {% if not bulk_error %}hidden{% endif %}>
+
+                    {{ bulk_error or '' }}
+
+                </div>
+
+
+                <!-- Кнопки -->
+
+                <div class="dialog-actions">
+
+                    <button type="button"
+                            class="button button-secondary"
+                            data-close-dialog>
+
+                        Отмена
+
+                    </button>
+
+                    <button type="submit"
+                            class="button button-primary"
+                            id="bulk-topics-submit">
+
+                        Добавить темы
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block scripts %}
+{% if subject %}
+<script src="/js/admin/topics.js" defer></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,1011 @@
+{% extends "base.html" %}
+
+{% block title %}Учебные группы — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Учебные группы{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/groups.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-groups-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Учебные группы</h1>
+            <p>Управление учебными группами</p>
+        </div>
+
+        <div class="page-actions">
+
+            <button type="button"
+                    class="button button-primary"
+                    id="create-group-button"
+                    {% if not specializations %}disabled{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                <span>Создать группу</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="groups-notice"
+             role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="groups-error"
+             role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка загрузки специальностей -->
+
+    {% if specializations_error %}
+
+        <div class="groups-error"
+             role="alert">
+
+            {{ specializations_error }}
+
+        </div>
+
+    {% elif not specializations %}
+
+        <div class="groups-form-notice">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5M12 7h.01"/>
+            </svg>
+
+            <div>
+
+                <p>
+                    Для создания учебной группы необходимо
+                    добавить хотя бы одну специальность.
+                </p>
+
+                <a href="/admin/specializations">
+                    Перейти к специальностям
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Список учебных групп -->
+
+    <section class="card admin-groups-panel">
+
+        <!-- Поиск и фильтрация -->
+
+        <form class="groups-search"
+              id="groups-search-form"
+              method="get"
+              action="/admin/groups">
+
+            <div class="groups-search-row">
+
+                <div class="groups-search-input">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input type="search"
+                           class="form-control"
+                           id="groups-search"
+                           name="q"
+                           value="{{ q }}"
+                           placeholder="Поиск по наименованию группы"
+                           aria-label="Поиск учебных групп"
+                           maxlength="255"
+                           autocomplete="off">
+
+                </div>
+
+                <button type="submit"
+                        class="button button-secondary">
+
+                    Найти
+
+                </button>
+
+                <a href="{{ refresh_url }}"
+                   class="icon-button"
+                   id="groups-refresh"
+                   title="Обновить список"
+                   aria-label="Обновить список">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                        <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+
+            <!-- Фильтры -->
+
+            <div class="groups-filters">
+
+                <!-- Специальность -->
+
+                <div class="form-group">
+
+                    <label for="filter-specialization">
+                        Специальность
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-specialization"
+                            name="specialization_id">
+
+                        <option value="">
+                            Все специальности
+                        </option>
+
+                        {% if selected_specialization_id is not none
+                              and selected_specialization_id not in
+                              (specializations | map(attribute='id') | list) %}
+
+                            <option value="{{ selected_specialization_id }}"
+                                    selected>
+
+                                Специальность #{{ selected_specialization_id }}
+
+                            </option>
+
+                        {% endif %}
+
+                        {% for specialization in specializations %}
+
+                            <option value="{{ specialization.id }}"
+                                    {% if selected_specialization_id == specialization.id %}selected{% endif %}>
+
+                                {{ specialization.code }} — {{ specialization.name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Активность -->
+
+                <div class="form-group">
+
+                    <label for="filter-activity">
+                        Активность
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-activity"
+                            name="is_active">
+
+                        <option value=""
+                                {% if selected_is_active is none %}selected{% endif %}>
+
+                            Все группы
+
+                        </option>
+
+                        <option value="true"
+                                {% if selected_is_active is sameas true %}selected{% endif %}>
+
+                            Активные
+
+                        </option>
+
+                        <option value="false"
+                                {% if selected_is_active is sameas false %}selected{% endif %}>
+
+                            Неактивные
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Управление фильтрами -->
+
+                <div class="groups-filter-actions">
+
+                    <button type="submit"
+                            class="button button-secondary">
+
+                        Применить
+
+                    </button>
+
+                    <a href="/admin/groups"
+                       class="button button-secondary">
+
+                        Сбросить
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- Количество учебных групп -->
+
+        <div class="groups-list-info">
+
+            <span>
+
+                Всего учебных групп:
+
+                <strong id="groups-total">
+
+                    {{ '—' if groups_error else total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки учебных групп -->
+
+        {% if groups_error %}
+
+            <div class="groups-error"
+                 id="groups-error"
+                 role="alert">
+
+                {{ groups_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table groups-table"
+                   id="groups-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Наименование</th>
+                        <th>Специальность</th>
+                        <th>Студенты</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="groups-list">
+
+                    {% for group in groups %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="groups-id">
+
+                                {{ group.id }}
+
+                            </td>
+
+
+                            <!-- Наименование -->
+
+                            <td>
+
+                                <span class="group-name">
+
+                                    {{ group.name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Специальность -->
+
+                            <td>
+
+                                <div class="group-specialization">
+
+                                    <span class="group-specialization-code">
+
+                                        {{ group.specialization_code }}
+
+                                    </span>
+
+                                    <span class="group-specialization-name">
+
+                                        {{ group.specialization_name }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Количество студентов -->
+
+                            <td>
+
+                                <div class="group-students">
+
+                                    <span class="group-students-count">
+
+                                        {{ group.students_count }}
+
+                                    </span>
+
+                                    <span class="group-active-students">
+
+                                        Активных: {{ group.active_students_count }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Статус учебной группы -->
+
+                            <td>
+
+                                {% if group.is_active %}
+
+                                    <span class="status status-success">
+
+                                        Активна
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-danger">
+
+                                        Неактивна
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Действия -->
+
+                            <td>
+
+                                <div class="group-actions">
+
+                                    <!-- Редактирование -->
+
+                                    <button type="button"
+                                            class="icon-button edit-group-button"
+                                            data-id="{{ group.id }}"
+                                            data-name="{{ group.name }}"
+                                            data-specialization-id="{{ group.specialization_id }}"
+                                            title="Редактировать группу"
+                                            aria-label="Редактировать группу"
+                                            {% if not specializations %}disabled{% endif %}>
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="m16 3 5 5"/>
+                                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                        </svg>
+
+                                    </button>
+
+
+                                    <!-- Изменение активности -->
+
+                                    <form method="post"
+                                          action="/admin/groups/{{ group.id }}/activity"
+                                          class="group-action-form"
+                                          data-confirm-title="{{ 'Деактивация группы' if group.is_active else 'Активация группы' }}"
+                                          data-confirm-message="{{ 'Деактивировать' if group.is_active else 'Активировать' }} учебную группу «{{ group.name }}»?"
+                                          data-confirm-action="{{ 'Деактивировать' if group.is_active else 'Активировать' }}"
+                                          data-confirm-danger="{{ 'true' if group.is_active else 'false' }}">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token }}">
+
+                                        <input type="hidden"
+                                               name="is_active"
+                                               value="{{ 'false' if group.is_active else 'true' }}">
+
+                                        {% if group.is_active %}
+
+                                            <button type="submit"
+                                                    class="icon-button group-deactivate-button"
+                                                    title="Деактивировать группу"
+                                                    aria-label="Деактивировать группу">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <circle cx="12" cy="12" r="9"/>
+                                                    <path d="m6 6 12 12"/>
+                                                </svg>
+
+                                            </button>
+
+                                        {% else %}
+
+                                            <button type="submit"
+                                                    class="icon-button group-activate-button"
+                                                    title="Активировать группу"
+                                                    aria-label="Активировать группу">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <circle cx="12" cy="12" r="9"/>
+                                                    <path d="m8 12 3 3 5-6"/>
+                                                </svg>
+
+                                            </button>
+
+                                        {% endif %}
+
+                                    </form>
+
+
+                                    <!-- Удаление -->
+
+                                    {% if group.students_count == 0 %}
+
+                                        <form method="post"
+                                              action="/admin/groups/{{ group.id }}/delete"
+                                              class="group-action-form"
+                                              data-confirm-title="Удаление учебной группы"
+                                              data-confirm-message="Удалить учебную группу «{{ group.name }}»? Это действие невозможно отменить."
+                                              data-confirm-action="Удалить"
+                                              data-confirm-danger="true">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <button type="submit"
+                                                    class="icon-button group-delete-button"
+                                                    title="Удалить группу"
+                                                    aria-label="Удалить группу">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V3h8v3"/>
+                                                    <path d="m5 6 1 15h12l1-15"/>
+                                                    <path d="M10 10v7M14 10v7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="icon-button group-delete-button"
+                                                title="К группе привязаны студенты"
+                                                aria-label="Удаление недоступно"
+                                                disabled>
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V3h8v3"/>
+                                                <path d="m5 6 1 15h12l1-15"/>
+                                                <path d="M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="groups-empty">
+
+                                {% if groups_error %}
+
+                                    Не удалось отобразить учебные группы
+
+                                {% elif q or selected_specialization_id is not none or selected_is_active is not none %}
+
+                                    Учебные группы не найдены
+
+                                {% else %}
+
+                                    Учебные группы отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация -->
+
+        <div class="groups-pagination">
+
+            <span class="pagination-info"
+                  id="pagination-info">
+
+                {% if groups_error %}
+
+                    —
+
+                {% else %}
+
+                    {{ first_group }}–{{ last_group }} из {{ total }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page > 1 %}
+
+                    <a href="{{ previous_url }}"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Предыдущая страница"
+                            aria-label="Предыдущая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page"
+                      id="pagination-page">
+
+                    {{ page }} / {{ total_pages }}
+
+                </span>
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ next_url }}"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Следующая страница"
+                            aria-label="Следующая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Диалог создания и редактирования учебной группы -->
+
+<dialog class="groups-dialog"
+        id="group-dialog"
+        aria-labelledby="group-dialog-title"
+        data-open="{{ 'true' if open_create or edit_group_id else 'false' }}"
+        data-edit-id="{{ edit_group_id or '' }}">
+
+    <div class="groups-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="group-dialog-title">
+
+                    {% if edit_group_id %}
+
+                        Редактирование учебной группы
+
+                    {% else %}
+
+                        Создание учебной группы
+
+                    {% endif %}
+
+                </h2>
+
+                <p id="group-dialog-description">
+
+                    {% if edit_group_id %}
+
+                        Измените данные учебной группы
+
+                    {% else %}
+
+                        Укажите данные новой учебной группы
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="group-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="group-form"
+              method="post"
+              action="{{ '/admin/groups/' ~ edit_group_id ~ '/update' if edit_group_id else '/admin/groups/create' }}"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Наименование учебной группы -->
+
+            <div class="form-group">
+
+                <label for="group-name">
+                    Наименование
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="group-name"
+                       name="name"
+                       value="{{ form_data.name }}"
+                       maxlength="255"
+                       placeholder="Введите наименование группы"
+                       required>
+
+                <span class="form-hint">
+
+                    Например, АС-26.
+
+                </span>
+
+            </div>
+
+
+            <!-- Специальность -->
+
+            <div class="form-group">
+
+                <label for="group-specialization">
+                    Специальность
+                </label>
+
+                <select class="form-control"
+                        id="group-specialization"
+                        name="specialization_id"
+                        required>
+
+                    <option value="">
+                        Выберите специальность
+                    </option>
+
+                    {% for specialization in specializations %}
+
+                        <option value="{{ specialization.id }}"
+                                {% if (form_data.specialization_id | string) == (specialization.id | string) %}selected{% endif %}>
+
+                            {{ specialization.code }} — {{ specialization.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <span class="form-hint">
+
+                    Специальность, по которой обучается группа.
+
+                </span>
+
+            </div>
+
+
+            <!-- Информация об учебной группе -->
+
+            <div class="groups-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <p id="group-form-notice">
+
+                    {% if edit_group_id %}
+
+                        Изменение наименования или специальности
+                        не изменяет идентификатор учебной группы.
+
+                    {% else %}
+
+                        Новая учебная группа автоматически
+                        получает статус активной.
+                        Добавить студентов можно после её создания.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- Ошибка загрузки специальностей -->
+
+            {% if specializations_error %}
+
+                <div class="groups-error"
+                     role="alert">
+
+                    {{ specializations_error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Ошибка формы -->
+
+            <div class="groups-error"
+                 id="group-form-error"
+                 role="alert"
+                 {% if not form_error %}hidden{% endif %}>
+
+                {{ form_error or '' }}
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="group-dialog-cancel">
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="group-submit"
+                        {% if not specializations %}disabled{% endif %}>
+
+                    {% if edit_group_id %}
+
+                        Сохранить изменения
+
+                    {% else %}
+
+                        Создать
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+<!-- Диалог подтверждения операции -->
+
+<dialog class="groups-dialog"
+        id="confirm-dialog"
+        aria-labelledby="confirm-dialog-title">
+
+    <div class="groups-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="confirm-dialog-title">
+                    Подтверждение действия
+                </h2>
+
+                <p>Управление учебной группой</p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="confirm-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- Описание операции -->
+
+        <p id="confirm-dialog-message"></p>
+
+
+        <!-- Кнопки -->
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    id="confirm-dialog-cancel">
+
+                Отмена
+
+            </button>
+
+            <button type="button"
+                    class="button button-danger"
+                    id="confirm-dialog-action">
+
+                Подтвердить
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/groups.js" defer></script>
+{% endblock %}

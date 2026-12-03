@@ -1,0 +1,788 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-subjects-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение в административную панель
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Панель дисциплин
+======================================== */
+
+.admin-subjects-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поиск дисциплин
+======================================== */
+
+.subjects-search {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.subjects-search-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.subjects-search-input {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.subjects-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.subjects-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+
+/* ========================================
+   Фильтры дисциплин
+======================================== */
+
+.subjects-filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 16px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.subjects-filters .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.subjects-filters .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.subjects-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subjects-filter-actions .button {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве дисциплин
+======================================== */
+
+.subjects-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.subjects-list-info strong {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Таблица дисциплин
+======================================== */
+
+.subjects-table {
+    width: 100%;
+    min-width: 900px;
+}
+
+.subjects-table th:first-child {
+    width: 70px;
+}
+
+.subjects-table th:nth-child(2) {
+    width: 140px;
+}
+
+.subjects-table th:nth-child(4) {
+    width: 140px;
+}
+
+.subjects-table th:nth-child(5) {
+    width: 80px;
+}
+
+.subjects-table th:nth-child(6) {
+    width: 100px;
+}
+
+.subjects-table th:last-child {
+    width: 160px;
+}
+
+.subjects-table td {
+    vertical-align: middle;
+}
+
+.subjects-id {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Код дисциплины
+======================================== */
+
+.subject-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Наименование дисциплины
+======================================== */
+
+.subject-name {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Учебный год дисциплины
+======================================== */
+
+.subject-year {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.subject-year-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.subject-current-year {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border-radius: var(--radius-small);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Количество связанных данных
+======================================== */
+
+.subject-count {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Действия с дисциплиной
+======================================== */
+
+.subject-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.subject-actions form {
+    margin: 0;
+}
+
+.subject-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.subject-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Редактирование */
+
+.edit-subject-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Управление темами */
+
+.subject-topics-button {
+    text-decoration: none;
+}
+
+.subject-topics-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Удаление */
+
+.subject-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пустой список дисциплин
+======================================== */
+
+.subjects-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.subjects-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.subjects-pagination .icon-button {
+    text-decoration: none;
+}
+
+.subjects-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.subjects-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.subjects-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.subjects-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Диалоговое окно
+======================================== */
+
+.subjects-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.subjects-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.subjects-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.subjects-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.subjects-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.subjects-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.subjects-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.subjects-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.subjects-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.subjects-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Форма дисциплины
+======================================== */
+
+#subject-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#subject-form .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+#subject-form .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+#subject-form .form-control:disabled {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.subjects-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.subjects-form-notice[hidden] {
+    display: none;
+}
+
+.subjects-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.subjects-form-notice > div {
+    min-width: 0;
+}
+
+.subjects-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.subjects-form-notice a {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.subjects-form-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Ограничение изменения учебного года
+======================================== */
+
+#subject-year-warning {
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-color: var(--border);
+}
+
+#subject-year-warning .nav-icon {
+    color: var(--accent-text);
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.subjects-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 768px) {
+
+    .admin-subjects-page {
+        gap: 18px;
+    }
+
+    .admin-subjects-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .subjects-search {
+        gap: 16px;
+    }
+
+    .subjects-search-row {
+        flex-wrap: wrap;
+    }
+
+    .subjects-search-input {
+        flex-basis: 100%;
+    }
+
+    .subjects-search-row > .button {
+        flex: 1;
+    }
+
+    .subjects-filters {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding-bottom: 16px;
+    }
+
+    .subjects-filter-actions .button {
+        flex: 1;
+    }
+
+    .subjects-pagination {
+        flex-wrap: wrap;
+    }
+
+    .subjects-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-subjects-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-subjects-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-subjects-page .page-actions .button {
+        width: 100%;
+    }
+
+    .subjects-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .subjects-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .subjects-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .subjects-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}

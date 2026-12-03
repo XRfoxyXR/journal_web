@@ -1,0 +1,1018 @@
+{% extends "base.html" %}
+
+{% block title %}Учебные годы — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Учебные годы{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/years.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-years-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Учебные годы</h1>
+            <p>Управление учебными периодами</p>
+        </div>
+
+        <div class="page-actions">
+
+            <button type="button"
+                    class="button button-primary"
+                    id="create-year-button">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                <span>Создать учебный год</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="years-notice"
+             role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="years-error"
+             role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Текущий учебный год -->
+
+    <section class="card current-year-card">
+
+        {% if current_year_error %}
+
+            <div class="current-year-empty">
+
+                <div class="current-year-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 7v6M12 17h.01"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Текущий учебный год</h2>
+
+                    <p role="alert">
+                        {{ current_year_error }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% elif current_year %}
+
+            <div class="current-year-header">
+
+                <div class="current-year-main">
+
+                    <div class="current-year-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M16 3v4M8 3v4M3 10h18"/>
+                            <path d="m9 15 2 2 4-4"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="current-year-info">
+
+                        <span class="current-year-label">
+
+                            Текущий учебный год
+
+                        </span>
+
+                        <h2>{{ current_year.name }}</h2>
+
+                        <p class="current-year-period">
+
+                            <time datetime="{{ current_year.start_date }}">
+                                {{ current_year.start_date_display }}
+                            </time>
+
+                            —
+
+                            <time datetime="{{ current_year.end_date }}">
+                                {{ current_year.end_date_display }}
+                            </time>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span class="status status-success">
+
+                    Текущий
+
+                </span>
+
+            </div>
+
+
+            <!-- Информация о текущем учебном годе -->
+
+            <div class="current-year-stats">
+
+                <div class="current-year-stat">
+
+                    <span class="current-year-stat-label">
+
+                        Продолжительность
+
+                    </span>
+
+                    <strong class="current-year-stat-value">
+
+                        {{ current_year.duration_days }}
+
+                    </strong>
+
+                    <span class="current-year-stat-description">
+
+                        Календарных дней
+
+                    </span>
+
+                </div>
+
+                <div class="current-year-stat">
+
+                    <span class="current-year-stat-label">
+
+                        Дисциплины
+
+                    </span>
+
+                    <strong class="current-year-stat-value">
+
+                        {{ current_year.subjects_count }}
+
+                    </strong>
+
+                    <span class="current-year-stat-description">
+
+                        Всего дисциплин
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="current-year-empty">
+
+                <div class="current-year-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                        <path d="M9 15h6"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Текущий учебный год отсутствует</h2>
+
+                    <p>
+                        Ни один из существующих учебных периодов
+                        не включает текущую дату.
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Список учебных годов -->
+
+    <section class="card admin-years-panel">
+
+        <!-- Заголовок списка -->
+
+        <div class="years-list-header">
+
+            <div>
+
+                <h2>Список учебных годов</h2>
+
+                <p>
+                    Все зарегистрированные учебные периоды
+                </p>
+
+            </div>
+
+            <a href="{{ refresh_url }}"
+               class="icon-button"
+               id="years-refresh"
+               title="Обновить список"
+               aria-label="Обновить список">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 7v5h-5"/>
+                    <path d="M4 17v-5h5"/>
+                    <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                    <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                </svg>
+
+            </a>
+
+        </div>
+
+
+        <!-- Количество учебных годов -->
+
+        <div class="years-list-info">
+
+            <span>
+
+                Всего учебных годов:
+
+                <strong id="years-total">
+
+                    {{ '—' if years_error else total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки учебных годов -->
+
+        {% if years_error %}
+
+            <div class="years-error"
+                 id="years-error"
+                 role="alert">
+
+                {{ years_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table years-table"
+                   id="years-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Учебный год</th>
+                        <th>Период обучения</th>
+                        <th>Дисциплины</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="years-list">
+
+                    {% for year in years %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="years-id">
+
+                                {{ year.id }}
+
+                            </td>
+
+
+                            <!-- Наименование учебного года -->
+
+                            <td>
+
+                                <span class="year-name">
+
+                                    {{ year.name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Период обучения -->
+
+                            <td>
+
+                                <div class="year-period">
+
+                                    <span class="year-period-dates">
+
+                                        <time datetime="{{ year.start_date }}">
+                                            {{ year.start_date_display }}
+                                        </time>
+
+                                        —
+
+                                        <time datetime="{{ year.end_date }}">
+                                            {{ year.end_date_display }}
+                                        </time>
+
+                                    </span>
+
+                                    <span class="year-duration">
+
+                                        Календарных дней: {{ year.duration_days }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Количество дисциплин -->
+
+                            <td>
+
+                                <span class="year-subjects-count">
+
+                                    {{ year.subjects_count }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Статус учебного года -->
+
+                            <td>
+
+                                {% if year.status == "current" %}
+
+                                    <span class="year-status year-status-current">
+
+                                        {{ year.status_name }}
+
+                                    </span>
+
+                                {% elif year.status == "upcoming" %}
+
+                                    <span class="year-status year-status-upcoming">
+
+                                        {{ year.status_name }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="year-status year-status-past">
+
+                                        {{ year.status_name }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Действия -->
+
+                            <td>
+
+                                <div class="year-actions">
+
+                                    <!-- Редактирование -->
+
+                                    <button type="button"
+                                            class="icon-button edit-year-button"
+                                            data-id="{{ year.id }}"
+                                            data-start-date="{{ year.start_date }}"
+                                            data-end-date="{{ year.end_date }}"
+                                            title="Редактировать учебный год"
+                                            aria-label="Редактировать учебный год">
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="m16 3 5 5"/>
+                                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                        </svg>
+
+                                    </button>
+
+
+                                    <!-- Удаление -->
+
+                                    {% if year.subjects_count == 0 %}
+
+                                        <form method="post"
+                                              action="/admin/years/{{ year.id }}/delete"
+                                              class="year-action-form"
+                                              data-confirm-title="Удаление учебного года"
+                                              data-confirm-message="Удалить учебный год «{{ year.name }}»? Это действие невозможно отменить."
+                                              data-confirm-action="Удалить"
+                                              data-confirm-danger="true">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <button type="submit"
+                                                    class="icon-button year-delete-button"
+                                                    title="Удалить учебный год"
+                                                    aria-label="Удалить учебный год">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V3h8v3"/>
+                                                    <path d="m5 6 1 15h12l1-15"/>
+                                                    <path d="M10 10v7M14 10v7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="icon-button year-delete-button"
+                                                title="К учебному году привязаны дисциплины"
+                                                aria-label="Удаление недоступно"
+                                                disabled>
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V3h8v3"/>
+                                                <path d="m5 6 1 15h12l1-15"/>
+                                                <path d="M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="years-empty">
+
+                                {% if years_error %}
+
+                                    Не удалось отобразить учебные годы
+
+                                {% else %}
+
+                                    Учебные годы отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация -->
+
+        <div class="years-pagination">
+
+            <span class="pagination-info"
+                  id="pagination-info">
+
+                {% if years_error %}
+
+                    —
+
+                {% else %}
+
+                    {{ first_year }}–{{ last_year }} из {{ total }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page > 1 %}
+
+                    <a href="{{ previous_url }}"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Предыдущая страница"
+                            aria-label="Предыдущая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page"
+                      id="pagination-page">
+
+                    {{ page }} / {{ total_pages }}
+
+                </span>
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ next_url }}"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Следующая страница"
+                            aria-label="Следующая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Диалог создания и редактирования учебного года -->
+
+<dialog class="years-dialog"
+        id="year-dialog"
+        aria-labelledby="year-dialog-title"
+        data-open="{{ 'true' if open_create or edit_year_id else 'false' }}"
+        data-edit-id="{{ edit_year_id or '' }}"
+        data-today="{{ today }}">
+
+    <div class="years-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="year-dialog-title">
+
+                    {% if edit_year_id %}
+
+                        Редактирование учебного года
+
+                    {% else %}
+
+                        Создание учебного года
+
+                    {% endif %}
+
+                </h2>
+
+                <p id="year-dialog-description">
+
+                    {% if edit_year_id %}
+
+                        Измените границы учебного периода
+
+                    {% else %}
+
+                        Укажите даты нового учебного периода
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="year-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="year-form"
+              method="post"
+              action="{{ '/admin/years/' ~ edit_year_id ~ '/update' if edit_year_id else '/admin/years/create' }}"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Даты учебного периода -->
+
+            <div class="year-date-fields">
+
+                <!-- Дата начала -->
+
+                <div class="form-group">
+
+                    <label for="year-start-date">
+
+                        Дата начала
+
+                    </label>
+
+                    <input type="date"
+                           class="form-control"
+                           id="year-start-date"
+                           name="start_date"
+                           value="{{ form_data.start_date }}"
+                           required>
+
+                </div>
+
+
+                <!-- Дата окончания -->
+
+                <div class="form-group">
+
+                    <label for="year-end-date">
+
+                        Дата окончания
+
+                    </label>
+
+                    <input type="date"
+                           class="form-control"
+                           id="year-end-date"
+                           name="end_date"
+                           value="{{ form_data.end_date }}"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- Предварительная информация об учебном годе -->
+
+            <div class="year-preview"
+                 id="year-preview"
+                 aria-live="polite"
+                 hidden>
+
+                <div class="year-preview-item">
+
+                    <span class="year-preview-label">
+
+                        Учебный год
+
+                    </span>
+
+                    <strong class="year-preview-value"
+                            id="year-preview-name">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+                <div class="year-preview-item">
+
+                    <span class="year-preview-label">
+
+                        Продолжительность
+
+                    </span>
+
+                    <strong class="year-preview-value"
+                            id="year-preview-duration">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+                <div class="year-preview-item">
+
+                    <span class="year-preview-label">
+
+                        Статус
+
+                    </span>
+
+                    <strong class="year-preview-value"
+                            id="year-preview-status">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Информация об учебном годе -->
+
+            <div class="years-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <p id="year-form-notice">
+
+                    {% if edit_year_id %}
+
+                        Новый учебный период не должен пересекаться
+                        с другими учебными годами. Существующие занятия
+                        и ведомости аттестации должны оставаться
+                        в пределах учебного периода.
+
+                    {% else %}
+
+                        Наименование и статус учебного года
+                        определяются автоматически.
+                        Учебные периоды не могут пересекаться.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- Ошибка проверки дат -->
+
+            <div class="years-error"
+                 id="year-date-error"
+                 role="alert"
+                 hidden>
+
+                Дата окончания учебного года должна быть
+                позже даты начала.
+
+            </div>
+
+
+            <!-- Ошибка формы -->
+
+            <div class="years-error"
+                 id="year-form-error"
+                 role="alert"
+                 {% if not form_error %}hidden{% endif %}>
+
+                {{ form_error or '' }}
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="year-dialog-cancel">
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="year-submit"
+                        disabled>
+
+                    {% if edit_year_id %}
+
+                        Сохранить изменения
+
+                    {% else %}
+
+                        Создать
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+<!-- Диалог подтверждения операции -->
+
+<dialog class="years-dialog"
+        id="confirm-dialog"
+        aria-labelledby="confirm-dialog-title">
+
+    <div class="years-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="confirm-dialog-title">
+
+                    Подтверждение действия
+
+                </h2>
+
+                <p>Управление учебным годом</p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="confirm-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- Описание операции -->
+
+        <p id="confirm-dialog-message"></p>
+
+
+        <!-- Предупреждение -->
+
+        <div class="years-form-notice notice-warning">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 7v6M12 17h.01"/>
+            </svg>
+
+            <p>
+
+                При наличии связанных дисциплин
+                удаление учебного года будет запрещено.
+
+            </p>
+
+        </div>
+
+
+        <!-- Кнопки -->
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    id="confirm-dialog-cancel">
+
+                Отмена
+
+            </button>
+
+            <button type="button"
+                    class="button button-danger"
+                    id="confirm-dialog-action">
+
+                Удалить
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/years.js" defer></script>
+{% endblock %}

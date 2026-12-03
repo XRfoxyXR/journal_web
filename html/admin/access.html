@@ -1,0 +1,1006 @@
+{% extends "base.html" %}
+
+{% block title %}Управление доступом — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Управление доступом{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/access.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-access-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+
+            <h1>Управление доступом</h1>
+
+            <p>
+                Управление назначениями пользователей
+                и разрешениями на учебные журналы
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- Информация об управлении доступом -->
+
+    <div class="access-overview">
+
+        <!-- Групповые аккаунты -->
+
+        <div class="card access-overview-card">
+
+            <div class="access-overview-icon">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+
+            </div>
+
+            <div class="access-overview-info">
+
+                <h3>Групповые аккаунты</h3>
+
+                <p>
+                    Назначение учебных групп для просмотра
+                    доступных журналов.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Преподаватели -->
+
+        <div class="card access-overview-card">
+
+            <div class="access-overview-icon">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m22 10-10-5L2 10l10 5 10-5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    <path d="M22 10v6"/>
+                </svg>
+
+            </div>
+
+            <div class="access-overview-info">
+
+                <h3>Преподаватели</h3>
+
+                <p>
+                    Назначение учебных журналов для работы
+                    с оценками и посещаемостью.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Ассистенты -->
+
+        <div class="card access-overview-card">
+
+            <div class="access-overview-icon">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+
+            </div>
+
+            <div class="access-overview-info">
+
+                <h3>Ассистенты</h3>
+
+                <p>
+                    Назначение учебных журналов и разрешений
+                    на работу с отдельными темами.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Управление доступом пользователей -->
+
+    <section class="card access-panel"
+             id="access-users">
+
+        <!-- Заголовок раздела -->
+
+        <header class="access-panel-header">
+
+            <div class="access-panel-heading">
+
+                <div class="access-panel-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Пользователи</h2>
+
+                    <p>
+                        Выберите пользователя для управления
+                        его правами доступа
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="/admin/users"
+               class="button button-secondary">
+
+                Все пользователи
+
+            </a>
+
+        </header>
+
+
+        <!-- Поиск пользователей -->
+
+        <form class="access-search"
+              method="get"
+              action="/admin/access#access-users">
+
+            <!-- Сохранение параметров списка журналов -->
+
+            <input type="hidden"
+                   name="journal_q"
+                   value="{{ journal_q }}">
+
+            <input type="hidden"
+                   name="journal_page"
+                   value="{{ journal_page }}">
+
+
+            <!-- Строка поиска -->
+
+            <div class="access-search-input">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+
+                <input type="search"
+                       class="form-control"
+                       name="user_q"
+                       value="{{ user_q }}"
+                       placeholder="Поиск пользователя"
+                       aria-label="Поиск пользователя"
+                       maxlength="255"
+                       autocomplete="off">
+
+            </div>
+
+            <button type="submit"
+                    class="button button-secondary">
+
+                Найти
+
+            </button>
+
+
+            <!-- Сброс поиска -->
+
+            {% if user_q %}
+
+                <a href="/admin/access?journal_q={{ journal_q | urlencode }}&amp;journal_page={{ journal_page }}#access-users"
+                   class="button button-secondary">
+
+                    Сбросить
+
+                </a>
+
+            {% endif %}
+
+        </form>
+
+
+        <!-- Количество пользователей -->
+
+        <div class="access-list-info">
+
+            <span>
+
+                Всего пользователей:
+
+                <strong>
+
+                    {{ '—' if users_error else users_total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки пользователей -->
+
+        {% if users_error %}
+
+            <div class="access-error" role="alert">
+
+                {{ users_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица пользователей -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table access-users-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Пользователь</th>
+                        <th>Роли</th>
+                        <th>Статус</th>
+                        <th>Доступ</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for account in users %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="access-id">
+
+                                {{ account.id }}
+
+                            </td>
+
+
+                            <!-- Информация о пользователе -->
+
+                            <td>
+
+                                <div class="access-user-info">
+
+                                    <a href="/admin/users/{{ account.id }}"
+                                       class="access-user-name">
+
+                                        {{ account.name }}
+
+                                    </a>
+
+                                    {% if account.description %}
+
+                                        <span class="access-user-description">
+
+                                            {{ account.description }}
+
+                                        </span>
+
+                                    {% endif %}
+
+                                    {% if account.id == user.id %}
+
+                                        <span class="access-current-user">
+
+                                            Текущий аккаунт
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Роли пользователя -->
+
+                            <td>
+
+                                <div class="access-roles">
+
+                                    {% for role in account.roles %}
+
+                                        <span class="access-role access-role-{{ role }}">
+
+                                            {{ role_names.get(role, role) }}
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="access-muted">
+
+                                            Нет ролей
+
+                                        </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Статус пользователя -->
+
+                            <td>
+
+                                {% if account.is_active %}
+
+                                    <span class="status status-success">
+
+                                        Активен
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-danger">
+
+                                        Неактивен
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Управление доступом -->
+
+                            <td>
+
+                                {% set protected_account =
+                                    'admin' in account.roles
+                                    and account.id != user.id %}
+
+                                <a href="/admin/access/users/{{ account.id }}"
+                                   class="button button-secondary access-manage-button">
+
+                                    {% if protected_account %}
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                        </svg>
+
+                                        <span>Просмотр</span>
+
+                                    {% else %}
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                            <path d="m9 12 2 2 4-4"/>
+                                        </svg>
+
+                                        <span>Управление</span>
+
+                                    {% endif %}
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="access-empty">
+
+                                {% if users_error %}
+
+                                    Не удалось отобразить пользователей
+
+                                {% elif user_q %}
+
+                                    Пользователи не найдены
+
+                                {% else %}
+
+                                    Пользователи отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация пользователей -->
+
+        <div class="access-pagination">
+
+            <span class="pagination-info">
+
+                {% if users_error %}
+
+                    —
+
+                {% else %}
+
+                    Страница {{ user_page }} из {{ user_total_pages }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                <!-- Предыдущая страница -->
+
+                {% if user_page > 1 and not users_error %}
+
+                    <a href="{{ user_previous_url }}#access-users"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница пользователей">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Предыдущая страница пользователей"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page">
+
+                    {{ user_page }} / {{ user_total_pages }}
+
+                </span>
+
+
+                <!-- Следующая страница -->
+
+                {% if user_page < user_total_pages and not users_error %}
+
+                    <a href="{{ user_next_url }}#access-users"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница пользователей">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Следующая страница пользователей"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Управление доступом к учебным журналам -->
+
+    <section class="card access-panel"
+             id="access-journals">
+
+        <!-- Заголовок раздела -->
+
+        <header class="access-panel-header">
+
+            <div class="access-panel-heading">
+
+                <div class="access-panel-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        <path d="M8 6h8M8 10h8"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Учебные журналы</h2>
+
+                    <p>
+                        Просмотр преподавателей и ассистентов,
+                        назначенных на учебные журналы
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="/admin/journals"
+               class="button button-secondary">
+
+                Все журналы
+
+            </a>
+
+        </header>
+
+
+        <!-- Поиск учебных журналов -->
+
+        <form class="access-search"
+              method="get"
+              action="/admin/access#access-journals">
+
+            <!-- Сохранение параметров списка пользователей -->
+
+            <input type="hidden"
+                   name="user_q"
+                   value="{{ user_q }}">
+
+            <input type="hidden"
+                   name="user_page"
+                   value="{{ user_page }}">
+
+
+            <!-- Строка поиска -->
+
+            <div class="access-search-input">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+
+                <input type="search"
+                       class="form-control"
+                       name="journal_q"
+                       value="{{ journal_q }}"
+                       placeholder="Поиск по группе, дисциплине или коду"
+                       aria-label="Поиск учебного журнала"
+                       maxlength="255"
+                       autocomplete="off">
+
+            </div>
+
+            <button type="submit"
+                    class="button button-secondary">
+
+                Найти
+
+            </button>
+
+
+            <!-- Сброс поиска -->
+
+            {% if journal_q %}
+
+                <a href="/admin/access?user_q={{ user_q | urlencode }}&amp;user_page={{ user_page }}#access-journals"
+                   class="button button-secondary">
+
+                    Сбросить
+
+                </a>
+
+            {% endif %}
+
+        </form>
+
+
+        <!-- Количество учебных журналов -->
+
+        <div class="access-list-info">
+
+            <span>
+
+                Всего журналов:
+
+                <strong>
+
+                    {{ '—' if journals_error else journals_total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки учебных журналов -->
+
+        {% if journals_error %}
+
+            <div class="access-error" role="alert">
+
+                {{ journals_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица учебных журналов -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table access-journals-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Учебная группа</th>
+                        <th>Дисциплина</th>
+                        <th>Учебный год</th>
+                        <th>Курс / семестр</th>
+                        <th>Статус</th>
+                        <th>Доступ</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for journal in journals %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="access-id">
+
+                                {{ journal.id }}
+
+                            </td>
+
+
+                            <!-- Учебная группа -->
+
+                            <td>
+
+                                <div class="access-group-info">
+
+                                    <span class="access-group-name">
+
+                                        {{ journal.group_name }}
+
+                                    </span>
+
+                                    {% if not journal.group_is_active %}
+
+                                        <span class="access-inactive-label">
+
+                                            Группа неактивна
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Дисциплина -->
+
+                            <td>
+
+                                <div class="access-subject-info">
+
+                                    <span class="access-subject-code">
+
+                                        {{ journal.subject_code }}
+
+                                    </span>
+
+                                    <span class="access-subject-name">
+
+                                        {{ journal.subject_name }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Учебный год -->
+
+                            <td>
+
+                                <span class="access-year">
+
+                                    {{ journal.year_name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Курс и семестр -->
+
+                            <td>
+
+                                <div class="access-journal-period">
+
+                                    <span>
+
+                                        {{ journal.course_number }} курс
+
+                                    </span>
+
+                                    <span>
+
+                                        {{ journal.semester }} семестр
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Статус журнала -->
+
+                            <td>
+
+                                {% if journal.is_active %}
+
+                                    <span class="status status-success">
+
+                                        Активен
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-danger">
+
+                                        Неактивен
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Просмотр назначенных пользователей -->
+
+                            <td>
+
+                                <a href="/admin/access/journals/{{ journal.id }}"
+                                   class="button button-secondary access-manage-button">
+
+                                    <svg class="nav-icon" viewBox="0 0 24 24">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+
+                                    <span>Пользователи</span>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="access-empty">
+
+                                {% if journals_error %}
+
+                                    Не удалось отобразить учебные журналы
+
+                                {% elif journal_q %}
+
+                                    Учебные журналы не найдены
+
+                                {% else %}
+
+                                    Учебные журналы отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация учебных журналов -->
+
+        <div class="access-pagination">
+
+            <span class="pagination-info">
+
+                {% if journals_error %}
+
+                    —
+
+                {% else %}
+
+                    Страница {{ journal_page }} из {{ journal_total_pages }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                <!-- Предыдущая страница -->
+
+                {% if journal_page > 1 and not journals_error %}
+
+                    <a href="{{ journal_previous_url }}#access-journals"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница журналов">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Предыдущая страница журналов"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page">
+
+                    {{ journal_page }} / {{ journal_total_pages }}
+
+                </span>
+
+
+                <!-- Следующая страница -->
+
+                {% if journal_page < journal_total_pages and not journals_error %}
+
+                    <a href="{{ journal_next_url }}#access-journals"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница журналов">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            aria-label="Следующая страница журналов"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

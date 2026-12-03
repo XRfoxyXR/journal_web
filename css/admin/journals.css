@@ -1,0 +1,968 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-journals-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение в административную панель
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Панель учебных журналов
+======================================== */
+
+.admin-journals-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Поиск учебных журналов
+======================================== */
+
+.journals-search {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.journals-search-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.journals-search-input {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.journals-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.journals-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+.journals-search-row .icon-button {
+    flex-shrink: 0;
+
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Фильтры учебных журналов
+======================================== */
+
+.journals-filters {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 16px;
+}
+
+.journals-filters .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.journals-filters .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.journals-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.journals-filter-actions .button {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве журналов
+======================================== */
+
+.journals-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.journals-list-info strong {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Таблица учебных журналов
+======================================== */
+
+.journals-table {
+    width: 100%;
+    min-width: 1240px;
+}
+
+.journals-table th:first-child {
+    width: 60px;
+}
+
+.journals-table th:nth-child(2) {
+    width: 140px;
+}
+
+.journals-table th:nth-child(4) {
+    width: 120px;
+}
+
+.journals-table th:nth-child(5) {
+    width: 65px;
+}
+
+.journals-table th:nth-child(6) {
+    width: 85px;
+}
+
+.journals-table th:nth-child(7) {
+    width: 130px;
+}
+
+.journals-table th:nth-child(8) {
+    width: 70px;
+}
+
+.journals-table th:nth-child(9) {
+    width: 120px;
+}
+
+.journals-table th:last-child {
+    width: 200px;
+}
+.journals-table td {
+    vertical-align: middle;
+}
+
+.journals-id {
+    color: var(--text-muted);
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Учебная группа
+======================================== */
+
+.journal-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.journal-group-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-group-inactive {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border-radius: var(--radius-small);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Дисциплина учебного журнала
+======================================== */
+
+.journal-subject {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.journal-subject-code {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-subject-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Учебный год
+======================================== */
+
+.journal-year {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.journal-year-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.journal-current-year {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border-radius: var(--radius-small);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Курс и семестр
+======================================== */
+
+.journal-number {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Количество студентов
+======================================== */
+
+.journal-students {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.journal-students-count {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.journal-students-hint {
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Количество тем
+======================================== */
+
+.journal-topics-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 32px;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    text-decoration: none;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.journal-topics-count:hover {
+    background: var(--accent-solid);
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   Статус учебного журнала
+======================================== */
+
+.journals-table .status {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Действия с учебным журналом
+======================================== */
+
+.journal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.journal-actions form {
+    margin: 0;
+}
+
+.journal-actions .icon-button {
+    flex-shrink: 0;
+}
+
+.journal-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Редактирование */
+
+.edit-journal-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Активация */
+
+.journal-activate-button:hover:not(:disabled) {
+    background: var(--success-background);
+
+    color: var(--success);
+}
+
+
+/* Деактивация */
+
+.journal-deactivate-button:hover:not(:disabled) {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* Удаление */
+
+.journal-delete-button:hover:not(:disabled) {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пустой список учебных журналов
+======================================== */
+
+.journals-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.journals-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.journals-pagination .icon-button {
+    text-decoration: none;
+}
+
+.journals-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.journals-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.journals-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.journals-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.journals-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.journals-form-notice[hidden] {
+    display: none;
+}
+
+.journals-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.journals-form-notice > div {
+    min-width: 0;
+}
+
+.journals-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.journals-form-notice a {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.journals-form-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Диалоговое окно
+======================================== */
+
+.journals-dialog {
+    width: min(600px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.journals-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.journals-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.journals-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.journals-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.journals-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.journals-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.journals-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.journals-dialog .dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.journals-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Форма учебного журнала
+======================================== */
+
+#journal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#journal-form .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+#journal-form .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+#journal-form .form-control:disabled {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Поля курса и семестра
+======================================== */
+
+.journal-number-fields {
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 16px;
+}
+
+.journal-number-fields input {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.journals-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .journals-filters {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .admin-journals-page {
+        gap: 18px;
+    }
+
+    .admin-journals-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .journals-search {
+        gap: 16px;
+    }
+
+    .journals-search-row {
+        flex-wrap: wrap;
+    }
+
+    .journals-search-input {
+        flex-basis: 100%;
+    }
+
+    .journals-search-row > .button {
+        flex: 1;
+    }
+
+    .journals-filters {
+        gap: 12px;
+    }
+
+    .journals-filter-actions {
+        padding-bottom: 16px;
+    }
+
+    .journals-filter-actions .button {
+        flex: 1;
+    }
+
+    .journals-pagination {
+        flex-wrap: wrap;
+    }
+
+    .journals-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-journals-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-journals-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-journals-page .page-actions .button {
+        width: 100%;
+    }
+
+    .journals-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journals-filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .journals-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .journals-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .journal-number-fields {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .journals-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .journals-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}
+
+/* Управление доступом */
+
+.journal-access-button {
+    text-decoration: none;
+}
+
+.journal-access-button:hover {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}

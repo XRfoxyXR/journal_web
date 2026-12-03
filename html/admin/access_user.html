@@ -1,0 +1,1570 @@
+{% extends "base.html" %}
+
+{% block title %}Доступ пользователя — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Управление доступом / Пользователь{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/access.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-access-page">
+
+    <!-- Возвращение к управлению доступом -->
+
+    <a href="/admin/access" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Управление доступом</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+
+            <h1>Доступ пользователя</h1>
+
+            <p>
+                Управление назначенными учебными группами,
+                журналами и разрешениями
+            </p>
+
+        </div>
+
+        {% if access_user %}
+
+            <div class="page-actions">
+
+                <a href="/admin/users/{{ access_user.id }}"
+                   class="button button-secondary">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                    </svg>
+
+                    <span>Профиль пользователя</span>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="access-notice" role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="access-error" role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка загрузки пользователя -->
+
+    {% if access_error %}
+
+        <div class="access-error" role="alert">
+
+            {{ access_error }}
+
+        </div>
+
+    {% endif %}
+
+
+    {% if access_user %}
+
+        <!-- Карточка пользователя -->
+
+        <section class="card access-entity-card">
+
+            <div class="access-entity-header">
+
+                <div class="access-entity-icon">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                    </svg>
+
+                </div>
+
+                <div class="access-entity-info">
+
+                    <div class="access-entity-meta">
+
+                        <span class="access-entity-id">
+
+                            ID: {{ access_user.id }}
+
+                        </span>
+
+                        {% if access_user.is_active %}
+
+                            <span class="status status-success">
+
+                                Активен
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-danger">
+
+                                Неактивен
+
+                            </span>
+
+                        {% endif %}
+
+                        {% if access_user.id == user.id %}
+
+                            <span class="access-current-user">
+
+                                Текущий аккаунт
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <h2>{{ access_user.name }}</h2>
+
+                    <div class="access-roles">
+
+                        {% for role in access_user.roles %}
+
+                            <span class="access-role access-role-{{ role }}">
+
+                                {{ role_names.get(role, role) }}
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="access-muted">
+
+                                Нет назначенных ролей
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Статистика назначений -->
+
+            <div class="access-entity-stats">
+
+                <div class="access-entity-stat">
+
+                    <span class="access-entity-stat-label">
+
+                        Назначено учебных групп
+
+                    </span>
+
+                    <span class="access-entity-stat-value">
+
+                        {{ assigned_groups | length }}
+
+                    </span>
+
+                </div>
+
+                <div class="access-entity-stat">
+
+                    <span class="access-entity-stat-label">
+
+                        Назначено учебных журналов
+
+                    </span>
+
+                    <span class="access-entity-stat-value">
+
+                        {{ assigned_journals | length }}
+
+                    </span>
+
+                </div>
+
+                {% if 'assistant' in access_user.roles %}
+
+                    <div class="access-entity-stat">
+
+                        <span class="access-entity-stat-label">
+
+                            Разрешений на темы
+
+                        </span>
+
+                        <span class="access-entity-stat-value">
+
+                            {{ assigned_journals | sum(attribute='allowed_topics_count') }}
+
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Защищённый административный аккаунт -->
+
+        {% if not can_manage_access %}
+
+            <div class="access-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+
+                <div>
+
+                    <p>
+
+                        Назначения другого администратора
+                        доступны только для просмотра.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Права администратора -->
+
+        {% if 'admin' in access_user.roles %}
+
+            <div class="access-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+
+                <div>
+
+                    <p>
+
+                        Администратору доступны все учебные журналы
+                        в рамках административных полномочий.
+                        Отдельные назначения не требуются
+                        для административного доступа.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Неактивный пользователь -->
+
+        {% if not access_user.is_active %}
+
+            <div class="access-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <div>
+
+                    <p>
+
+                        Аккаунт деактивирован.
+                        Назначения сохраняются, но пользователь
+                        не может воспользоваться ими до активации аккаунта.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Отсутствие подходящих ролей -->
+
+        {% if 'group' not in access_user.roles
+              and 'teacher' not in access_user.roles
+              and 'assistant' not in access_user.roles
+              and 'admin' not in access_user.roles %}
+
+            <div class="access-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <div>
+
+                    <p>
+
+                        Пользователь не имеет ролей,
+                        позволяющих назначать учебные группы
+                        или учебные журналы.
+
+                    </p>
+
+                    <a href="/admin/users/{{ access_user.id }}?tab=roles">
+
+                        Управление ролями пользователя
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Некорректная комбинация ролей -->
+
+        {% if 'group' in access_user.roles
+              and access_user.roles | length > 1 %}
+
+            <div class="access-error" role="alert">
+
+                Групповая роль не может совмещаться с другими ролями.
+                Предоставление новых назначений недоступно.
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Назначенные учебные группы -->
+
+        {% if 'group' in access_user.roles or assigned_groups %}
+
+            <section class="card access-panel">
+
+                <!-- Заголовок раздела -->
+
+                <header class="access-panel-header">
+
+                    <div class="access-panel-heading">
+
+                        <div class="access-panel-icon">
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Учебные группы</h2>
+
+                            <p>
+                                Группы, доступные данному аккаунту
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% if can_assign_groups %}
+
+                        <button type="button"
+                                class="button button-primary"
+                                data-open-dialog="assign-group-dialog"
+                                {% if not available_groups or groups_error %}disabled{% endif %}>
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+
+                            <span>Назначить группу</span>
+
+                        </button>
+
+                    {% endif %}
+
+                </header>
+
+
+                <!-- Ошибка загрузки справочника групп -->
+
+                {% if groups_error %}
+
+                    <div class="access-error" role="alert">
+
+                        {{ groups_error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Количество назначений -->
+
+                <div class="access-list-info">
+
+                    <span>
+
+                        Назначено групп:
+
+                        <strong>
+
+                            {{ assigned_groups | length }}
+
+                        </strong>
+
+                    </span>
+
+                    {% if can_assign_groups and not groups_error %}
+
+                        <span>
+
+                            Доступно для назначения:
+
+                            <strong>
+
+                                {{ available_groups | length }}
+
+                            </strong>
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Таблица назначенных групп -->
+
+                <div class="table-wrapper">
+
+                    <table class="data-table access-assigned-groups-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Учебная группа</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for group in assigned_groups %}
+
+                                <tr>
+
+                                    <!-- Идентификатор группы -->
+
+                                    <td class="access-id">
+
+                                        {{ group.group_id }}
+
+                                    </td>
+
+
+                                    <!-- Наименование группы -->
+
+                                    <td>
+
+                                        <span class="access-group-name">
+
+                                            {{ group.group_name }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- Статус группы -->
+
+                                    <td>
+
+                                        {% if group.is_active %}
+
+                                            <span class="status status-success">
+
+                                                Активна
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status status-danger">
+
+                                                Неактивна
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- Отзыв доступа -->
+
+                                    <td>
+
+                                        <div class="access-actions">
+
+                                            {% if can_manage_access %}
+
+                                                <form method="post"
+                                                      action="/admin/access/users/{{ user_id }}/groups/{{ group.group_id }}/remove"
+                                                      class="access-action-form"
+                                                      data-confirm="Отозвать доступ пользователя к группе «{{ group.group_name }}»?">
+
+                                                    <input type="hidden"
+                                                           name="csrf_token"
+                                                           value="{{ csrf_token }}">
+
+                                                    <button type="submit"
+                                                            class="icon-button access-remove-button"
+                                                            title="Отозвать доступ к группе"
+                                                            aria-label="Отозвать доступ к группе">
+
+                                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                                            <path d="M3 6h18"/>
+                                                            <path d="M8 6V3h8v3"/>
+                                                            <path d="m5 6 1 15h12l1-15"/>
+                                                            <path d="M10 10v7M14 10v7"/>
+                                                        </svg>
+
+                                                    </button>
+
+                                                </form>
+
+                                            {% else %}
+
+                                                <span class="access-muted">
+
+                                                    Только просмотр
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="4"
+                                        class="access-empty">
+
+                                        Учебные группы не назначены
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Отсутствие доступных групп -->
+
+                {% if can_assign_groups
+                      and not available_groups
+                      and not groups_error %}
+
+                    <div class="access-form-notice">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 11v5M12 7h.01"/>
+                        </svg>
+
+                        <p>
+
+                            Нет дополнительных учебных групп,
+                            доступных для назначения.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- Назначенные учебные журналы -->
+
+        {% if 'teacher' in access_user.roles
+              or 'assistant' in access_user.roles
+              or assigned_journals %}
+
+            <section class="card access-panel">
+
+                <!-- Заголовок раздела -->
+
+                <header class="access-panel-header">
+
+                    <div class="access-panel-heading">
+
+                        <div class="access-panel-icon">
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                <path d="M8 6h8M8 10h8"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Учебные журналы</h2>
+
+                            <p>
+                                Журналы, назначенные пользователю
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% if can_assign_journals %}
+
+                        <button type="button"
+                                class="button button-primary"
+                                data-open-dialog="assign-journal-dialog"
+                                {% if not available_journals or journals_error %}disabled{% endif %}>
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+
+                            <span>Назначить журнал</span>
+
+                        </button>
+
+                    {% endif %}
+
+                </header>
+
+
+                <!-- Ошибка загрузки справочника журналов -->
+
+                {% if journals_error %}
+
+                    <div class="access-error" role="alert">
+
+                        {{ journals_error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Количество назначений -->
+
+                <div class="access-list-info">
+
+                    <span>
+
+                        Назначено журналов:
+
+                        <strong>
+
+                            {{ assigned_journals | length }}
+
+                        </strong>
+
+                    </span>
+
+                    {% if can_assign_journals and not journals_error %}
+
+                        <span>
+
+                            Доступно для назначения:
+
+                            <strong>
+
+                                {{ available_journals | length }}
+
+                            </strong>
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Таблица назначенных журналов -->
+
+                <div class="table-wrapper">
+
+                    <table class="data-table access-assigned-journals-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Учебная группа</th>
+                                <th>Дисциплина</th>
+                                <th>Курс / семестр</th>
+                                <th>Статус</th>
+
+                                {% if 'assistant' in access_user.roles %}
+
+                                    <th>Разрешённые темы</th>
+
+                                {% endif %}
+
+                                <th>Действия</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for journal in assigned_journals %}
+
+                                <tr>
+
+                                    <!-- Идентификатор журнала -->
+
+                                    <td class="access-id">
+
+                                        {{ journal.journal_id }}
+
+                                    </td>
+
+
+                                    <!-- Учебная группа -->
+
+                                    <td>
+
+                                        <span class="access-group-name">
+
+                                            {{ journal.group_name }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- Дисциплина -->
+
+                                    <td>
+
+                                        <div class="access-subject-info">
+
+                                            <span class="access-subject-code">
+
+                                                {{ journal.subject_code }}
+
+                                            </span>
+
+                                            <span class="access-subject-name">
+
+                                                {{ journal.subject_name }}
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- Курс и семестр -->
+
+                                    <td>
+
+                                        <div class="access-journal-period">
+
+                                            <span>
+
+                                                {{ journal.course_number }} курс
+
+                                            </span>
+
+                                            <span>
+
+                                                {{ journal.semester }} семестр
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- Статус журнала -->
+
+                                    <td>
+
+                                        {% if journal.is_active %}
+
+                                            <span class="status status-success">
+
+                                                Активен
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status status-danger">
+
+                                                Неактивен
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- Разрешения ассистента -->
+
+                                    {% if 'assistant' in access_user.roles %}
+
+                                        <td>
+
+                                            <div class="access-topic-permissions">
+
+                                                <span class="access-permission-count">
+
+                                                    {{ journal.allowed_topics_count }}
+                                                    /
+                                                    {{ journal.topics_count }}
+
+                                                </span>
+
+                                                {% if journal.allowed_topics_count == 0 %}
+
+                                                    <span class="access-permission-label access-permission-none">
+
+                                                        Нет разрешений
+
+                                                    </span>
+
+                                                {% elif journal.allowed_topics_count == journal.topics_count %}
+
+                                                    <span class="access-permission-label access-permission-all">
+
+                                                        Все темы
+
+                                                    </span>
+
+                                                {% else %}
+
+                                                    <span class="access-permission-label access-permission-partial">
+
+                                                        Частичный доступ
+
+                                                    </span>
+
+                                                {% endif %}
+
+                                                <progress class="access-permission-progress"
+                                                          value="{{ journal.allowed_topics_count }}"
+                                                          max="{{ journal.topics_count or 1 }}"
+                                                          aria-label="Количество разрешённых тем">
+
+                                                </progress>
+
+                                            </div>
+
+                                        </td>
+
+                                    {% endif %}
+
+
+                                    <!-- Действия -->
+
+                                    <td>
+
+                                        <div class="access-actions">
+
+                                            <!-- Пользователи журнала -->
+
+                                            <a href="/admin/access/journals/{{ journal.journal_id }}"
+                                               class="icon-button access-journal-users-button"
+                                               title="Пользователи журнала"
+                                               aria-label="Пользователи журнала">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                                    <circle cx="9" cy="7" r="4"/>
+                                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                                </svg>
+
+                                            </a>
+
+
+                                            <!-- Разрешения на темы -->
+
+                                            {% if 'assistant' in access_user.roles
+                                                  and 'group' not in access_user.roles %}
+
+                                                <a href="/admin/access/users/{{ user_id }}/journals/{{ journal.journal_id }}/topics"
+                                                   class="icon-button access-topics-button"
+                                                   title="{{ 'Настроить разрешения на темы' if can_manage_topics else 'Просмотреть разрешения на темы' }}"
+                                                   aria-label="Разрешения на темы">
+
+                                                    <svg class="nav-icon" viewBox="0 0 24 24">
+                                                        <path d="m3 6 2 2 4-4"/>
+                                                        <path d="M11 6h10"/>
+                                                        <path d="m3 12 2 2 4-4"/>
+                                                        <path d="M11 12h10"/>
+                                                        <path d="m3 18 2 2 4-4"/>
+                                                        <path d="M11 18h10"/>
+                                                    </svg>
+
+                                                </a>
+
+                                            {% endif %}
+
+
+                                            <!-- Отзыв доступа -->
+
+                                            {% if can_manage_access %}
+
+                                                <form method="post"
+                                                      action="/admin/access/users/{{ user_id }}/journals/{{ journal.journal_id }}/remove"
+                                                      class="access-action-form"
+                                                      data-confirm="Отозвать доступ к журналу «{{ journal.subject_name }}» группы «{{ journal.group_name }}»? Разрешения ассистента на темы этого журнала также будут удалены.">
+
+                                                    <input type="hidden"
+                                                           name="csrf_token"
+                                                           value="{{ csrf_token }}">
+
+                                                    <button type="submit"
+                                                            class="icon-button access-remove-button"
+                                                            title="Отозвать доступ к журналу"
+                                                            aria-label="Отозвать доступ к журналу">
+
+                                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                                            <path d="M3 6h18"/>
+                                                            <path d="M8 6V3h8v3"/>
+                                                            <path d="m5 6 1 15h12l1-15"/>
+                                                            <path d="M10 10v7M14 10v7"/>
+                                                        </svg>
+
+                                                    </button>
+
+                                                </form>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="{{ 7 if 'assistant' in access_user.roles else 6 }}"
+                                        class="access-empty">
+
+                                        Учебные журналы не назначены
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Отсутствие доступных журналов -->
+
+                {% if can_assign_journals
+                      and not available_journals
+                      and not journals_error %}
+
+                    <div class="access-form-notice">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 11v5M12 7h.01"/>
+                        </svg>
+
+                        <p>
+
+                            Нет дополнительных учебных журналов,
+                            доступных для назначения.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Информация о разрешениях ассистента -->
+
+                {% if 'assistant' in access_user.roles %}
+
+                    <div class="access-form-notice">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 11v5M12 7h.01"/>
+                        </svg>
+
+                        <div>
+
+                            <p>
+
+                                Разрешения ассистента на темы
+                                настраиваются отдельно для каждого
+                                назначенного учебного журнала.
+
+                            </p>
+
+                            <p>
+
+                                Новые темы дисциплины автоматически
+                                не включаются в список разрешений.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+
+<!-- Диалог назначения учебной группы -->
+
+{% if access_user and can_assign_groups %}
+
+    <dialog class="access-dialog"
+            id="assign-group-dialog"
+            aria-labelledby="assign-group-title"
+            data-open="{{ 'true' if open_group_form else 'false' }}">
+
+        <div class="access-dialog-content">
+
+            <header class="dialog-header">
+
+                <div>
+
+                    <h2 id="assign-group-title">
+
+                        Назначение учебной группы
+
+                    </h2>
+
+                    <p>
+
+                        Предоставление доступа к учебной группе
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <form method="post"
+                  action="/admin/access/users/{{ user_id }}/groups/assign"
+                  class="access-assignment-form">
+
+                <!-- CSRF-защита -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+
+                <!-- Пользователь -->
+
+                <div class="access-form-account">
+
+                    <span class="access-form-account-label">
+
+                        Пользователь
+
+                    </span>
+
+                    <span class="access-form-account-name">
+
+                        {{ access_user.name }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- Выбор учебной группы -->
+
+                <div class="form-group">
+
+                    <label for="assign-group">
+
+                        Учебная группа
+
+                    </label>
+
+                    <select class="form-control"
+                            id="assign-group"
+                            name="group_id"
+                            required>
+
+                        <option value="">
+
+                            Выберите учебную группу
+
+                        </option>
+
+                        {% for group in available_groups %}
+
+                            <option value="{{ group.id }}"
+                                    {% if (selected_group_id | string) == (group.id | string) %}selected{% endif %}>
+
+                                {{ group.name }}{% if not group.is_active %} (неактивна){% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <span class="form-hint">
+
+                        Отображаются группы, которые ещё
+                        не назначены пользователю.
+
+                    </span>
+
+                </div>
+
+
+                <!-- Информация о назначении -->
+
+                <div class="access-form-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <p>
+
+                        Групповой аккаунт получит доступ
+                        к просмотру активных учебных журналов
+                        назначенной группы, если группа активна.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Ошибка загрузки групп -->
+
+                {% if groups_error %}
+
+                    <div class="access-error" role="alert">
+
+                        {{ groups_error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Ошибка выполнения операции -->
+
+                <div class="access-error access-form-error"
+                     role="alert"
+                     {% if not form_error or not open_group_form %}hidden{% endif %}>
+
+                    {{ form_error if open_group_form else '' }}
+
+                </div>
+
+
+                <!-- Кнопки -->
+
+                <div class="dialog-actions">
+
+                    <button type="button"
+                            class="button button-secondary"
+                            data-close-dialog>
+
+                        Отмена
+
+                    </button>
+
+                    <button type="submit"
+                            class="button button-primary"
+                            {% if not available_groups or groups_error %}disabled{% endif %}>
+
+                        Назначить группу
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+{% endif %}
+
+
+<!-- Диалог назначения учебного журнала -->
+
+{% if access_user and can_assign_journals %}
+
+    <dialog class="access-dialog access-journal-dialog"
+            id="assign-journal-dialog"
+            aria-labelledby="assign-journal-title"
+            data-open="{{ 'true' if open_journal_form else 'false' }}">
+
+        <div class="access-dialog-content">
+
+            <header class="dialog-header">
+
+                <div>
+
+                    <h2 id="assign-journal-title">
+
+                        Назначение учебного журнала
+
+                    </h2>
+
+                    <p>
+
+                        Предоставление доступа к учебному журналу
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <form method="post"
+                  action="/admin/access/users/{{ user_id }}/journals/assign"
+                  class="access-assignment-form">
+
+                <!-- CSRF-защита -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+
+                <!-- Пользователь -->
+
+                <div class="access-form-account">
+
+                    <span class="access-form-account-label">
+
+                        Пользователь
+
+                    </span>
+
+                    <span class="access-form-account-name">
+
+                        {{ access_user.name }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- Поиск учебного журнала -->
+
+                <div class="form-group">
+
+                    <label for="assign-journal-search">
+
+                        Поиск журнала
+
+                    </label>
+
+                    <input type="search"
+                           class="form-control"
+                           id="assign-journal-search"
+                           placeholder="Группа, дисциплина, код или учебный год"
+                           maxlength="255"
+                           autocomplete="off">
+
+                </div>
+
+
+                <!-- Выбор учебного журнала -->
+
+                <div class="form-group">
+
+                    <label for="assign-journal">
+
+                        Учебный журнал
+
+                    </label>
+
+                    <select class="form-control"
+                            id="assign-journal"
+                            name="journal_id"
+                            required>
+
+                        <option value="">
+
+                            Выберите учебный журнал
+
+                        </option>
+
+                        {% for journal in available_journals %}
+
+                            <option value="{{ journal.id }}"
+                                    {% if (selected_journal_id | string) == (journal.id | string) %}selected{% endif %}>
+
+                                {{ journal.group_name }} —
+                                {{ journal.subject_code }} —
+                                {{ journal.subject_name }}
+                                ({{ journal.year_name }},
+                                {{ journal.semester }} семестр)
+                                {% if not journal.is_active %} — неактивен{% endif %}
+                                {% if not journal.group_is_active %} — группа неактивна{% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <span class="form-hint">
+
+                        Отображаются журналы, которые ещё
+                        не назначены пользователю.
+
+                    </span>
+
+                    <span class="form-hint"
+                          id="assign-journal-count"
+                          aria-live="polite">
+
+                        Доступно журналов: {{ available_journals | length }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- Информация о назначении -->
+
+                <div class="access-form-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <div>
+
+                        {% if 'teacher' in access_user.roles %}
+
+                            <p>
+
+                                Преподаватель получит назначение
+                                на учебный журнал. Возможность
+                                выполнения учебных операций
+                                определяется его полномочиями
+                                и состоянием журнала.
+
+                            </p>
+
+                        {% endif %}
+
+                        {% if 'assistant' in access_user.roles %}
+
+                            <p>
+
+                                Для роли ассистента после назначения
+                                журнала необходимо отдельно
+                                настроить разрешения на темы.
+
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Ошибка загрузки журналов -->
+
+                {% if journals_error %}
+
+                    <div class="access-error" role="alert">
+
+                        {{ journals_error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Ошибка выполнения операции -->
+
+                <div class="access-error access-form-error"
+                     role="alert"
+                     {% if not form_error or not open_journal_form %}hidden{% endif %}>
+
+                    {{ form_error if open_journal_form else '' }}
+
+                </div>
+
+
+                <!-- Кнопки -->
+
+                <div class="dialog-actions">
+
+                    <button type="button"
+                            class="button button-secondary"
+                            data-close-dialog>
+
+                        Отмена
+
+                    </button>
+
+                    <button type="submit"
+                            class="button button-primary"
+                            {% if not available_journals or journals_error %}disabled{% endif %}>
+
+                        Назначить журнал
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/access.js" defer></script>
+{% endblock %}

@@ -1,0 +1,742 @@
+/* ========================================
+   Страница управления пользователем
+======================================== */
+
+.admin-user-page {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+}
+
+.admin-user-page [hidden],
+.admin-user-dialog [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   Ссылка назад
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    gap: 8px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--text);
+}
+
+.admin-back-link .nav-icon {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ========================================
+   Загрузка и ошибки
+======================================== */
+
+.admin-user-loading {
+    padding: 40px 20px;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+.admin-user-error {
+    padding: 14px 18px;
+
+    background: var(--danger-background);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    color: var(--danger);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Основное содержимое
+======================================== */
+
+#user-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+}
+
+.admin-user-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Карточка пользователя
+======================================== */
+
+.admin-user-summary {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 26px;
+}
+
+.admin-user-avatar {
+    width: 76px;
+    height: 76px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent-background);
+
+    border-radius: var(--radius-large);
+
+    color: var(--accent-text);
+}
+
+.admin-user-avatar svg {
+    width: 38px;
+    height: 38px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-user-summary-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.admin-user-summary-info h1 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 25px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-user-summary-info p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.admin-user-summary-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.user-role-tag {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+
+    border-radius: var(--radius-small);
+
+    color: var(--accent-text);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   Вкладки
+======================================== */
+
+.admin-user-tabs {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    overflow-x: auto;
+}
+
+.admin-user-tab {
+    flex: 1;
+    flex-shrink: 0;
+
+    padding: 12px 18px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.admin-user-tab:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.admin-user-tab.active {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* ========================================
+   Разделы страницы
+======================================== */
+
+.admin-user-section {
+    min-width: 0;
+
+    padding: 24px;
+}
+
+.admin-user-section-header {
+    margin-bottom: 24px;
+}
+
+.admin-user-section-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.admin-user-section-header p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-user-section textarea {
+    resize: vertical;
+
+    min-height: 110px;
+}
+
+
+/* ========================================
+   Кнопки действий
+======================================== */
+
+.admin-user-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.admin-user-page button:disabled,
+.admin-user-dialog button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.admin-user-notice {
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.notice-warning {
+    background: var(--warning-background);
+
+    border-color: var(--warning);
+
+    color: var(--warning);
+}
+
+
+/* ========================================
+   Опасные действия
+======================================== */
+
+.danger-section {
+    border-color: var(--danger);
+}
+
+.danger-section .admin-user-section-header h2 {
+    color: var(--danger);
+}
+
+.danger-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.danger-action:last-child {
+    padding-bottom: 0;
+}
+
+.danger-action-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.danger-action-info h3 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.danger-action-info p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Назначенные роли
+======================================== */
+
+.admin-user-roles {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-user-role {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.admin-user-role:last-child {
+    padding-bottom: 0;
+}
+
+.admin-user-role-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.admin-user-role-info h3 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.admin-user-role-info p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.role-protected {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   Код доступа
+======================================== */
+
+.access-code-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.access-code-input {
+    flex: 1;
+
+    min-width: 0;
+
+    font-family: monospace;
+    font-size: 20px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    text-align: center;
+}
+
+.access-code-input::placeholder {
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Авторизационные сеансы
+======================================== */
+
+.sessions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+}
+
+.admin-user-sessions {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-user-session {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.session-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface-secondary);
+
+    border-radius: var(--radius);
+
+    color: var(--accent);
+}
+
+.session-icon .nav-icon {
+    width: 26px;
+    height: 26px;
+}
+
+.session-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.session-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.session-title h3 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.session-info p {
+    margin: 5px 0;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.session-current {
+    padding: 4px 8px;
+
+    background: var(--success-background);
+
+    border-radius: var(--radius-small);
+
+    color: var(--success);
+
+    font-size: 11px;
+}
+
+.admin-user-empty {
+    padding: 24px 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.admin-user-dialog {
+    width: calc(100% - 32px);
+    max-width: 500px;
+
+    max-height: calc(100dvh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    color: var(--text);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.admin-user-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.admin-user-dialog-content {
+    padding: 26px;
+}
+
+.admin-user-dialog-content h2 {
+    margin: 0 0 14px;
+
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.admin-user-dialog-content p {
+    margin: 0 0 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+html:has(.admin-user-dialog[open]) {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   Мобильные устройства
+======================================== */
+
+@media (max-width: 650px) {
+
+    .admin-user-page,
+    #user-content,
+    .admin-user-panel {
+        gap: 18px;
+    }
+
+    .admin-user-summary {
+        flex-wrap: wrap;
+
+        gap: 14px;
+
+        padding: 18px;
+    }
+
+    .admin-user-avatar {
+        width: 58px;
+        height: 58px;
+    }
+
+    .admin-user-avatar svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .admin-user-summary-info h1 {
+        font-size: 20px;
+    }
+
+    #user-refresh {
+        width: 100%;
+    }
+
+    .admin-user-section {
+        padding: 18px;
+    }
+
+    .admin-user-tab {
+        padding: 11px 14px;
+    }
+
+    .danger-action,
+    .admin-user-role {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .danger-action .button,
+    .admin-user-role .button {
+        width: 100%;
+    }
+
+    .access-code-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .access-code-wrapper .access-code-input {
+        flex-basis: 100%;
+    }
+
+    .access-code-wrapper .button {
+        flex: 1;
+    }
+
+    .access-code-input {
+        font-size: 17px;
+
+        letter-spacing: 2px;
+    }
+
+    .sessions-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-user-session {
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+
+    .admin-user-session > .button {
+        width: 100%;
+    }
+
+    .admin-user-actions .button {
+        flex: 1;
+    }
+
+    .admin-user-dialog-content {
+        padding: 20px;
+    }
+}

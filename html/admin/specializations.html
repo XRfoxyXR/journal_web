@@ -1,0 +1,694 @@
+{% extends "base.html" %}
+
+{% block title %}Специальности — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Специальности{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/specializations.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-specializations-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Специальности</h1>
+            <p>Управление справочником специальностей</p>
+        </div>
+
+        <div class="page-actions">
+
+            <button type="button"
+                    class="button button-primary"
+                    id="create-specialization-button">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                <span>Создать специальность</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="specializations-notice"
+             role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Список специальностей -->
+
+    <section class="card admin-specializations-panel">
+
+        <!-- Поиск -->
+
+        <form class="specializations-search"
+              id="specializations-search-form"
+              method="get"
+              action="/admin/specializations">
+
+            <div class="specializations-search-input">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+
+                <input type="search"
+                       class="form-control"
+                       id="specializations-search"
+                       name="q"
+                       value="{{ q }}"
+                       placeholder="Поиск по наименованию или коду"
+                       aria-label="Поиск специальностей"
+                       maxlength="255"
+                       autocomplete="off">
+
+            </div>
+
+            <button type="submit"
+                    class="button button-secondary">
+
+                Найти
+
+            </button>
+
+            <a href="{{ refresh_url }}"
+               class="icon-button"
+               id="specializations-refresh"
+               title="Обновить список"
+               aria-label="Обновить список">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 7v5h-5"/>
+                    <path d="M4 17v-5h5"/>
+                    <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                    <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                </svg>
+
+            </a>
+
+        </form>
+
+
+        <!-- Количество специальностей -->
+
+        <div class="specializations-list-info">
+
+            <span>
+                Всего специальностей:
+
+                <strong id="specializations-total">
+                    {{ total }}
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Сообщение об ошибке -->
+
+        {% if error_message %}
+
+            <div class="specializations-error"
+                 id="specializations-error"
+                 role="alert">
+
+                {{ error_message }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table specializations-table"
+                   id="specializations-table">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Код</th>
+                        <th>Наименование</th>
+                        <th>Учебные группы</th>
+                        <th>Действия</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="specializations-list">
+
+                    {% for specialization in specializations %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="specializations-id">
+
+                                {{ specialization.id }}
+
+                            </td>
+
+
+                            <!-- Код -->
+
+                            <td>
+
+                                <span class="specialization-code">
+
+                                    {{ specialization.code }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Наименование -->
+
+                            <td>
+
+                                <span class="specialization-name">
+
+                                    {{ specialization.name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Количество учебных групп -->
+
+                            <td>
+
+                                <span class="specialization-groups-count">
+
+                                    {{ specialization.groups_count }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Действия -->
+
+                            <td>
+
+                                <div class="specialization-actions">
+
+                                    <button type="button"
+                                            class="icon-button edit-specialization-button"
+                                            data-id="{{ specialization.id }}"
+                                            data-name="{{ specialization.name }}"
+                                            data-code="{{ specialization.code }}"
+                                            title="Редактировать специальность"
+                                            aria-label="Редактировать специальность">
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="m16 3 5 5"/>
+                                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                        </svg>
+
+                                    </button>
+
+                                    {% if specialization.groups_count == 0 %}
+
+                                        <form method="post"
+                                              action="/admin/specializations/{{ specialization.id }}/delete"
+                                              class="delete-specialization-form"
+                                              data-name="{{ specialization.name }}">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <button type="submit"
+                                                    class="icon-button specialization-delete-button"
+                                                    title="Удалить специальность"
+                                                    aria-label="Удалить специальность">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V3h8v3"/>
+                                                    <path d="m5 6 1 15h12l1-15"/>
+                                                    <path d="M10 10v7M14 10v7"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="icon-button specialization-delete-button"
+                                                title="К специальности привязаны учебные группы"
+                                                aria-label="Удаление недоступно"
+                                                disabled>
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V3h8v3"/>
+                                                <path d="m5 6 1 15h12l1-15"/>
+                                                <path d="M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="specializations-empty">
+
+                                {% if error_message %}
+
+                                    Не удалось отобразить специальности
+
+                                {% elif q %}
+
+                                    Специальности не найдены
+
+                                {% else %}
+
+                                    Специальности отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация -->
+
+        <div class="specializations-pagination">
+
+            <span class="pagination-info"
+                  id="pagination-info">
+
+                {{ first_specialization }}–{{ last_specialization }} из {{ total }}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page > 1 %}
+
+                    <a href="{{ previous_url }}"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Предыдущая страница"
+                            aria-label="Предыдущая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page"
+                      id="pagination-page">
+
+                    {{ page }} / {{ total_pages }}
+
+                </span>
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ next_url }}"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Следующая страница"
+                            aria-label="Следующая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Диалог создания и редактирования специальности -->
+
+<dialog class="specializations-dialog"
+        id="specialization-dialog"
+        aria-labelledby="specialization-dialog-title"
+        data-open="{{ 'true' if open_create or edit_specialization_id else 'false' }}"
+        data-edit-id="{{ edit_specialization_id or '' }}">
+
+    <div class="specializations-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="specialization-dialog-title">
+
+                    {% if edit_specialization_id %}
+
+                        Редактирование специальности
+
+                    {% else %}
+
+                        Создание специальности
+
+                    {% endif %}
+
+                </h2>
+
+                <p id="specialization-dialog-description">
+
+                    {% if edit_specialization_id %}
+
+                        Измените данные специальности
+
+                    {% else %}
+
+                        Укажите данные новой специальности
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="specialization-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="specialization-form"
+              method="post"
+              action="{{ '/admin/specializations/' ~ edit_specialization_id ~ '/update' if edit_specialization_id else '/admin/specializations/create' }}"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Наименование -->
+
+            <div class="form-group">
+
+                <label for="specialization-name">
+                    Наименование
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="specialization-name"
+                       name="name"
+                       value="{{ form_data.name }}"
+                       maxlength="255"
+                       placeholder="Введите наименование специальности"
+                       required>
+
+            </div>
+
+
+            <!-- Код специальности -->
+
+            <div class="form-group">
+
+                <label for="specialization-code">
+                    Код
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="specialization-code"
+                       name="code"
+                       value="{{ form_data.code }}"
+                       maxlength="64"
+                       placeholder="Введите код специальности"
+                       required>
+
+                <span class="form-hint">
+                    Внутреннее сокращённое обозначение специальности.
+                    Например, АС или СБ.
+                </span>
+
+            </div>
+
+
+            <!-- Информация о специальности -->
+
+            <div class="specializations-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <p>
+                    Код специальности должен быть уникальным.
+                    Специальность используется при создании
+                    учебных групп.
+                </p>
+
+            </div>
+
+
+            <!-- Ошибка формы -->
+
+            <div class="specializations-error"
+                 id="specialization-form-error"
+                 role="alert"
+                 {% if not form_error %}hidden{% endif %}>
+
+                {{ form_error or '' }}
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="specialization-dialog-cancel">
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="specialization-submit">
+
+                    {% if edit_specialization_id %}
+
+                        Сохранить изменения
+
+                    {% else %}
+
+                        Создать
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+<!-- Диалог подтверждения удаления -->
+
+<dialog class="specializations-dialog"
+        id="delete-specialization-dialog"
+        aria-labelledby="delete-dialog-title">
+
+    <div class="specializations-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="delete-dialog-title">
+                    Удаление специальности
+                </h2>
+
+                <p>Подтверждение действия</p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="delete-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- Информация об удалении -->
+
+        <p id="delete-specialization-message"></p>
+
+        <div class="specializations-form-notice notice-warning">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 7v6M12 17h.01"/>
+            </svg>
+
+            <p>
+                Это действие невозможно отменить.
+                При наличии связанных учебных групп
+                удаление будет запрещено.
+            </p>
+
+        </div>
+
+
+        <!-- Кнопки -->
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    id="delete-dialog-cancel">
+
+                Отмена
+
+            </button>
+
+            <button type="button"
+                    class="button button-danger"
+                    id="delete-dialog-confirm">
+
+                Удалить
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/specializations.js" defer></script>
+{% endblock %}

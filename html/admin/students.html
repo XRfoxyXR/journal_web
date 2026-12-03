@@ -1,0 +1,1492 @@
+{% extends "base.html" %}
+
+{% block title %}Студенты — Journal{% endblock %}
+
+{% block breadcrumb %}Администрирование / Студенты{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/students.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-students-page">
+
+    <!-- Возвращение в административную панель -->
+
+    <a href="/admin" class="admin-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Администрирование</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+            <h1>Студенты</h1>
+            <p>Управление списками студентов учебных групп</p>
+        </div>
+
+        <div class="page-actions">
+
+            <!-- Массовое добавление студентов -->
+
+            <button type="button"
+                    class="button button-secondary"
+                    id="bulk-students-button"
+                    {% if not active_groups %}disabled{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="8" cy="7" r="3"/>
+                    <path d="M2 21v-3a6 6 0 0 1 12 0v3"/>
+                    <path d="M19 8v8M15 12h8"/>
+                </svg>
+
+                <span>Массовое добавление</span>
+
+            </button>
+
+
+            <!-- Добавление студента -->
+
+            <button type="button"
+                    class="button button-primary"
+                    id="create-student-button"
+                    {% if not active_groups %}disabled{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                <span>Добавить студента</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Уведомления -->
+
+    {% if notice %}
+
+        <div class="students-notice"
+             role="status">
+
+            {{ notice }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка выполнения операции -->
+
+    {% if error_message %}
+
+        <div class="students-error"
+             role="alert">
+
+            {{ error_message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Ошибка загрузки учебных групп -->
+
+    {% if groups_error %}
+
+        <div class="students-error"
+             role="alert">
+
+            {{ groups_error }}
+
+        </div>
+
+    {% elif not active_groups %}
+
+        <div class="students-form-notice">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5M12 7h.01"/>
+            </svg>
+
+            <div>
+
+                <p>
+                    Для добавления студентов необходимо
+                    иметь хотя бы одну активную учебную группу.
+                </p>
+
+                <a href="/admin/groups">
+                    Перейти к учебным группам
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Список студентов -->
+
+    <section class="card admin-students-panel">
+
+        <!-- Поиск и фильтрация -->
+
+        <form class="students-search"
+              id="students-search-form"
+              method="get"
+              action="/admin/students">
+
+            <div class="students-search-row">
+
+                <div class="students-search-input">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input type="search"
+                           class="form-control"
+                           id="students-search"
+                           name="q"
+                           value="{{ q }}"
+                           placeholder="Поиск по фамилии, имени или отчеству"
+                           aria-label="Поиск студентов"
+                           maxlength="255"
+                           autocomplete="off">
+
+                </div>
+
+                <button type="submit"
+                        class="button button-secondary">
+
+                    Найти
+
+                </button>
+
+                <a href="{{ refresh_url }}"
+                   class="icon-button"
+                   id="students-refresh"
+                   title="Обновить список"
+                   aria-label="Обновить список">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                        <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+
+            <!-- Фильтры -->
+
+            <div class="students-filters">
+
+                <!-- Учебная группа -->
+
+                <div class="form-group">
+
+                    <label for="filter-group">
+                        Учебная группа
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-group"
+                            name="group_id">
+
+                        <option value="">
+                            Все учебные группы
+                        </option>
+
+                        {% if selected_group_id is not none
+                              and selected_group_id not in groups_by_id %}
+
+                            <option value="{{ selected_group_id }}"
+                                    selected>
+
+                                Группа #{{ selected_group_id }}
+
+                            </option>
+
+                        {% endif %}
+
+                        {% for group in groups %}
+
+                            <option value="{{ group.id }}"
+                                    {% if selected_group_id == group.id %}selected{% endif %}>
+
+                                {{ group.name }}{% if not group.is_active %} (неактивна){% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Активность -->
+
+                <div class="form-group">
+
+                    <label for="filter-activity">
+                        Активность
+                    </label>
+
+                    <select class="form-control"
+                            id="filter-activity"
+                            name="is_active">
+
+                        <option value=""
+                                {% if selected_is_active is none %}selected{% endif %}>
+
+                            Все студенты
+
+                        </option>
+
+                        <option value="true"
+                                {% if selected_is_active is sameas true %}selected{% endif %}>
+
+                            Активные
+
+                        </option>
+
+                        <option value="false"
+                                {% if selected_is_active is sameas false %}selected{% endif %}>
+
+                            Неактивные
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Управление фильтрами -->
+
+                <div class="students-filter-actions">
+
+                    <button type="submit"
+                            class="button button-secondary">
+
+                        Применить
+
+                    </button>
+
+                    <a href="/admin/students"
+                       class="button button-secondary">
+
+                        Сбросить
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- Количество студентов -->
+
+        <div class="students-list-info">
+
+            <span>
+
+                Всего студентов:
+
+                <strong id="students-total">
+
+                    {{ '—' if students_error else total }}
+
+                </strong>
+
+            </span>
+
+        </div>
+
+
+        <!-- Ошибка загрузки студентов -->
+
+        {% if students_error %}
+
+            <div class="students-error"
+                 id="students-error"
+                 role="alert">
+
+                {{ students_error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Таблица -->
+
+        <div class="table-wrapper">
+
+            <table class="data-table students-table"
+                   id="students-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>ФИО</th>
+                        <th>Учебная группа</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="students-list">
+
+                    {% for student in students %}
+
+                        {% set full_name = student.surname ~ ' ' ~ student.firstname ~ (' ' ~ student.middlename if student.middlename else '') %}
+
+                        {% set current_group = groups_by_id.get(student.group_id) %}
+
+                        <tr>
+
+                            <!-- Идентификатор -->
+
+                            <td class="students-id">
+
+                                {{ student.id }}
+
+                            </td>
+
+
+                            <!-- ФИО студента -->
+
+                            <td>
+
+                                <span class="student-fullname">
+
+                                    {{ full_name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Учебная группа -->
+
+                            <td>
+
+                                <div class="student-group">
+
+                                    <span class="student-group-name">
+
+                                        {{ student.group_name }}
+
+                                    </span>
+
+                                    {% if current_group is not none
+                                          and not current_group.is_active %}
+
+                                        <span class="student-group-inactive">
+
+                                            Группа неактивна
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Статус студента -->
+
+                            <td>
+
+                                {% if student.is_active %}
+
+                                    <span class="status status-success">
+
+                                        Активен
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-danger">
+
+                                        Неактивен
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Действия -->
+
+                            <td>
+
+                                <div class="student-actions">
+
+                                    <!-- Редактирование -->
+
+                                    <button type="button"
+                                            class="icon-button edit-student-button"
+                                            data-id="{{ student.id }}"
+                                            data-surname="{{ student.surname }}"
+                                            data-firstname="{{ student.firstname }}"
+                                            data-middlename="{{ student.middlename or '' }}"
+                                            data-group-id="{{ student.group_id }}"
+                                            data-group-name="{{ student.group_name }}"
+                                            title="Редактировать студента"
+                                            aria-label="Редактировать студента"
+                                            {% if groups_error %}disabled{% endif %}>
+
+                                        <svg class="nav-icon" viewBox="0 0 24 24">
+                                            <path d="m16 3 5 5"/>
+                                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                                        </svg>
+
+                                    </button>
+
+
+                                    <!-- Изменение активности -->
+
+                                    {% if not student.is_active
+                                          and current_group is not none
+                                          and not current_group.is_active %}
+
+                                        <button type="button"
+                                                class="icon-button student-activate-button"
+                                                title="Нельзя активировать студента в неактивной группе"
+                                                aria-label="Активация недоступна"
+                                                disabled>
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <path d="m8 12 3 3 5-6"/>
+                                            </svg>
+
+                                        </button>
+
+                                    {% else %}
+
+                                        <form method="post"
+                                              action="/admin/students/{{ student.id }}/activity"
+                                              class="student-action-form"
+                                              data-confirm-title="{{ 'Деактивация студента' if student.is_active else 'Активация студента' }}"
+                                              data-confirm-message="{{ 'Деактивировать' if student.is_active else 'Активировать' }} студента «{{ full_name }}»?"
+                                              data-confirm-action="{{ 'Деактивировать' if student.is_active else 'Активировать' }}"
+                                              data-confirm-danger="{{ 'true' if student.is_active else 'false' }}">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token }}">
+
+                                            <input type="hidden"
+                                                   name="is_active"
+                                                   value="{{ 'false' if student.is_active else 'true' }}">
+
+                                            {% if student.is_active %}
+
+                                                <button type="submit"
+                                                        class="icon-button student-deactivate-button"
+                                                        title="Деактивировать студента"
+                                                        aria-label="Деактивировать студента">
+
+                                                    <svg class="nav-icon" viewBox="0 0 24 24">
+                                                        <circle cx="12" cy="12" r="9"/>
+                                                        <path d="m6 6 12 12"/>
+                                                    </svg>
+
+                                                </button>
+
+                                            {% else %}
+
+                                                <button type="submit"
+                                                        class="icon-button student-activate-button"
+                                                        title="Активировать студента"
+                                                        aria-label="Активировать студента">
+
+                                                    <svg class="nav-icon" viewBox="0 0 24 24">
+                                                        <circle cx="12" cy="12" r="9"/>
+                                                        <path d="m8 12 3 3 5-6"/>
+                                                    </svg>
+
+                                                </button>
+
+                                            {% endif %}
+
+                                        </form>
+
+                                    {% endif %}
+
+
+                                    <!-- Удаление -->
+
+                                    <form method="post"
+                                          action="/admin/students/{{ student.id }}/delete"
+                                          class="student-action-form"
+                                          data-confirm-title="Удаление студента"
+                                          data-confirm-message="Удалить студента «{{ full_name }}»? Это действие невозможно отменить. При наличии учебных данных удаление будет запрещено."
+                                          data-confirm-action="Удалить"
+                                          data-confirm-danger="true">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token }}">
+
+                                        <button type="submit"
+                                                class="icon-button student-delete-button"
+                                                title="Удалить студента"
+                                                aria-label="Удалить студента">
+
+                                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V3h8v3"/>
+                                                <path d="m5 6 1 15h12l1-15"/>
+                                                <path d="M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="students-empty">
+
+                                {% if students_error %}
+
+                                    Не удалось отобразить студентов
+
+                                {% elif q or selected_group_id is not none or selected_is_active is not none %}
+
+                                    Студенты не найдены
+
+                                {% else %}
+
+                                    Студенты отсутствуют
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Пагинация -->
+
+        <div class="students-pagination">
+
+            <span class="pagination-info"
+                  id="pagination-info">
+
+                {% if students_error %}
+
+                    —
+
+                {% else %}
+
+                    {{ first_student }}–{{ last_student }} из {{ total }}
+
+                {% endif %}
+
+            </span>
+
+            <div class="pagination-controls">
+
+                {% if page > 1 %}
+
+                    <a href="{{ previous_url }}"
+                       class="icon-button"
+                       title="Предыдущая страница"
+                       aria-label="Предыдущая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Предыдущая страница"
+                            aria-label="Предыдущая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+
+                <span class="pagination-page"
+                      id="pagination-page">
+
+                    {{ page }} / {{ total_pages }}
+
+                </span>
+
+
+                {% if page < total_pages %}
+
+                    <a href="{{ next_url }}"
+                       class="icon-button"
+                       title="Следующая страница"
+                       aria-label="Следующая страница">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </a>
+
+                {% else %}
+
+                    <button type="button"
+                            class="icon-button"
+                            title="Следующая страница"
+                            aria-label="Следующая страница"
+                            disabled>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Диалог добавления и редактирования студента -->
+
+<dialog class="students-dialog"
+        id="student-dialog"
+        aria-labelledby="student-dialog-title"
+        data-open="{{ 'true' if open_create or edit_student_id else 'false' }}"
+        data-edit-id="{{ edit_student_id or '' }}"
+        data-original-group-id="{{ edit_original_group_id or '' }}"
+        data-selected-group-id="{{ selected_group_id or '' }}">
+
+    <div class="students-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="student-dialog-title">
+
+                    {% if edit_student_id %}
+
+                        Редактирование студента
+
+                    {% else %}
+
+                        Добавление студента
+
+                    {% endif %}
+
+                </h2>
+
+                <p id="student-dialog-description">
+
+                    {% if edit_student_id %}
+
+                        Измените информацию о студенте
+
+                    {% else %}
+
+                        Укажите данные нового студента
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="student-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="student-form"
+              method="post"
+              action="{{ '/admin/students/' ~ edit_student_id ~ '/update' if edit_student_id else '/admin/students/create' }}"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Фамилия -->
+
+            <div class="form-group">
+
+                <label for="student-surname">
+                    Фамилия
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="student-surname"
+                       name="surname"
+                       value="{{ form_data.surname }}"
+                       maxlength="255"
+                       placeholder="Введите фамилию"
+                       required>
+
+            </div>
+
+
+            <!-- Имя -->
+
+            <div class="form-group">
+
+                <label for="student-firstname">
+                    Имя
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="student-firstname"
+                       name="firstname"
+                       value="{{ form_data.firstname }}"
+                       maxlength="255"
+                       placeholder="Введите имя"
+                       required>
+
+            </div>
+
+
+            <!-- Отчество -->
+
+            <div class="form-group">
+
+                <label for="student-middlename">
+                    Отчество
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="student-middlename"
+                       name="middlename"
+                       value="{{ form_data.middlename or '' }}"
+                       maxlength="255"
+                       placeholder="Введите отчество">
+
+                <span class="form-hint">
+
+                    Необязательное поле.
+
+                </span>
+
+            </div>
+
+
+            <!-- Учебная группа -->
+
+            <div class="form-group">
+
+                <label for="student-group">
+                    Учебная группа
+                </label>
+
+                <select class="form-control"
+                        id="student-group"
+                        name="group_id"
+                        required>
+
+                    <option value="">
+                        Выберите учебную группу
+                    </option>
+
+                    {% for group in groups %}
+
+                        {% set group_available = group.is_active or group.id == edit_original_group_id %}
+
+                        <option value="{{ group.id }}"
+                                data-active="{{ 'true' if group.is_active else 'false' }}"
+                                {% if not group_available %}disabled hidden{% endif %}
+                                {% if group_available and (form_data.group_id | string) == (group.id | string) %}selected{% endif %}>
+
+                            {{ group.name }}{% if not group.is_active %} (неактивна){% endif %}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <span class="form-hint"
+                      id="student-group-hint">
+
+                    {% if edit_student_id %}
+
+                        Перевод возможен только в активную учебную группу.
+
+                    {% else %}
+
+                        Для добавления доступны только активные учебные группы.
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+
+            <!-- Информация о студенте -->
+
+            <div class="students-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <p id="student-form-notice">
+
+                    {% if edit_student_id %}
+
+                        Перевод студента в другую группу невозможен,
+                        если у него имеются оценки, записи посещаемости
+                        или результаты промежуточной аттестации.
+
+                    {% else %}
+
+                        Новый студент автоматически получает
+                        статус активного и добавляется
+                        в выбранную учебную группу.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- Ошибка загрузки учебных групп -->
+
+            {% if groups_error %}
+
+                <div class="students-error"
+                     role="alert">
+
+                    {{ groups_error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Ошибка формы -->
+
+            <div class="students-error"
+                 id="student-form-error"
+                 role="alert"
+                 {% if not form_error %}hidden{% endif %}>
+
+                {{ form_error or '' }}
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="student-dialog-cancel">
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="student-submit"
+                        {% if groups_error or (not active_groups and not edit_student_id) %}disabled{% endif %}>
+
+                    {% if edit_student_id %}
+
+                        Сохранить изменения
+
+                    {% else %}
+
+                        Добавить
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- Диалог массового добавления студентов -->
+
+<dialog class="students-dialog students-bulk-dialog"
+        id="bulk-students-dialog"
+        aria-labelledby="bulk-students-dialog-title"
+        data-open="{{ 'true' if open_bulk else 'false' }}">
+
+    <div class="students-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="bulk-students-dialog-title">
+                    Массовое добавление студентов
+                </h2>
+
+                <p>
+                    Добавление списка студентов в учебную группу
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="bulk-students-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <form id="bulk-students-form"
+              method="post"
+              action="/admin/students/bulk"
+              autocomplete="off">
+
+            <!-- CSRF-защита -->
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+
+            <!-- Учебная группа -->
+
+            <div class="form-group">
+
+                <label for="bulk-students-group">
+                    Учебная группа
+                </label>
+
+                <select class="form-control"
+                        id="bulk-students-group"
+                        name="group_id"
+                        required>
+
+                    <option value="">
+                        Выберите учебную группу
+                    </option>
+
+                    {% for group in active_groups %}
+
+                        <option value="{{ group.id }}"
+                                {% if (bulk_group_id | string) == (group.id | string) %}selected{% endif %}>
+
+                            {{ group.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <span class="form-hint">
+
+                    Все студенты будут добавлены
+                    в выбранную учебную группу.
+
+                </span>
+
+            </div>
+
+
+            <!-- Список студентов -->
+
+            <div class="form-group">
+
+                <label for="bulk-students-text">
+                    Список студентов
+                </label>
+
+                <textarea class="form-control"
+                          id="bulk-students-text"
+                          name="students_text"
+                          rows="10"
+                          maxlength="{{ max_bulk_text_length }}"
+                          placeholder="Иванов Иван Иванович&#10;Петров Пётр Сергеевич&#10;Сидорова Анна Викторовна"
+                          spellcheck="false"
+                          required>{{ bulk_text }}</textarea>
+
+                <span class="form-hint">
+
+                    Один студент на строку.
+                    Максимальное количество — {{ max_bulk_students }}.
+
+                </span>
+
+            </div>
+
+
+            <!-- Информация о формате списка -->
+
+            <div class="students-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <div>
+
+                    <p>
+
+                        Список можно скопировать из Excel,
+                        LibreOffice Calc или текстового документа.
+
+                    </p>
+
+                    <p>
+
+                        Фамилия, имя и отчество могут быть
+                        разделены пробелами или табуляцией.
+                        Отчество является необязательным.
+
+                    </p>
+
+                    <p>
+
+                        Пустые строки будут проигнорированы.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ошибка загрузки учебных групп -->
+
+            {% if groups_error %}
+
+                <div class="students-error"
+                     role="alert">
+
+                    {{ groups_error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Ошибка массового добавления -->
+
+            <div class="students-error"
+                 id="bulk-students-error"
+                 role="alert"
+                 {% if not bulk_error %}hidden{% endif %}>
+
+                {{ bulk_error or '' }}
+
+            </div>
+
+
+            <!-- Ошибки отдельных строк -->
+
+            {% if bulk_errors %}
+
+                <section class="bulk-students-errors"
+                         id="bulk-students-errors">
+
+                    <header class="bulk-students-section-header">
+
+                        <h3>Обнаруженные ошибки</h3>
+
+                        <span>
+                            Всего ошибок: {{ bulk_errors | length }}
+                        </span>
+
+                    </header>
+
+                    <div class="bulk-students-error-list">
+
+                        {% for error in bulk_errors %}
+
+                            <div class="bulk-students-error-item">
+
+                                {% if error.row is not none %}
+
+                                    <strong>
+                                        Строка {{ error.row }}
+                                    </strong>
+
+                                {% endif %}
+
+                                {% if error.full_name %}
+
+                                    <span class="bulk-students-error-name">
+
+                                        {{ error.full_name }}
+
+                                    </span>
+
+                                {% endif %}
+
+                                <p>
+
+                                    {{ error.message }}
+
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+
+            <!-- Предварительный просмотр -->
+
+            {% if bulk_students %}
+
+                <section class="bulk-students-preview"
+                         id="bulk-students-preview">
+
+                    <header class="bulk-students-section-header">
+
+                        <h3>Предварительный просмотр</h3>
+
+                        <span>
+
+                            Проверено студентов:
+                            {{ bulk_students | length }}
+
+                        </span>
+
+                    </header>
+
+                    <div class="table-wrapper bulk-students-table-wrapper">
+
+                        <table class="data-table bulk-students-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Строка</th>
+                                    <th>Фамилия</th>
+                                    <th>Имя</th>
+                                    <th>Отчество</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for student in bulk_students %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            {{ student.row }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ student.surname }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ student.firstname }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ student.middlename or '—' }}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    {% if bulk_preview and not bulk_errors and not bulk_error %}
+
+                        <div class="students-notice">
+
+                            Формат списка проверен.
+                            Можно перейти к добавлению студентов.
+
+                        </div>
+
+                    {% endif %}
+
+                </section>
+
+            {% endif %}
+
+
+            <!-- Уведомление об изменении списка -->
+
+            <div class="students-form-notice"
+                 id="bulk-students-changed"
+                 hidden>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <p>
+
+                    Данные были изменены.
+                    Выполните предварительный просмотр повторно.
+
+                </p>
+
+            </div>
+
+
+            <!-- Информация о сохранении -->
+
+            <div class="students-form-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <div>
+
+                    <p>
+
+                        Все добавленные студенты автоматически
+                        получат статус активных.
+
+                    </p>
+
+                    <p>
+
+                        Если при сохранении будут обнаружены
+                        повторяющиеся или уже существующие
+                        студенты, вся операция будет отменена.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Кнопки -->
+
+            <div class="dialog-actions bulk-students-dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="bulk-students-dialog-cancel">
+
+                    Отмена
+
+                </button>
+
+                <button type="submit"
+                        class="button button-secondary"
+                        id="bulk-students-preview-button"
+                        name="action"
+                        value="preview"
+                        {% if groups_error or not active_groups %}disabled{% endif %}>
+
+                    Предварительный просмотр
+
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="bulk-students-submit"
+                        name="action"
+                        value="create"
+                        {% if not bulk_preview or bulk_errors or bulk_error or groups_error or not active_groups %}disabled{% endif %}>
+
+                    Добавить студентов
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<dialog class="students-dialog"
+        id="confirm-dialog"
+        aria-labelledby="confirm-dialog-title">
+
+    <div class="students-dialog-content">
+
+        <header class="dialog-header">
+
+            <div>
+
+                <h2 id="confirm-dialog-title">
+                    Подтверждение действия
+                </h2>
+
+                <p>Управление студентом</p>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close"
+                    id="confirm-dialog-close"
+                    aria-label="Закрыть">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- Описание операции -->
+
+        <p id="confirm-dialog-message"></p>
+
+
+        <!-- Кнопки -->
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    id="confirm-dialog-cancel">
+
+                Отмена
+
+            </button>
+
+            <button type="button"
+                    class="button button-danger"
+                    id="confirm-dialog-action">
+
+                Подтвердить
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/students.js" defer></script>
+{% endblock %}

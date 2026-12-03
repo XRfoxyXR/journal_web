@@ -1,0 +1,1888 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.admin-access-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение на предыдущую страницу
+======================================== */
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color var(--transition);
+}
+
+.admin-back-link:hover {
+    color: var(--accent);
+}
+
+.admin-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.admin-access-page .page-actions a {
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информационные карточки
+======================================== */
+
+.access-overview {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 20px;
+}
+
+.access-overview-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    min-width: 0;
+
+    padding: 20px;
+}
+
+.access-overview-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-large);
+}
+
+.access-overview-icon .nav-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.access-overview-info {
+    min-width: 0;
+}
+
+.access-overview-info h3 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.access-overview-info p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Основные панели
+======================================== */
+
+.access-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    scroll-margin-top: 24px;
+}
+
+
+/* ========================================
+   Заголовки панелей
+======================================== */
+
+.access-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.access-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.access-panel-heading > div:last-child {
+    min-width: 0;
+}
+
+.access-panel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+}
+
+.access-panel-icon .nav-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.access-panel-heading h2 {
+    margin: 0 0 5px;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.access-panel-heading p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.access-panel-header > .button {
+    flex-shrink: 0;
+
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Поиск
+======================================== */
+
+.access-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.access-search-input {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.access-search-input .nav-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.access-search-input .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+.access-search .button {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Информация о количестве записей
+======================================== */
+
+.access-list-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.access-list-info strong {
+    color: var(--text);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Общие стили таблиц
+======================================== */
+
+.admin-access-page .data-table {
+    width: 100%;
+}
+
+.admin-access-page .data-table td {
+    vertical-align: middle;
+}
+
+.admin-access-page .data-table th:first-child {
+    width: 60px;
+}
+
+.admin-access-page .data-table .status {
+    white-space: nowrap;
+}
+
+.access-id {
+    color: var(--text-muted);
+
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.access-muted {
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.access-empty {
+    padding: 40px 20px !important;
+
+    color: var(--text-muted);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Таблица пользователей
+======================================== */
+
+.access-users-table {
+    min-width: 750px;
+}
+
+.access-users-table th:nth-child(3) {
+    width: 200px;
+}
+
+.access-users-table th:nth-child(4) {
+    width: 120px;
+}
+
+.access-users-table th:last-child {
+    width: 170px;
+}
+
+
+/* ========================================
+   Таблица учебных журналов
+======================================== */
+
+.access-journals-table {
+    min-width: 1000px;
+}
+
+.access-journals-table th:nth-child(2) {
+    width: 130px;
+}
+
+.access-journals-table th:nth-child(4) {
+    width: 120px;
+}
+
+.access-journals-table th:nth-child(5) {
+    width: 130px;
+}
+
+.access-journals-table th:nth-child(6) {
+    width: 120px;
+}
+
+.access-journals-table th:last-child {
+    width: 180px;
+}
+
+
+/* ========================================
+   Таблица назначенных учебных групп
+======================================== */
+
+.access-assigned-groups-table {
+    min-width: 500px;
+}
+
+.access-assigned-groups-table th:nth-child(3) {
+    width: 140px;
+}
+
+.access-assigned-groups-table th:last-child {
+    width: 140px;
+}
+
+
+/* ========================================
+   Таблица назначенных учебных журналов
+======================================== */
+
+.access-assigned-journals-table {
+    min-width: 950px;
+}
+
+.access-assigned-journals-table th:nth-child(2) {
+    width: 130px;
+}
+
+.access-assigned-journals-table th:nth-child(4) {
+    width: 120px;
+}
+
+.access-assigned-journals-table th:nth-child(5) {
+    width: 120px;
+}
+
+.access-assigned-journals-table th:last-child {
+    width: 160px;
+}
+
+
+/* ========================================
+   Таблица пользователей учебного журнала
+======================================== */
+
+.access-journal-users-table {
+    min-width: 950px;
+}
+
+.access-journal-users-table th:nth-child(3) {
+    width: 180px;
+}
+
+.access-journal-users-table th:nth-child(4) {
+    width: 120px;
+}
+
+.access-journal-users-table th:nth-child(5) {
+    width: 170px;
+}
+
+.access-journal-users-table th:last-child {
+    width: 160px;
+}
+
+
+/* ========================================
+   Информация о пользователе
+======================================== */
+
+.access-user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.access-user-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color var(--transition);
+}
+
+.access-user-name:hover {
+    color: var(--accent);
+}
+
+.access-user-description {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.access-current-user {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   Роли пользователей
+======================================== */
+
+.access-roles {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.access-role {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 5px 10px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.access-role-admin {
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border-color: transparent;
+}
+
+.access-role-teacher {
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-color: transparent;
+}
+
+.access-role-assistant {
+    background: var(--success-background);
+    color: var(--success);
+
+    border-color: transparent;
+}
+
+.access-role-group {
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   Информация об учебной группе
+======================================== */
+
+.access-group-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.access-group-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.access-inactive-label {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border-radius: var(--radius-small);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Информация о дисциплине
+======================================== */
+
+.access-subject-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.access-subject-code {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 5px 10px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.access-subject-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Учебный год, курс и семестр
+======================================== */
+
+.access-year {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.access-journal-period {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Карточка пользователя или журнала
+======================================== */
+
+.access-entity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+
+    padding: 24px;
+}
+
+.access-entity-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.access-entity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border-radius: var(--radius-large);
+}
+
+.access-entity-icon .nav-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.access-entity-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.access-entity-info h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.access-entity-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.access-entity-id {
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Статистика назначений и разрешений
+======================================== */
+
+.access-entity-stats {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+
+    gap: 16px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.access-entity-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.access-entity-stat-label {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.access-entity-stat-value {
+    color: var(--text);
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Разрешения ассистентов в таблицах
+======================================== */
+
+.access-topic-permissions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 110px;
+}
+
+.access-permission-count {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.access-permission-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.access-permission-none {
+    color: var(--text-muted);
+}
+
+.access-permission-partial {
+    color: var(--accent-text);
+}
+
+.access-permission-all {
+    color: var(--success);
+}
+
+
+/* ========================================
+   Индикаторы разрешений
+======================================== */
+
+.access-permission-progress,
+.access-topics-progress {
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: var(--surface-secondary);
+    color: var(--accent-solid);
+
+    border: none;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.access-permission-progress {
+    max-width: 140px;
+
+    height: 6px;
+}
+
+.access-topics-progress {
+    height: 8px;
+}
+
+.access-permission-progress::-webkit-progress-bar,
+.access-topics-progress::-webkit-progress-bar {
+    background: var(--surface-secondary);
+
+    border-radius: 20px;
+}
+
+.access-permission-progress::-webkit-progress-value,
+.access-topics-progress::-webkit-progress-value {
+    background: var(--accent-solid);
+
+    border-radius: 20px;
+
+    transition: width var(--transition);
+}
+
+.access-permission-progress::-moz-progress-bar,
+.access-topics-progress::-moz-progress-bar {
+    background: var(--accent-solid);
+
+    border-radius: 20px;
+}
+
+
+/* ========================================
+   Кнопки управления доступом
+======================================== */
+
+.access-manage-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.access-manage-button .nav-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.access-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.access-actions form {
+    margin: 0;
+}
+
+.access-actions .icon-button {
+    flex-shrink: 0;
+
+    text-decoration: none;
+}
+
+.access-actions .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Управление назначениями */
+
+.access-manage-user-button:hover:not(:disabled),
+.access-journal-users-button:hover:not(:disabled),
+.access-topics-button:hover:not(:disabled) {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+
+/* Отзыв доступа */
+
+.access-remove-button:hover:not(:disabled) {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Пагинация
+======================================== */
+
+.access-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.access-pagination .pagination-info {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.access-pagination .pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.access-pagination .pagination-page {
+    min-width: 60px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.access-pagination .icon-button {
+    text-decoration: none;
+}
+
+.access-pagination .icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Уведомления
+======================================== */
+
+.access-notice {
+    padding: 14px 18px;
+
+    background: var(--success-background);
+    color: var(--success);
+
+    border: 1px solid var(--success);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Сообщения об ошибках
+======================================== */
+
+.access-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.access-error[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.access-form-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.access-form-notice[hidden] {
+    display: none;
+}
+
+.access-form-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 1px;
+
+    color: var(--accent);
+}
+
+.access-form-notice > div {
+    min-width: 0;
+}
+
+.access-form-notice p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.access-form-notice p + p {
+    margin-top: 8px;
+}
+
+.access-form-notice strong {
+    color: var(--text);
+
+    font-weight: 600;
+}
+
+.access-form-notice a {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.access-form-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Панель управления выбором тем
+======================================== */
+
+.access-topics-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.access-topics-toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.access-topics-toolbar .button {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Количество выбранных тем
+======================================== */
+
+.access-topics-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.access-topics-selection-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.access-topics-selection-label {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.access-topics-selection-count {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.access-topics-selection-count strong {
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.access-topics-selection .access-topics-progress {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+}
+
+.access-topics-selection .access-topics-progress::-webkit-progress-bar {
+    background: var(--surface);
+}
+
+
+/* ========================================
+   Таблица разрешений на темы
+======================================== */
+
+.access-topics-table {
+    min-width: 750px;
+}
+
+.access-topics-table th:first-child {
+    width: 70px;
+}
+
+.access-topics-table th:nth-child(3) {
+    width: 190px;
+}
+
+.access-topics-table th:last-child {
+    width: 140px;
+}
+
+
+/* ========================================
+   Порядковый номер темы
+======================================== */
+
+.access-topic-position {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 30px;
+
+    padding: 5px 8px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Информация о теме
+======================================== */
+
+.access-topic-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.access-topic-name {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   Описание темы
+======================================== */
+
+.access-topic-details {
+    min-width: 0;
+}
+
+.access-topic-details summary {
+    width: fit-content;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition: color var(--transition);
+}
+
+.access-topic-details summary:hover,
+.access-topic-details[open] summary {
+    color: var(--accent);
+}
+
+.access-topic-description {
+    max-height: 280px;
+
+    margin-top: 10px;
+    padding: 12px 14px;
+
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+
+/* ========================================
+   Чекбоксы разрешений
+======================================== */
+
+.access-topic-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.topic-permission-checkbox {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    accent-color: var(--accent-solid);
+
+    cursor: pointer;
+}
+
+.topic-permission-checkbox:checked + span {
+    color: var(--accent-text);
+}
+
+.topic-permission-checkbox:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+.topic-permission-checkbox:disabled + span {
+    color: var(--text-muted);
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Выделение выбранных тем
+======================================== */
+
+.access-topic-row:has(
+    .topic-permission-checkbox:checked
+) td {
+    background: var(--accent-background);
+}
+
+
+/* ========================================
+   Несохранённые изменения
+======================================== */
+
+.access-unsaved-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 16px;
+
+    background: var(--accent-background);
+    color: var(--accent-text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.access-unsaved-notice[hidden] {
+    display: none;
+}
+
+.access-unsaved-notice .nav-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Кнопки сохранения разрешений
+======================================== */
+
+.access-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.access-form-actions .button {
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.access-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.access-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* Диалог назначения учебного журнала */
+
+.access-journal-dialog {
+    width: min(680px, calc(100% - 32px));
+}
+
+
+/* ========================================
+   Содержимое диалогового окна
+======================================== */
+
+.access-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовок диалогового окна
+======================================== */
+
+.access-dialog .dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.access-dialog .dialog-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.access-dialog .dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   Кнопка закрытия диалогового окна
+======================================== */
+
+.access-dialog .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.access-dialog .dialog-close:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.access-dialog .dialog-close:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+.access-dialog .dialog-close .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ========================================
+   Формы назначения доступа
+======================================== */
+
+.access-assignment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.access-assignment-form .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.access-assignment-form .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.access-assignment-form .form-control:disabled {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+
+    cursor: not-allowed;
+}
+
+.access-assignment-form .form-hint {
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информация об аккаунте в форме
+======================================== */
+
+.access-form-account {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.access-form-account-label {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.access-form-account-name {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Кнопки диалогового окна
+======================================== */
+
+.access-dialog .dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   Адаптивность
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .access-overview {
+        gap: 16px;
+    }
+
+    .access-overview-card {
+        flex-direction: column;
+
+        gap: 12px;
+
+        padding: 18px;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .access-overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .access-overview-card {
+        flex-direction: row;
+        align-items: center;
+
+        gap: 16px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .admin-access-page {
+        gap: 18px;
+    }
+
+    .admin-access-page .page-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-access-page .page-actions {
+        flex-wrap: wrap;
+    }
+
+    .access-panel {
+        padding: 16px;
+
+        gap: 16px;
+    }
+
+    .access-panel-header {
+        flex-wrap: wrap;
+    }
+
+    .access-panel-heading {
+        gap: 12px;
+    }
+
+    .access-panel-heading h2 {
+        font-size: 16px;
+    }
+
+    .access-panel-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .access-panel-icon .nav-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .access-search {
+        flex-wrap: wrap;
+    }
+
+    .access-search-input {
+        flex-basis: 100%;
+    }
+
+    .access-search .button {
+        flex: 1;
+    }
+
+    .access-entity-card {
+        padding: 18px;
+
+        gap: 20px;
+    }
+
+    .access-entity-header {
+        gap: 14px;
+    }
+
+    .access-entity-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .access-entity-icon .nav-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .access-entity-info h2 {
+        font-size: 18px;
+    }
+
+    .access-entity-stats {
+        gap: 12px;
+
+        padding-top: 16px;
+    }
+
+    .access-entity-stat {
+        padding: 14px;
+    }
+
+    .access-entity-stat-value {
+        font-size: 23px;
+    }
+
+    .access-pagination {
+        flex-wrap: wrap;
+    }
+
+    .access-topics-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .access-dialog-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .admin-access-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-access-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-access-page .page-actions .button {
+        width: 100%;
+    }
+
+    .access-overview-card {
+        padding: 16px;
+    }
+
+    .access-overview-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .access-overview-icon .nav-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .access-overview-info h3 {
+        font-size: 14px;
+    }
+
+    .access-panel-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .access-panel-header > .button {
+        width: 100%;
+    }
+
+    .access-list-info {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+    .access-entity-header {
+        align-items: flex-start;
+    }
+
+    .access-entity-info h2 {
+        font-size: 16px;
+    }
+
+    .access-entity-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .access-entity-stat {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .access-entity-stat-value {
+        flex-shrink: 0;
+    }
+
+    .access-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .access-topics-toolbar-actions {
+        width: 100%;
+    }
+
+    .access-topics-toolbar-actions .button {
+        flex: 1;
+    }
+
+    .access-topics-selection {
+        padding: 12px;
+    }
+
+    .access-form-actions .button {
+        flex: 1;
+    }
+
+    .access-dialog-content {
+        padding: 16px;
+
+        gap: 20px;
+    }
+
+    .access-dialog .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+    .access-dialog .dialog-actions .button {
+        flex: 1;
+    }
+
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Вход в систему — Journal</title>
+
+    <link rel="icon" type="image/png" href="/file/logo.png">
+
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/login.css">
+
+    <script src="/js/base.js"></script>
+    <script src="/js/login.js" defer></script>
+</head>
+
+<body class="login-page">
+
+    <!-- Верхняя панель -->
+
+    <header class="login-topbar">
+
+        <button type="button"
+                class="icon-button"
+                id="theme-toggle"
+                title="Переключить тему"
+                aria-label="Переключить тему">
+
+            <svg class="nav-icon theme-icon-sun"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="12" r="4"/>
+
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+                <path d="m4.9 4.9 1.4 1.4m11.4 11.4 1.4 1.4"/>
+                <path d="m4.9 19.1 1.4-1.4M17.7 6.3l1.4-1.4"/>
+
+            </svg>
+
+            <svg class="nav-icon theme-icon-moon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+                         9 9 0 1 0 20.9 13.35z"/>
+
+            </svg>
+
+        </button>
+
+    </header>
+
+
+    <!-- Основная область страницы -->
+
+    <main class="login-main">
+
+        <section class="login-card">
+
+            <!-- Логотип Journal -->
+
+            <div class="login-brand">
+
+                <img src="/file/logo.png" alt="Journal">
+
+                <span class="login-brand-name">
+                    Journal
+                </span>
+
+                <span class="login-brand-description">
+                    Электронный журнал
+                </span>
+
+            </div>
+
+
+            <div class="login-divider"></div>
+
+
+            <!-- Заголовок -->
+
+            <div class="login-header">
+
+                <h1>Вход в систему</h1>
+
+                <p>Введите свой код доступа</p>
+
+            </div>
+
+
+            <!-- Форма авторизации -->
+
+            <form class="login-form"
+                  id="login-form"
+                  method="post"
+                  action="/auth/login"
+                  data-retry-after="{{ retry_after | default(0) }}">
+
+                <!-- CSRF-защита -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+
+                <div class="form-group">
+
+                    <label for="access-code">
+                        Код доступа
+                    </label>
+
+                    <div class="code-input-wrapper">
+
+                        <input
+                            type="password"
+                            class="form-control code-input"
+                            id="access-code"
+                            name="code"
+                            placeholder="Введите код доступа"
+                            maxlength="12"
+                            minlength="12"
+                            pattern="[ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjklmnpqrstuvwxyz23456789]{12}"
+                            autocomplete="current-password"
+                            autocapitalize="characters"
+                            spellcheck="false"
+                            aria-describedby="code-hint"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="code-toggle"
+                            id="code-toggle"
+                            title="Показать код"
+                            aria-label="Показать код"
+                            aria-pressed="false">
+
+                            <svg class="nav-icon eye-icon"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="M2 12s3.5-7 10-7
+                                         10 7 10 7-3.5 7-10 7
+                                         -10-7-10-7z"/>
+
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                            <svg class="nav-icon eye-off-icon"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="m3 3 18 18"/>
+
+                                <path d="M10.6 10.6a2 2 0 0 0
+                                         2.8 2.8"/>
+
+                                <path d="M9.9 5.2A10 10 0 0 1
+                                         12 5c6.5 0 10 7 10 7
+                                         a16 16 0 0 1-3 3.7"/>
+
+                                <path d="M6.5 6.5C3.6 8.5
+                                         2 12 2 12s3.5 7 10 7
+                                         a10 10 0 0 0 5.5-1.5"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <span class="form-hint" id="code-hint">
+                        Код состоит из 12 символов
+                    </span>
+
+                </div>
+
+
+                <!-- Сообщение об ошибке -->
+
+                <div class="login-error"
+                     id="login-error"
+                     role="alert"
+                     {% if not error %}hidden{% endif %}>
+
+                    {{ error or '' }}
+
+                </div>
+
+
+                <!-- Кнопка входа -->
+
+                <button
+                    type="submit"
+                    class="button button-primary login-submit"
+                    id="login-submit">
+
+                    <span class="login-spinner"
+                          aria-hidden="true">
+                    </span>
+
+                    <span id="login-submit-label">
+                        Войти в систему
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <!-- Информация для пользователя -->
+
+            <div class="login-help">
+
+                <svg class="nav-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5"/>
+                    <path d="M12 7h.01"/>
+
+                </svg>
+
+                <p>
+                    Если у вас нет кода доступа,
+                    обратитесь к администратору системы.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Основной бренд XR -->
+
+    <footer class="login-footer">
+
+        <span>Разработано</span>
+
+        <a href="https://xrfoxyxr.ru"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="XR">
+
+            <img src="/file/xrlogo.png" alt="XR">
+
+        </a>
+
+        <a href="https://xrfoxyxr.ru"
+           class="login-footer-link"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            xrfoxyxr.ru
+
+        </a>
+
+    </footer>
+
+
+    <!-- Системные уведомления -->
+
+    <div class="notification-container"
+         id="notification-container"
+         aria-live="polite">
+    </div>
+
+</body>
+</html>

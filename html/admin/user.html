@@ -1,0 +1,1097 @@
+{% extends "base.html" %}
+
+{% block title %}Управление пользователем — Journal{% endblock %}
+
+{% block breadcrumb %}
+Администрирование / Пользователи / Аккаунт
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/admin/user.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-user-page"
+     id="admin-user-page"
+     data-user-id="{{ user_id }}"
+     data-current-user-id="{{ user.id }}">
+
+    {% if own_code_result %}
+
+        <!-- Новый код собственного аккаунта -->
+
+        <section class="card admin-user-section">
+
+            <header class="admin-user-section-header">
+
+                <h2>Обновление собственного кода доступа</h2>
+
+            </header>
+
+            {% if error_message %}
+
+                <div class="admin-user-error" role="alert">
+
+                    {{ error_message }}
+
+                </div>
+
+            {% else %}
+
+                <div class="admin-user-notice notice-warning">
+
+                    Ваш текущий сеанс завершён.
+                    Сохраните новый код для повторного входа.
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="new-own-code">
+                        Новый код доступа
+                    </label>
+
+                    <input type="text"
+                           class="form-control access-code-input"
+                           id="new-own-code"
+                           value="{{ access_code }}"
+                           autocomplete="off"
+                           spellcheck="false"
+                           readonly>
+
+                </div>
+
+            {% endif %}
+
+            <div class="admin-user-actions">
+
+                {% if access_code %}
+
+                    <button type="button"
+                            class="button button-secondary"
+                            id="copy-own-code">
+
+                        Копировать
+
+                    </button>
+
+                {% endif %}
+
+                <a href="/login"
+                   class="button button-primary"
+                   id="return-to-login">
+
+                    Перейти к авторизации
+
+                </a>
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <!-- Возвращение к списку -->
+
+        <a href="/admin/users" class="admin-back-link">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="m12 19-7-7 7-7M5 12h14"/>
+            </svg>
+
+            <span>К списку пользователей</span>
+
+        </a>
+
+
+        <!-- Ошибки -->
+
+        {% if error_message %}
+
+            <div class="admin-user-error"
+                 id="user-error"
+                 role="alert">
+
+                {{ error_message }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Уведомления -->
+
+        {% if notice %}
+
+            <div class="admin-user-notice"
+                 role="status">
+
+                {{ notice }}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if account %}
+
+            <!-- Основное содержимое -->
+
+            <div id="user-content">
+
+                <!-- Карточка пользователя -->
+
+                <section class="card admin-user-summary">
+
+                    <div class="admin-user-avatar">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 22v-2a8 8 0 0 1 16 0v2"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="admin-user-summary-info">
+
+                        <h1 id="user-name">{{ account.name }}</h1>
+
+                        <p>
+                            Аккаунт #<span id="user-id">{{ account.id }}</span>
+                        </p>
+
+                        <div class="admin-user-summary-tags">
+
+                            {% if account.is_active %}
+
+                                <span class="status status-success"
+                                      id="user-status">
+
+                                    Активен
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="status status-danger"
+                                      id="user-status">
+
+                                    Отключён
+
+                                </span>
+
+                            {% endif %}
+
+                            {% if is_self %}
+
+                                <span class="user-role-tag"
+                                      id="user-self">
+
+                                    Ваш аккаунт
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="admin-user-actions">
+
+                        <!-- Управление доступом -->
+
+                        <a href="/admin/access/users/{{ user_id }}"
+                        class="button button-secondary"
+                        id="user-access">
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+
+                            <span>Управление доступом</span>
+
+                        </a>
+
+
+                        <!-- Обновление информации -->
+
+                        <a href="/admin/users/{{ user_id }}?tab={{ tab }}"
+                        class="button button-secondary"
+                        id="user-refresh">
+
+                            Обновить
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Вкладки -->
+
+                <nav class="admin-user-tabs"
+                     aria-label="Управление аккаунтом">
+
+                    <a href="/admin/users/{{ user_id }}?tab=info"
+                       class="admin-user-tab{% if tab == 'info' %} active{% endif %}"
+                       {% if tab == 'info' %}aria-current="page"{% endif %}>
+
+                        Основная информация
+
+                    </a>
+
+                    <a href="/admin/users/{{ user_id }}?tab=roles"
+                       class="admin-user-tab{% if tab == 'roles' %} active{% endif %}"
+                       {% if tab == 'roles' %}aria-current="page"{% endif %}>
+
+                        Роли
+
+                    </a>
+
+                    <a href="/admin/users/{{ user_id }}?tab=code"
+                       class="admin-user-tab{% if tab == 'code' %} active{% endif %}"
+                       {% if tab == 'code' %}aria-current="page"{% endif %}>
+
+                        Код доступа
+
+                    </a>
+
+                    <a href="/admin/users/{{ user_id }}?tab=sessions"
+                       class="admin-user-tab{% if tab == 'sessions' %} active{% endif %}"
+                       {% if tab == 'sessions' %}aria-current="page"{% endif %}>
+
+                        Сеансы
+
+                    </a>
+
+                </nav>
+
+
+                <!-- Основная информация -->
+
+                {% if tab == 'info' %}
+
+                    <section class="admin-user-panel"
+                             id="panel-info">
+
+                        <div class="card admin-user-section">
+
+                            <header class="admin-user-section-header">
+
+                                <h2>Основная информация</h2>
+
+                                <p>Редактирование данных аккаунта</p>
+
+                            </header>
+
+                            <form id="user-info-form"
+                                  method="post"
+                                  action="/admin/users/{{ user_id }}/update">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token }}">
+
+                                <div class="form-group">
+
+                                    <label for="edit-user-name">
+                                        Наименование
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="edit-user-name"
+                                           name="name"
+                                           value="{{ form_data.name }}"
+                                           maxlength="255"
+                                           {% if not can_manage %}disabled{% endif %}
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="edit-user-description">
+                                        Описание
+                                    </label>
+
+                                    <textarea class="form-control"
+                                              id="edit-user-description"
+                                              name="description"
+                                              rows="5"
+                                              maxlength="20000"
+                                              {% if not can_manage %}disabled{% endif %}>{{ form_data.description or '' }}</textarea>
+
+                                </div>
+
+                                <div class="admin-user-actions">
+
+                                    <button type="submit"
+                                            class="button button-primary"
+                                            id="save-user-button"
+                                            {% if not can_manage %}disabled{% endif %}>
+
+                                        Сохранить изменения
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- Защита административного аккаунта -->
+
+                        {% if is_protected %}
+
+                            <div class="admin-user-notice"
+                                 id="protected-account-notice">
+
+                                Административный аккаунт защищён
+                                от деактивации и удаления.
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- Управление активностью и удаление -->
+
+                        {% if can_delete %}
+
+                            <div class="card admin-user-section danger-section"
+                                 id="danger-section">
+
+                                <header class="admin-user-section-header">
+
+                                    <h2>Опасные действия</h2>
+
+                                    <p>
+                                        Управление доступом пользователя к системе
+                                    </p>
+
+                                </header>
+
+                                <div class="danger-action">
+
+                                    <div class="danger-action-info">
+
+                                        {% if account.is_active %}
+
+                                            <h3 id="activity-action-title">
+                                                Деактивация аккаунта
+                                            </h3>
+
+                                            <p id="activity-action-description">
+                                                Запрет авторизации пользователя
+                                                и завершение его сеансов.
+                                            </p>
+
+                                        {% else %}
+
+                                            <h3 id="activity-action-title">
+                                                Активация аккаунта
+                                            </h3>
+
+                                            <p id="activity-action-description">
+                                                Восстановление возможности авторизации.
+                                            </p>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                    <form method="post"
+                                          action="/admin/users/{{ user_id }}/activity"
+                                          data-confirm-title="{{ 'Деактивация аккаунта' if account.is_active else 'Активация аккаунта' }}"
+                                          data-confirm-message="{{ 'Все действующие сеансы пользователя будут завершены. Отключить аккаунт?' if account.is_active else 'Восстановить доступ к аккаунту?' }}"
+                                          data-confirm-action="{{ 'Отключить' if account.is_active else 'Активировать' }}">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token }}">
+
+                                        <input type="hidden"
+                                               name="is_active"
+                                               value="{{ 'false' if account.is_active else 'true' }}">
+
+                                        <button type="submit"
+                                                class="button {{ 'button-danger' if account.is_active else 'button-primary' }}"
+                                                id="toggle-user-active">
+
+                                            {{ 'Отключить' if account.is_active else 'Активировать' }}
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <div class="danger-action">
+
+                                    <div class="danger-action-info">
+
+                                        <h3>Удаление аккаунта</h3>
+
+                                        <p>
+                                            Безвозвратное удаление пользователя.
+                                            При наличии связанных учебных данных
+                                            удаление будет запрещено.
+                                        </p>
+
+                                    </div>
+
+                                    <form method="post"
+                                          action="/admin/users/{{ user_id }}/delete"
+                                          data-confirm-title="Удаление пользователя"
+                                          data-confirm-message="Удалить аккаунт «{{ account.name }}»? Это действие невозможно отменить."
+                                          data-confirm-action="Удалить">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token }}">
+
+                                        <button type="submit"
+                                                class="button button-danger"
+                                                id="delete-user-button">
+
+                                            Удалить
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+
+                <!-- Роли -->
+
+                {% elif tab == 'roles' %}
+
+                    <section class="admin-user-panel"
+                             id="panel-roles">
+
+                        <div class="card admin-user-section">
+
+                            <header class="admin-user-section-header">
+
+                                <h2>Назначенные роли</h2>
+
+                                <p>Управление ролями пользователя</p>
+
+                            </header>
+
+                            <div class="admin-user-roles"
+                                 id="assigned-roles">
+
+                                {% for role in account.roles %}
+
+                                    {% set info = role_info.get(role, {}) %}
+
+                                    <div class="admin-user-role">
+
+                                        <div class="admin-user-role-info">
+
+                                            <h3>
+                                                {{ role_names.get(role, role) }}
+                                            </h3>
+
+                                            <p>
+                                                {{ info.get('description') or 'Назначенная системная роль' }}
+                                            </p>
+
+                                        </div>
+
+                                        {% if can_manage and role != 'admin' and info.get('is_manageable') %}
+
+                                            {% set confirm_message = 'Все сеансы пользователя будут завершены.' %}
+
+                                            {% if account.roles | length == 1 %}
+
+                                                {% set confirm_message = confirm_message ~ ' Это последняя роль аккаунта. Пользователь не сможет авторизоваться до назначения новой роли.' %}
+
+                                            {% endif %}
+
+                                            {% if role == 'group' %}
+
+                                                {% set confirm_message = confirm_message ~ ' Код доступа будет автоматически обновлён.' %}
+
+                                            {% endif %}
+
+                                            <form method="post"
+                                                  action="/admin/users/{{ user_id }}/remove-role"
+                                                  data-confirm-title="Снятие роли"
+                                                  data-confirm-message="{{ confirm_message }}"
+                                                  data-confirm-action="Снять роль">
+
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token }}">
+
+                                                <input type="hidden"
+                                                       name="role"
+                                                       value="{{ role }}">
+
+                                                <button type="submit"
+                                                        class="button button-danger">
+
+                                                    Снять роль
+
+                                                </button>
+
+                                            </form>
+
+                                        {% else %}
+
+                                            <span class="role-protected">
+                                                Недоступно для изменения
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                {% else %}
+
+                                    <p class="admin-user-empty">
+                                        Роли отсутствуют.
+                                        Вход в аккаунт недоступен.
+                                    </p>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Назначение роли -->
+
+                        {% if can_manage and available_roles %}
+
+                            <div class="card admin-user-section"
+                                 id="assign-role-section">
+
+                                <header class="admin-user-section-header">
+
+                                    <h2>Назначение роли</h2>
+
+                                    <p>Выберите доступную роль</p>
+
+                                </header>
+
+                                <form id="assign-role-form"
+                                      method="post"
+                                      action="/admin/users/{{ user_id }}/add-role"
+                                      data-confirm-title="Назначение роли"
+                                      data-confirm-message="Все сеансы пользователя будут завершены. При назначении групповой роли код доступа также будет обновлён."
+                                      data-confirm-action="Назначить">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token }}">
+
+                                    <div class="form-group">
+
+                                        <label for="available-roles">
+                                            Роль
+                                        </label>
+
+                                        <select class="form-control"
+                                                id="available-roles"
+                                                name="role"
+                                                required>
+
+                                            <option value="">
+                                                Выберите роль
+                                            </option>
+
+                                            {% for role in available_roles %}
+
+                                                <option value="{{ role.name }}">
+                                                    {{ role_names.get(role.name, role.name) }}
+                                                </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="admin-user-notice">
+
+                                        Изменение ролей завершает все
+                                        авторизационные сеансы пользователя.
+
+                                    </div>
+
+                                    <div class="admin-user-actions">
+
+                                        <button type="submit"
+                                                class="button button-primary"
+                                                id="assign-role-button">
+
+                                            Назначить роль
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+
+                <!-- Код доступа -->
+
+                {% elif tab == 'code' %}
+
+                    <section class="admin-user-panel"
+                             id="panel-code">
+
+                        {% if can_manage %}
+
+                            <div class="card admin-user-section"
+                                 id="access-code-section">
+
+                                <header class="admin-user-section-header">
+
+                                    <h2>Код доступа</h2>
+
+                                    <p>
+                                        Используется для авторизации в Journal
+                                    </p>
+
+                                </header>
+
+                                <div class="form-group">
+
+                                    <label for="user-access-code">
+                                        Текущий код
+                                    </label>
+
+                                    <div class="access-code-wrapper">
+
+                                        <input type="{{ 'text' if access_code else 'password' }}"
+                                               class="form-control access-code-input"
+                                               id="user-access-code"
+                                               value="{{ access_code or '' }}"
+                                               placeholder="••••••••••••"
+                                               autocomplete="off"
+                                               spellcheck="false"
+                                               readonly>
+
+                                        {% if access_code %}
+
+                                            <a href="/admin/users/{{ user_id }}?tab=code"
+                                               class="button button-secondary"
+                                               id="show-code-button">
+
+                                                Скрыть
+
+                                            </a>
+
+                                        {% else %}
+
+                                            <a href="/admin/users/{{ user_id }}?tab=code&amp;show_code=true"
+                                               class="button button-secondary"
+                                               id="show-code-button">
+
+                                                Показать
+
+                                            </a>
+
+                                        {% endif %}
+
+                                        <button type="button"
+                                                class="button button-secondary"
+                                                id="copy-code-button"
+                                                {% if not access_code %}disabled{% endif %}>
+
+                                            Копировать
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="admin-user-notice">
+
+                                    Не передавайте код доступа посторонним.
+                                    Код позволяет войти в аккаунт пользователя.
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Генерация нового кода -->
+
+                            <div class="card admin-user-section"
+                                 id="regenerate-code-section">
+
+                                <header class="admin-user-section-header">
+
+                                    <h2>Обновление кода доступа</h2>
+
+                                    <p>
+                                        Старый код станет недействительным
+                                    </p>
+
+                                </header>
+
+                                <div class="admin-user-notice notice-warning">
+
+                                    Генерация нового кода завершит все
+                                    авторизационные сеансы пользователя.
+
+                                </div>
+
+                                {% set confirm_message = 'Старый код станет недействительным. Все сеансы пользователя будут завершены.' %}
+
+                                {% if is_self %}
+
+                                    {% set confirm_message = confirm_message ~ ' Обязательно сохраните новый код перед повторной авторизацией.' %}
+
+                                {% endif %}
+
+                                <form method="post"
+                                      action="/admin/users/{{ user_id }}/regenerate-code"
+                                      data-confirm-title="Обновление кода доступа"
+                                      data-confirm-message="{{ confirm_message }}"
+                                      data-confirm-action="Обновить код">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token }}">
+
+                                    <div class="admin-user-actions">
+
+                                        <button type="submit"
+                                                class="button button-danger"
+                                                id="regenerate-code-button">
+
+                                            Сгенерировать новый код
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="admin-user-notice"
+                                 id="code-protected-notice">
+
+                                Просмотр и обновление кода другого
+                                администратора запрещены.
+
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+
+                <!-- Авторизационные сеансы -->
+
+                {% elif tab == 'sessions' %}
+
+                    <section class="admin-user-panel"
+                             id="panel-sessions">
+
+                        {% if can_manage %}
+
+                            <div class="card admin-user-section"
+                                 id="sessions-section">
+
+                                <header class="admin-user-section-header sessions-header">
+
+                                    <div>
+
+                                        <h2>Авторизационные сеансы</h2>
+
+                                        <p>
+                                            Действующих сеансов:
+
+                                            <strong id="sessions-total">
+
+                                                {{ sessions_total if sessions_loaded else '—' }}
+
+                                            </strong>
+
+                                        </p>
+
+                                    </div>
+
+                                    <a href="/admin/users/{{ user_id }}?tab=sessions"
+                                       class="button button-secondary"
+                                       id="refresh-sessions-button">
+
+                                        Обновить
+
+                                    </a>
+
+                                </header>
+
+                                <div class="admin-user-sessions"
+                                     id="sessions-list">
+
+                                    {% if sessions_loaded %}
+
+                                        {% for session in sessions %}
+
+                                            <div class="admin-user-session">
+
+                                                <!-- Иконка -->
+
+                                                <div class="session-icon">
+
+                                                    <svg class="nav-icon"
+                                                         viewBox="0 0 24 24"
+                                                         aria-hidden="true">
+
+                                                        <rect x="2"
+                                                              y="3"
+                                                              width="20"
+                                                              height="14"
+                                                              rx="2"/>
+
+                                                        <path d="M12 17v4M8 21h8"/>
+
+                                                    </svg>
+
+                                                </div>
+
+
+                                                <!-- Информация -->
+
+                                                <div class="session-info">
+
+                                                    <div class="session-title">
+
+                                                        <h3>
+                                                            {{ session.os or 'Неизвестная ОС' }}
+                                                        </h3>
+
+                                                        {% if session.is_current %}
+
+                                                            <span class="session-current">
+                                                                Текущий сеанс
+                                                            </span>
+
+                                                        {% endif %}
+
+                                                    </div>
+
+                                                    <p>
+                                                        Приложение: {{ session.application or '—' }}
+                                                    </p>
+
+                                                    <p>
+                                                        IP-адрес: {{ session.ip_address or '—' }}
+                                                    </p>
+
+                                                    <p>
+                                                        Создан:
+
+                                                        <time class="session-date"
+                                                              datetime="{{ session.created_at or '' }}">
+
+                                                            {{ session.created_at or '—' }}
+
+                                                        </time>
+
+                                                    </p>
+
+                                                    <p>
+                                                        Последняя активность:
+
+                                                        <time class="session-date"
+                                                              datetime="{{ session.last_activity or '' }}">
+
+                                                            {{ session.last_activity or '—' }}
+
+                                                        </time>
+
+                                                    </p>
+
+                                                </div>
+
+
+                                                <!-- Завершение сеанса -->
+
+                                                <form method="post"
+                                                      action="/admin/users/{{ user_id }}/terminate-session"
+                                                      data-confirm-title="Завершение сеанса"
+                                                      data-confirm-message="{{ 'Это ваш текущий сеанс. После завершения потребуется повторный вход.' if session.is_current else 'Завершить выбранный авторизационный сеанс?' }}"
+                                                      data-confirm-action="Завершить">
+
+                                                    <input type="hidden"
+                                                           name="csrf_token"
+                                                           value="{{ csrf_token }}">
+
+                                                    <input type="hidden"
+                                                           name="session_id"
+                                                           value="{{ session.id }}">
+
+                                                    <button type="submit"
+                                                            class="button button-danger">
+
+                                                        Завершить
+
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                        {% else %}
+
+                                            <p class="admin-user-empty">
+                                                Действующие сеансы отсутствуют
+                                            </p>
+
+                                        {% endfor %}
+
+                                    {% else %}
+
+                                        <p class="admin-user-empty">
+                                            Не удалось загрузить сеансы
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- Завершение всех сеансов -->
+
+                                {% set confirm_message = 'Все действующие сеансы пользователя будут завершены.' %}
+
+                                {% if is_self %}
+
+                                    {% set confirm_message = confirm_message ~ ' Вам потребуется повторная авторизация.' %}
+
+                                {% endif %}
+
+                                <form method="post"
+                                      action="/admin/users/{{ user_id }}/terminate-all"
+                                      data-confirm-title="Завершение всех сеансов"
+                                      data-confirm-message="{{ confirm_message }}"
+                                      data-confirm-action="Завершить все">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token }}">
+
+                                    <div class="admin-user-actions">
+
+                                        <button type="submit"
+                                                class="button button-danger"
+                                                id="terminate-all-sessions"
+                                                {% if not sessions_loaded or not sessions %}disabled{% endif %}>
+
+                                            Завершить все сеансы
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="admin-user-notice"
+                                 id="sessions-protected-notice">
+
+                                Управление сеансами другого администратора
+                                запрещено.
+
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+
+<!-- Диалог подтверждения действия -->
+
+<dialog class="admin-user-dialog"
+        id="confirm-dialog"
+        aria-labelledby="confirm-title">
+
+    <div class="admin-user-dialog-content">
+
+        <h2 id="confirm-title">
+            Подтверждение действия
+        </h2>
+
+        <p id="confirm-message"></p>
+
+        <div class="admin-user-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    id="confirm-cancel">
+
+                Отмена
+
+            </button>
+
+            <button type="button"
+                    class="button button-danger"
+                    id="confirm-action">
+
+                Подтвердить
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/admin/user.js" defer></script>
+{% endblock %}
