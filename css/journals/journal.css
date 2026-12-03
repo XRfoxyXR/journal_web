@@ -1,0 +1,781 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.journal-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Возвращение к списку журналов
+======================================== */
+
+.journal-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color var(--transition);
+}
+
+.journal-back-link:hover {
+    color: var(--accent-text);
+}
+
+.journal-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Заголовок страницы
+======================================== */
+
+.journal-page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.journal-page-heading h1 {
+    overflow-wrap: anywhere;
+}
+
+.journal-page-heading p {
+    overflow-wrap: anywhere;
+}
+
+.journal-subject-code {
+    color: var(--accent-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-page .page-actions .icon-button {
+    flex-shrink: 0;
+
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Основная информация о журнале
+======================================== */
+
+.journal-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+
+    padding: 24px;
+}
+
+.journal-summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.journal-summary-header h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.journal-summary-header .status {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   Основные сведения о журнале
+======================================== */
+
+.journal-information {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.journal-information-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.journal-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+}
+
+.journal-information-icon .nav-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.journal-information-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.journal-information-label {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-information-value {
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Количественные показатели
+======================================== */
+
+.journal-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.journal-statistic {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.journal-statistic-label {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-statistic-value {
+    color: var(--text);
+
+    font-size: 30px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-statistic-hint {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информация о состоянии журнала
+======================================== */
+
+.journal-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 18px 20px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.journal-notice > .nav-icon {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+.journal-notice > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.journal-notice strong {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.journal-notice p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Разделы учебного журнала
+======================================== */
+
+.journal-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+}
+
+.journal-sections-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.journal-sections-header h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.journal-sections-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.journal-sections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   Карточка раздела журнала
+======================================== */
+
+.journal-section-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    color: var(--text);
+
+    text-decoration: none;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.journal-section-card:hover {
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border-color: var(--accent);
+}
+
+.journal-section-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   Заголовок карточки раздела
+======================================== */
+
+.journal-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.journal-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    flex-shrink: 0;
+
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+}
+
+.journal-section-icon .nav-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.journal-section-arrow {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+
+    transition:
+        color var(--transition),
+        transform var(--transition);
+}
+
+.journal-section-card:hover .journal-section-arrow {
+    color: var(--accent-text);
+
+    transform: translateX(4px);
+}
+
+
+/* ========================================
+   Содержимое карточки раздела
+======================================== */
+
+.journal-section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.journal-section-content h3 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-section-content p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Нижняя часть карточки раздела
+======================================== */
+
+.journal-section-footer {
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    color: var(--accent-text);
+
+    border-top: 1px solid var(--border);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    transition: color var(--transition);
+}
+
+.journal-section-card:hover .journal-section-footer {
+    color: var(--accent);
+}
+
+
+/* ========================================
+   Администрирование учебного журнала
+======================================== */
+
+.journal-admin-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+.journal-admin-information {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.journal-admin-information h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.journal-admin-information p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.journal-admin-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.journal-admin-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    text-decoration: none;
+}
+
+.journal-admin-actions .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   Ошибка загрузки журнала
+======================================== */
+
+.journal-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Адаптация под небольшие экраны
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .journal-information {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-admin-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .journal-admin-actions {
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .journal-statistics {
+        gap: 12px;
+    }
+
+    .journal-statistic {
+        padding: 16px;
+    }
+
+    .journal-statistic-value {
+        font-size: 26px;
+    }
+
+    .journal-sections-grid {
+        gap: 16px;
+    }
+
+    .journal-section-card {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .journal-page {
+        gap: 20px;
+    }
+
+    .journal-summary {
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+    .journal-information {
+        gap: 20px 16px;
+
+        padding-bottom: 20px;
+    }
+
+    .journal-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-sections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-section-card {
+        gap: 16px;
+    }
+
+    .journal-admin-panel {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .journal-page {
+        gap: 16px;
+    }
+
+    .journal-summary {
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .journal-summary-header {
+        flex-wrap: wrap;
+    }
+
+    .journal-summary-header h2 {
+        font-size: 18px;
+    }
+
+    .journal-information {
+        grid-template-columns: 1fr;
+        gap: 16px;
+
+        padding-bottom: 16px;
+    }
+
+    .journal-information-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .journal-information-icon .nav-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .journal-information-value {
+        font-size: 15px;
+    }
+
+    .journal-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-statistic {
+        padding: 16px;
+    }
+
+    .journal-statistic-value {
+        font-size: 24px;
+    }
+
+    .journal-notice {
+        gap: 10px;
+
+        padding: 14px;
+    }
+
+    .journal-sections {
+        gap: 16px;
+    }
+
+    .journal-sections-header h2 {
+        font-size: 18px;
+    }
+
+    .journal-section-card {
+        padding: 16px;
+    }
+
+    .journal-section-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .journal-section-icon .nav-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .journal-section-content h3 {
+        font-size: 18px;
+    }
+
+    .journal-admin-panel {
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .journal-admin-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+    .journal-admin-actions .button {
+        justify-content: center;
+
+        width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   Ограничение анимаций
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journal-back-link,
+    .journal-section-card,
+    .journal-section-arrow,
+    .journal-section-footer {
+        transition: none;
+    }
+
+    .journal-section-card:hover .journal-section-arrow {
+        transform: none;
+    }
+
+}

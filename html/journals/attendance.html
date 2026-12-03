@@ -1,0 +1,1324 @@
+{% extends "base.html" %}
+
+{% block title %}Посещаемость — Journal{% endblock %}
+
+{% block breadcrumb %}Учебные журналы / Посещаемость{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/journals/attendance.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="attendance-page"
+     id="attendance-page"
+     data-journal-id="{{ journal_id }}"
+     data-csrf-token="{{ csrf_token }}"
+     data-can-edit="{{ 'true' if can_edit else 'false' }}"
+     data-can-create="{{ 'true' if can_create else 'false' }}"
+     data-present-status-id="{{ present_status_id or '' }}"
+     data-max-comment-length="{{ max_comment_length }}">
+
+
+    <!-- Возвращение к учебному журналу -->
+
+    <a href="/journals/{{ journal_id }}"
+       class="attendance-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Учебный журнал</span>
+
+    </a>
+
+
+    <!-- Заголовок страницы -->
+
+    <header class="page-header">
+
+        <div>
+
+            <h1>Посещаемость</h1>
+
+            {% if journal %}
+
+                <p>
+
+                    {{ journal.subject_code }} —
+                    {{ journal.subject_name }}
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="page-actions">
+
+            {% if journal %}
+
+                <a href="/journals/{{ journal_id }}/grades"
+                   class="button button-secondary">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        <path d="M8 7h8"/>
+                        <path d="M8 11h6"/>
+                    </svg>
+
+                    <span>Успеваемость</span>
+
+                </a>
+
+            {% endif %}
+
+            <button type="button"
+                    class="icon-button"
+                    id="attendance-refresh"
+                    title="Обновить журнал"
+                    aria-label="Обновить журнал">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 7v5h-5"/>
+                    <path d="M4 17v-5h5"/>
+                    <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                    <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Ошибка загрузки посещаемости -->
+
+    <div class="attendance-error"
+         id="attendance-error"
+         role="alert"
+         {% if not attendance_error %}hidden{% endif %}>
+
+        {{ attendance_error or '' }}
+
+    </div>
+
+
+    {% if journal %}
+
+        <!-- Основная информация о журнале -->
+
+        <section class="card attendance-summary">
+
+            <div class="attendance-summary-item">
+
+                <span>Учебная группа</span>
+
+                <strong id="attendance-group-name">
+
+                    {{ journal.group_name }}
+
+                </strong>
+
+            </div>
+
+            <div class="attendance-summary-item">
+
+                <span>Учебный год</span>
+
+                <strong id="attendance-year-name">
+
+                    {{ journal.year_name }}
+
+                </strong>
+
+            </div>
+
+            <div class="attendance-summary-item">
+
+                <span>Курс</span>
+
+                <strong id="attendance-course-number">
+
+                    {{ journal.course_number }}
+
+                </strong>
+
+            </div>
+
+            <div class="attendance-summary-item">
+
+                <span>Семестр</span>
+
+                <strong id="attendance-semester">
+
+                    {{ journal.semester }}
+
+                </strong>
+
+            </div>
+
+            <div class="attendance-summary-item">
+
+                <span>Активные студенты</span>
+
+                <strong id="attendance-active-students-count">
+
+                    {{ active_students_count }}
+
+                </strong>
+
+            </div>
+
+            <div class="attendance-summary-item">
+
+                <span>Учебные занятия</span>
+
+                <strong id="attendance-lessons-count">
+
+                    {{ lessons_count }}
+
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Режим просмотра -->
+
+        <div class="attendance-notice"
+             id="attendance-readonly-notice"
+             {% if can_edit %}hidden{% endif %}>
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+
+            <div>
+
+                <strong>Режим просмотра</strong>
+
+                <p id="attendance-readonly-message">
+
+                    {% if not journal.group_is_active %}
+
+                        Учебная группа деактивирована.
+                        Изменение посещаемости недоступно.
+
+                    {% elif not journal.is_active %}
+
+                        Учебный журнал деактивирован.
+
+                    {% else %}
+
+                        У вас нет полномочий для изменения
+                        посещаемости данного журнала.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Ограничение добавления занятий -->
+
+        <div class="attendance-notice"
+             id="attendance-create-notice"
+             {% if not can_edit or can_create %}hidden{% endif %}>
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 11v5M12 7h.01"/>
+            </svg>
+
+            <div>
+
+                <strong>Добавление занятий недоступно</strong>
+
+                <p id="attendance-create-message">
+
+                    {% if present_status_id is none %}
+
+                        В системе не настроен статус присутствия.
+
+                    {% elif active_students_count == 0 %}
+
+                        В учебной группе нет активных студентов.
+
+                    {% elif active_students_count > max_records %}
+
+                        Превышено допустимое количество студентов
+                        для одного занятия.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Журнал посещаемости -->
+
+        <section class="card attendance-panel">
+
+            <!-- Управление журналом -->
+
+            <header class="attendance-panel-header">
+
+                <div>
+
+                    <h2>Журнал посещаемости</h2>
+
+                    <p>
+
+                        Учёт посещаемости учебных занятий
+
+                    </p>
+
+                </div>
+
+                <div class="attendance-panel-actions">
+
+                    <button type="button"
+                            class="button button-primary"
+                            id="attendance-create-button"
+                            {% if not can_edit %}hidden{% endif %}
+                            {% if not can_create %}disabled{% endif %}>
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+
+                        <span>Добавить занятие</span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Инструменты таблицы -->
+
+            <div class="attendance-toolbar">
+
+                <div class="attendance-search">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input type="search"
+                           class="form-control"
+                           id="attendance-student-search"
+                           placeholder="Поиск студента"
+                           aria-label="Поиск студента"
+                           autocomplete="off">
+
+                </div>
+
+                <div class="attendance-toolbar-actions">
+
+                    <label class="attendance-checkbox">
+
+                        <input type="checkbox"
+                            id="attendance-show-inactive">
+
+                        <span>Показать неактивных студентов</span>
+
+                    </label>
+
+                    <button type="button"
+                            class="icon-button"
+                            id="attendance-scroll-start"
+                            title="К первому занятию"
+                            aria-label="К первому занятию">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M5 5v14"/>
+                            <path d="m17 6-6 6 6 6"/>
+                        </svg>
+
+                    </button>
+
+                    <button type="button"
+                            class="icon-button"
+                            id="attendance-scroll-end"
+                            title="К последнему занятию"
+                            aria-label="К последнему занятию">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M19 5v14"/>
+                            <path d="m7 6 6 6-6 6"/>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Состояние сохранения -->
+
+            <div class="attendance-save-state"
+                 id="attendance-save-state"
+                 role="status"
+                 aria-live="polite">
+
+                <span class="attendance-save-indicator"
+                      id="attendance-save-indicator"
+                      data-state="idle">
+
+                </span>
+
+                <span id="attendance-save-message">
+
+                    Журнал загружен
+
+                </span>
+
+            </div>
+
+
+            <!-- Таблица посещаемости -->
+
+            <div class="attendance-table-wrapper"
+                 id="attendance-table-wrapper">
+
+                <table class="attendance-table"
+                       id="attendance-table"
+                       aria-label="Журнал посещаемости">
+
+                    <!-- Заголовки столбцов -->
+
+                    <thead id="attendance-table-head">
+
+                        <tr>
+
+                            <!-- Номер студента -->
+
+                            <th scope="col"
+                                class="attendance-number-column">
+
+                                №
+
+                            </th>
+
+
+                            <!-- ФИО студента -->
+
+                            <th scope="col"
+                                class="attendance-student-column">
+
+                                ФИО студента
+
+                            </th>
+
+
+                            <!-- Даты учебных занятий -->
+
+                            {% for lesson in lessons %}
+
+                                <th scope="col"
+                                    class="attendance-lesson-column"
+                                    data-date="{{ lesson.date }}"
+                                    title="{{ lesson.full_date_label }}">
+
+                                    <div class="attendance-lesson-header">
+
+                                        <span class="attendance-lesson-date">
+
+                                            {{ lesson.date_label }}
+
+                                        </span>
+
+                                        <span class="attendance-lesson-time">
+
+                                            {{ lesson.time_label }}
+
+                                        </span>
+
+                                        {% if can_edit %}
+
+                                            <button type="button"
+                                                    class="attendance-lesson-menu-button"
+                                                    data-action="lesson-menu"
+                                                    data-date="{{ lesson.date }}"
+                                                    title="Управление занятием"
+                                                    aria-label="Управление занятием {{ lesson.full_date_label }}"
+                                                    aria-haspopup="dialog">
+
+                                                <svg class="nav-icon" viewBox="0 0 24 24">
+                                                    <circle cx="12" cy="5" r="1"/>
+                                                    <circle cx="12" cy="12" r="1"/>
+                                                    <circle cx="12" cy="19" r="1"/>
+                                                </svg>
+
+                                            </button>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </th>
+
+                            {% endfor %}
+
+                            <!-- Количество неуважительных пропусков -->
+
+                            <th scope="col"
+                                class="attendance-statistics-column attendance-total-column"
+                                title="Количество пропусков по неуважительной причине">
+
+                                Пропуски (Н)
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- Студенты и отметки посещаемости -->
+
+                    <tbody id="attendance-table-body">
+
+                        {% for student in students %}
+
+                            <tr class="attendance-student-row{% if not student.is_active %} attendance-student-inactive{% endif %}"
+                                data-student-id="{{ student.id }}"
+                                data-student-name="{{ student.full_name }}"
+                                data-is-active="{{ 'true' if student.is_active else 'false' }}"
+                                {% if not student.is_active %}hidden{% endif %}>
+
+
+                                <!-- Номер студента -->
+
+                                <td class="attendance-number-column">
+
+                                    {{ student.number }}
+
+                                </td>
+
+
+                                <!-- ФИО студента -->
+
+                                <th scope="row"
+                                    class="attendance-student-column"
+                                    title="{{ student.full_name }}">
+
+                                    <div class="attendance-student-info">
+
+                                        <span class="attendance-student-name">
+
+                                            {{ student.full_name }}
+
+                                        </span>
+
+                                        {% if not student.is_active %}
+
+                                            <span class="attendance-student-status">
+
+                                                Неактивен
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </th>
+
+
+                                <!-- Ячейки посещаемости -->
+
+                                {% for lesson in lessons %}
+
+                                    {% set record = student.attendance.get(lesson.date) %}
+
+                                    <td class="attendance-cell{% if not record %} attendance-cell-missing{% elif record.is_present %} attendance-cell-present{% endif %}"
+                                        data-student-id="{{ student.id }}"
+                                        data-date="{{ lesson.date }}"
+                                        data-has-record="{{ 'true' if record else 'false' }}"
+                                        data-status-id="{{ record.status_id if record else '' }}"
+                                        data-status-code="{{ record.status_code if record else '' }}">
+
+                                        {% if record %}
+
+                                            {% if can_edit %}
+
+                                                <!-- Редактируемая ячейка -->
+
+                                                <button type="button"
+                                                        class="attendance-cell-button{% if record.comment %} attendance-cell-commented{% endif %}"
+                                                        data-action="edit-cell"
+                                                        data-comment="{{ record.comment or '' }}"
+                                                        title="{{ record.status_name }}{% if record.comment %}: {{ record.comment }}{% endif %}"
+                                                        aria-label="{{ student.full_name }}, {{ lesson.full_date_label }}: {{ record.status_name }}"
+                                                        aria-haspopup="dialog">
+
+                                                    <span class="attendance-cell-value">
+
+                                                        {{ record.display_code }}
+
+                                                    </span>
+
+                                                </button>
+
+                                            {% else %}
+
+                                                <!-- Ячейка в режиме просмотра -->
+
+                                                <span class="attendance-cell-value{% if record.comment %} attendance-cell-commented{% endif %}"
+                                                      title="{{ record.status_name }}{% if record.comment %}: {{ record.comment }}{% endif %}"
+                                                      aria-label="{{ record.status_name }}">
+
+                                                    {{ record.display_code }}
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        {% else %}
+
+                                            <!-- Отсутствие записи -->
+
+                                            <span class="attendance-cell-value"
+                                                  title="Запись отсутствует"
+                                                  aria-label="Запись отсутствует">
+
+                                                —
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                {% endfor %}
+
+                                <!-- Количество неуважительных пропусков -->
+
+                                <td class="attendance-statistics-column attendance-total-column"
+                                    data-statistic="absence-count">
+
+                                    {{ student.statistics.statuses.get('Н', 0) }}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Отсутствие студентов -->
+
+            <div class="attendance-empty"
+                 id="attendance-empty-students"
+                 {% if students %}hidden{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+
+                <h3>В журнале нет студентов</h3>
+
+                <p>
+
+                    Студенты учебной группы пока отсутствуют.
+
+                </p>
+
+            </div>
+
+
+            <!-- Отсутствие результатов поиска -->
+
+            <div class="attendance-empty"
+                 id="attendance-empty-search"
+                 hidden>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+
+                <h3>Студенты не найдены</h3>
+
+                <p>
+
+                    Измените параметры поиска или отображения.
+
+                </p>
+
+            </div>
+
+
+            <!-- Отсутствие занятий -->
+
+            <div class="attendance-no-lessons"
+                 id="attendance-no-lessons"
+                 {% if lessons %}hidden{% endif %}>
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <span>
+
+                    В журнале пока нет учебных занятий.
+
+                </span>
+
+            </div>
+
+
+            <!-- Информация о количестве студентов -->
+
+            <footer class="attendance-panel-footer">
+
+                <span>
+
+                    Показано студентов:
+
+                    <strong id="attendance-visible-students-count">
+
+                        {{ students_count }}
+
+                    </strong>
+
+                    из
+
+                    <strong id="attendance-students-count">
+
+                        {{ students_count }}
+
+                    </strong>
+
+                </span>
+
+                <span>
+
+                    Занятий:
+
+                    <strong id="attendance-table-lessons-count">
+
+                        {{ lessons_count }}
+
+                    </strong>
+
+                </span>
+
+            </footer>
+
+        </section>
+
+
+        <!-- Условные обозначения -->
+
+        <section class="card attendance-legend">
+
+            <h2>Условные обозначения</h2>
+
+            <div class="attendance-legend-items"
+                 id="attendance-legend-items">
+
+                {% for status in statuses %}
+
+                    <div class="attendance-legend-item">
+
+                        <span class="attendance-legend-code"
+                              data-status-code="{{ status.code }}">
+
+                            {% if status.id == present_status_id %}
+
+                                &nbsp;
+
+                            {% else %}
+
+                                {{ status.code }}
+
+                            {% endif %}
+
+                        </span>
+
+                        <span>
+
+                            {{ status.name }}
+
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="attendance-legend-item">
+
+                    <span class="attendance-legend-code attendance-cell-missing">
+
+                        —
+
+                    </span>
+
+                    <span>Запись отсутствует</span>
+
+                </div>
+
+                <div class="attendance-legend-item">
+
+                    <span class="attendance-legend-code attendance-cell-commented">
+
+                        &nbsp;
+
+                    </span>
+
+                    <span>Есть комментарий</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- Меню редактирования ячейки -->
+
+    <div class="attendance-cell-menu"
+         id="attendance-cell-menu"
+         role="dialog"
+         aria-label="Изменение посещаемости"
+         hidden>
+
+        <header class="attendance-cell-menu-header">
+
+            <strong id="attendance-menu-student-name">
+
+                Студент
+
+            </strong>
+
+            <span id="attendance-menu-lesson-date">
+
+                Дата занятия
+
+            </span>
+
+        </header>
+
+        <div class="attendance-cell-menu-statuses"
+             id="attendance-menu-statuses">
+
+            {% for status in statuses %}
+
+                <button type="button"
+                        class="attendance-status-option"
+                        data-status-id="{{ status.id }}"
+                        data-status-code="{{ status.code }}">
+
+                    <span class="attendance-status-option-code">
+
+                        {{ status.code }}
+
+                    </span>
+
+                    <span class="attendance-status-option-name">
+
+                        {{ status.name }}
+
+                    </span>
+
+                    <svg class="nav-icon attendance-status-check"
+                         viewBox="0 0 24 24">
+
+                        <path d="m5 12 4 4L19 6"/>
+
+                    </svg>
+
+                </button>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="attendance-cell-menu-footer">
+
+            <button type="button"
+                    class="attendance-menu-button"
+                    id="attendance-edit-comment">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+                </svg>
+
+                <span>Комментарий</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Меню управления занятием -->
+
+    <div class="attendance-lesson-menu"
+         id="attendance-lesson-menu"
+         role="dialog"
+         aria-label="Управление занятием"
+         hidden>
+
+        <header class="attendance-lesson-menu-header">
+
+            <strong>Учебное занятие</strong>
+
+            <span id="attendance-lesson-menu-date">
+
+                Дата занятия
+
+            </span>
+
+        </header>
+
+        <button type="button"
+                class="attendance-menu-button attendance-menu-danger"
+                id="attendance-delete-lesson-button">
+
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M3 6h18"/>
+                <path d="M19 6v14H5V6"/>
+                <path d="M9 6V3h6v3"/>
+                <path d="M10 10v6M14 10v6"/>
+            </svg>
+
+            <span>Удалить занятие</span>
+
+        </button>
+
+    </div>
+
+
+    <!-- Диалог добавления занятия -->
+
+    <dialog class="attendance-dialog"
+            id="attendance-create-dialog"
+            aria-labelledby="attendance-create-title">
+
+        <div class="attendance-dialog-content">
+
+            <header class="attendance-dialog-header">
+
+                <div>
+
+                    <h2 id="attendance-create-title">
+
+                        Добавление занятия
+
+                    </h2>
+
+                    <p>
+
+                        Укажите дату и время учебного занятия.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="icon-button"
+                        data-close-dialog="attendance-create-dialog"
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <form id="attendance-create-form">
+
+                <!-- Дата и время занятия -->
+
+                <div class="attendance-date-fields">
+
+                    <div class="form-group">
+
+                        <label for="attendance-lesson-date">
+
+                            Дата занятия
+
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="attendance-lesson-date"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="attendance-lesson-time">
+
+                            Время занятия
+
+                        </label>
+
+                        <input type="time"
+                               class="form-control"
+                               id="attendance-lesson-time"
+                               step="60"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Информация о заполнении посещаемости -->
+
+                <div class="attendance-dialog-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <div>
+
+                        <p>
+
+                            Все активные студенты будут автоматически
+                            отмечены присутствующими.
+
+                        </p>
+
+                        <p>
+
+                            После добавления занятия вы сможете
+                            изменить отметки непосредственно в таблице.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Ошибка добавления занятия -->
+
+                <div class="attendance-error"
+                     id="attendance-create-error"
+                     role="alert"
+                     hidden>
+
+                </div>
+
+
+                <!-- Кнопки управления -->
+
+                <div class="attendance-dialog-actions">
+
+                    <button type="button"
+                            class="button button-secondary"
+                            data-close-dialog="attendance-create-dialog">
+
+                        Отмена
+
+                    </button>
+
+                    <button type="submit"
+                            class="button button-primary"
+                            id="attendance-create-submit">
+
+                        Добавить занятие
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Диалог редактирования комментария -->
+
+    <dialog class="attendance-dialog"
+            id="attendance-comment-dialog"
+            aria-labelledby="attendance-comment-title">
+
+        <div class="attendance-dialog-content">
+
+            <header class="attendance-dialog-header">
+
+                <div>
+
+                    <h2 id="attendance-comment-title">
+
+                        Комментарий
+
+                    </h2>
+
+                    <p id="attendance-comment-description">
+
+                        Комментарий к записи посещаемости
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="icon-button"
+                        data-close-dialog="attendance-comment-dialog"
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <form id="attendance-comment-form">
+
+                <div class="form-group">
+
+                    <label for="attendance-comment-text">
+
+                        Комментарий
+
+                    </label>
+
+                    <textarea class="form-control"
+                              id="attendance-comment-text"
+                              rows="5"
+                              maxlength="{{ max_comment_length }}"
+                              placeholder="Введите комментарий"></textarea>
+
+                    <span class="form-hint">
+
+                        <span id="attendance-comment-length">0</span>
+                        / {{ max_comment_length }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="attendance-dialog-notice">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5M12 7h.01"/>
+                    </svg>
+
+                    <p>
+
+                        Комментарии доступны преподавателям
+                        и администраторам.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Ошибка сохранения комментария -->
+
+                <div class="attendance-error"
+                     id="attendance-comment-error"
+                     role="alert"
+                     hidden>
+
+                </div>
+
+
+                <!-- Кнопки управления -->
+
+                <div class="attendance-dialog-actions attendance-comment-actions">
+
+                    <button type="button"
+                            class="button button-danger"
+                            id="attendance-comment-delete">
+
+                        Удалить комментарий
+
+                    </button>
+
+                    <div class="attendance-dialog-actions-group">
+
+                        <button type="button"
+                                class="button button-secondary"
+                                data-close-dialog="attendance-comment-dialog">
+
+                            Отмена
+
+                        </button>
+
+                        <button type="submit"
+                                class="button button-primary"
+                                id="attendance-comment-submit">
+
+                            Сохранить
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Подтверждение удаления занятия -->
+
+    <dialog class="attendance-dialog"
+            id="attendance-delete-dialog"
+            aria-labelledby="attendance-delete-title">
+
+        <div class="attendance-dialog-content">
+
+            <header class="attendance-dialog-header">
+
+                <div>
+
+                    <h2 id="attendance-delete-title">
+
+                        Удаление занятия
+
+                    </h2>
+
+                    <p>
+
+                        Подтвердите удаление учебного занятия.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="icon-button"
+                        data-close-dialog="attendance-delete-dialog"
+                        aria-label="Закрыть">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <div class="attendance-delete-information">
+
+                <span>Учебное занятие</span>
+
+                <strong id="attendance-delete-date">
+
+                    Дата занятия
+
+                </strong>
+
+            </div>
+
+
+            <div class="attendance-delete-warning">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="m10.3 3.9-8.5 15a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3l-8.5-15a2 2 0 0 0-3.4 0z"/>
+                    <path d="M12 9v4M12 17h.01"/>
+                </svg>
+
+                <p>
+
+                    Все отметки посещаемости и комментарии
+                    данного занятия будут удалены.
+
+                    Восстановить удалённые записи невозможно.
+
+                </p>
+
+            </div>
+
+
+            <!-- Ошибка удаления занятия -->
+
+            <div class="attendance-error"
+                 id="attendance-delete-error"
+                 role="alert"
+                 hidden>
+
+            </div>
+
+
+            <!-- Кнопки управления -->
+
+            <div class="attendance-dialog-actions">
+
+                <button type="button"
+                        class="button button-secondary"
+                        data-close-dialog="attendance-delete-dialog">
+
+                    Отмена
+
+                </button>
+
+                <button type="button"
+                        class="button button-danger"
+                        id="attendance-delete-submit">
+
+                    Удалить занятие
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="/js/journals/attendance.js" defer></script>
+{% endblock %}

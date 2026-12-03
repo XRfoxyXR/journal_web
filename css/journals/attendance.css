@@ -1,0 +1,1835 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.attendance-page {
+    --attendance-number-width: 44px;
+    --attendance-student-width: 270px;
+    --attendance-lesson-width: 64px;
+    --attendance-statistics-width: 110px;
+    --attendance-row-height: 38px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+.attendance-page [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   Возвращение к учебному журналу
+======================================== */
+
+.attendance-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color var(--transition);
+}
+
+.attendance-back-link:hover {
+    color: var(--accent-text);
+}
+
+.attendance-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Заголовок страницы
+======================================== */
+
+.attendance-page .page-header > div:first-child {
+    min-width: 0;
+}
+
+.attendance-page .page-header p {
+    overflow-wrap: anywhere;
+}
+
+.attendance-page .page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.attendance-page .page-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    text-decoration: none;
+}
+
+.attendance-page .page-actions .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Основная информация о журнале
+======================================== */
+
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+
+    padding: 20px 24px;
+}
+
+.attendance-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.attendance-summary-item > span {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.attendance-summary-item > strong {
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.attendance-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.attendance-notice > .nav-icon {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+.attendance-notice > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.attendance-notice strong {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.attendance-notice p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Панель журнала посещаемости
+======================================== */
+
+.attendance-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 24px;
+}
+
+.attendance-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.attendance-panel-header > div:first-child {
+    min-width: 0;
+}
+
+.attendance-panel-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.attendance-panel-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.attendance-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.attendance-panel-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.attendance-panel-actions .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Инструменты таблицы
+======================================== */
+
+.attendance-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    flex-wrap: wrap;
+}
+
+.attendance-search {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 180px;
+    max-width: 400px;
+}
+
+.attendance-search > .nav-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.attendance-search .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+.attendance-toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+/* ========================================
+   Переключатели отображения
+======================================== */
+
+.attendance-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.attendance-checkbox input {
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+
+    accent-color: var(--accent-solid);
+
+    cursor: pointer;
+}
+
+.attendance-checkbox:hover {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Состояние сохранения
+======================================== */
+
+.attendance-save-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.attendance-save-indicator {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    background: var(--text-muted);
+
+    border-radius: 50%;
+}
+
+.attendance-save-indicator[data-state="idle"] {
+    background: var(--text-muted);
+}
+
+.attendance-save-indicator[data-state="saving"] {
+    background: var(--accent-solid);
+
+    animation: attendance-pulse 1s infinite;
+}
+
+.attendance-save-indicator[data-state="saved"] {
+    background: var(--success);
+}
+
+.attendance-save-indicator[data-state="error"] {
+    background: var(--danger);
+}
+
+@keyframes attendance-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+}
+
+
+/* ========================================
+   Контейнер таблицы
+======================================== */
+
+.attendance-table-wrapper {
+    position: relative;
+
+    width: 100%;
+    max-height: 70vh;
+    max-height: 70dvh;
+
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    overflow: auto;
+
+    overscroll-behavior: contain;
+
+    isolation: isolate;
+}
+
+
+/* ========================================
+   Таблица посещаемости
+======================================== */
+
+.attendance-table {
+    width: max-content;
+    min-width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.attendance-table th,
+.attendance-table td {
+    box-sizing: border-box;
+
+    height: var(--attendance-row-height);
+
+    padding: 0;
+
+    background: var(--surface);
+
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.attendance-table tr > :last-child {
+    border-right: none;
+}
+
+.attendance-table tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   Закрепление заголовков
+======================================== */
+
+.attendance-table thead th {
+    position: sticky;
+    top: 0;
+
+    z-index: 4;
+
+    height: 64px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Столбец с номерами студентов
+======================================== */
+
+.attendance-table .attendance-number-column {
+    position: sticky;
+    left: 0;
+
+    z-index: 2;
+
+    width: var(--attendance-number-width);
+    min-width: var(--attendance-number-width);
+    max-width: var(--attendance-number-width);
+
+    background: var(--surface);
+
+    color: var(--text-muted);
+
+    text-align: center;
+}
+
+.attendance-table thead .attendance-number-column {
+    z-index: 6;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   Закреплённый столбец ФИО
+======================================== */
+
+.attendance-table .attendance-student-column {
+    position: sticky;
+    left: var(--attendance-number-width);
+
+    z-index: 2;
+
+    width: var(--attendance-student-width);
+    min-width: var(--attendance-student-width);
+    max-width: var(--attendance-student-width);
+
+    padding: 8px 12px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border-right: 2px solid var(--border);
+
+    font-weight: 500;
+
+    text-align: left;
+}
+
+.attendance-table thead .attendance-student-column {
+    z-index: 6;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    font-weight: 600;
+}
+
+.attendance-student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.attendance-student-name {
+    display: block;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.attendance-student-status {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   Строки студентов
+======================================== */
+
+.attendance-student-row:nth-child(even) > * {
+    background: var(--surface-secondary);
+}
+
+.attendance-student-row:hover > * {
+    background: var(--surface-hover);
+}
+
+.attendance-student-row.attendance-student-inactive
+    .attendance-student-column {
+    color: var(--text-muted);
+}
+
+.attendance-student-row.attendance-student-inactive
+    .attendance-number-column {
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Столбцы учебных занятий
+======================================== */
+
+.attendance-table .attendance-lesson-column,
+.attendance-table .attendance-cell {
+    width: var(--attendance-lesson-width);
+    min-width: var(--attendance-lesson-width);
+    max-width: var(--attendance-lesson-width);
+}
+
+.attendance-lesson-header {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-height: 64px;
+
+    padding: 6px 4px;
+}
+
+.attendance-lesson-date {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.attendance-lesson-time {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   Меню управления занятием
+======================================== */
+
+.attendance-lesson-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 18px;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.attendance-lesson-menu-button:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.attendance-lesson-menu-button .nav-icon {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* ========================================
+   Ячейки посещаемости
+======================================== */
+
+.attendance-cell {
+    position: relative;
+}
+
+.attendance-cell-button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: var(--attendance-row-height);
+
+    padding: 4px;
+
+    background: transparent;
+
+    color: inherit;
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background var(--transition);
+}
+
+.attendance-cell-button:hover {
+    background: var(--accent-background);
+
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.attendance-cell-button:focus-visible {
+    outline: none;
+
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.attendance-cell-button:disabled {
+    cursor: wait;
+}
+
+.attendance-cell-value {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: calc(var(--attendance-row-height) - 1px);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+.attendance-cell-button .attendance-cell-value {
+    min-height: 0;
+
+    color: inherit;
+}
+
+
+/* ========================================
+   Цветовое оформление статусов
+======================================== */
+
+/* Неуважительная причина */
+
+.attendance-table .attendance-cell[data-status-code="Н"],
+.attendance-legend-code[data-status-code="Н"],
+.attendance-status-option-code[data-status-code="Н"],
+.attendance-status-option[data-status-code="Н"]
+    .attendance-status-option-code {
+    background: rgba(239, 68, 68, 0.12);
+
+    color: #ef4444;
+}
+
+
+/* Работа */
+
+.attendance-table .attendance-cell[data-status-code="Р"],
+.attendance-legend-code[data-status-code="Р"],
+.attendance-status-option-code[data-status-code="Р"],
+.attendance-status-option[data-status-code="Р"]
+    .attendance-status-option-code {
+    background: rgba(59, 130, 246, 0.12);
+
+    color: #3b82f6;
+}
+
+
+/* Болезнь */
+
+.attendance-table .attendance-cell[data-status-code="Б"],
+.attendance-legend-code[data-status-code="Б"],
+.attendance-status-option-code[data-status-code="Б"],
+.attendance-status-option[data-status-code="Б"]
+    .attendance-status-option-code {
+    background: rgba(245, 158, 11, 0.14);
+
+    color: #b77908;
+}
+
+
+/* Мероприятие */
+
+.attendance-table .attendance-cell[data-status-code="М"],
+.attendance-legend-code[data-status-code="М"],
+.attendance-status-option-code[data-status-code="М"],
+.attendance-status-option[data-status-code="М"]
+    .attendance-status-option-code {
+    background: rgba(168, 85, 247, 0.12);
+
+    color: #a855f7;
+}
+
+
+/* Присутствие */
+
+.attendance-cell-present {
+    color: var(--text);
+}
+
+.attendance-legend-code[data-status-code="П"],
+.attendance-status-option[data-status-code="П"]
+    .attendance-status-option-code {
+    background: var(--surface-secondary);
+
+    color: var(--success);
+}
+
+/* Отпросился */
+
+.attendance-table .attendance-cell[data-status-code="О"],
+.attendance-legend-code[data-status-code="О"],
+.attendance-status-option-code[data-status-code="О"],
+.attendance-status-option[data-status-code="О"]
+    .attendance-status-option-code {
+    background: rgba(20, 184, 166, 0.12);
+
+    color: #14b8a6;
+}
+
+
+/* ========================================
+   Отсутствие записи
+======================================== */
+
+.attendance-table .attendance-cell-missing {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-secondary),
+        var(--surface-secondary) 5px,
+        var(--surface) 5px,
+        var(--surface) 10px
+    );
+
+    color: var(--text-muted);
+
+    cursor: default;
+}
+
+.attendance-cell-missing .attendance-cell-value {
+    font-size: 12px;
+    font-weight: 400;
+
+    opacity: 0.7;
+}
+
+
+/* ========================================
+   Индикатор наличия комментария
+======================================== */
+
+.attendance-cell-commented {
+    position: relative;
+}
+
+.attendance-cell-commented::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top: 7px solid var(--accent-solid);
+    border-left: 7px solid transparent;
+
+    content: "";
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   Состояния редактирования ячейки
+======================================== */
+
+.attendance-cell.attendance-cell-selected {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.attendance-cell.attendance-cell-saving {
+    opacity: 0.65;
+
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.attendance-cell.attendance-cell-saving
+    .attendance-cell-button {
+    cursor: wait;
+}
+
+.attendance-cell.attendance-cell-error {
+    box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+
+/* ========================================
+   Количество неуважительных пропусков
+======================================== */
+
+.attendance-table .attendance-statistics-column {
+    width: var(--attendance-statistics-width);
+    min-width: var(--attendance-statistics-width);
+    max-width: var(--attendance-statistics-width);
+
+    padding: 8px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border-left: 2px solid var(--border);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.attendance-table thead .attendance-statistics-column {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: normal;
+}
+
+.attendance-table tbody .attendance-total-column {
+    background: var(--surface-hover);
+
+    color: var(--text);
+
+    font-weight: 600;
+}
+
+.attendance-table thead .attendance-total-column {
+    background: var(--surface-secondary);
+}
+
+
+/* ========================================
+   Нижняя часть таблицы
+======================================== */
+
+.attendance-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.attendance-panel-footer strong {
+    color: var(--text);
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   Отсутствие студентов
+======================================== */
+
+.attendance-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 200px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+}
+
+.attendance-empty > .nav-icon {
+    width: 42px;
+    height: 42px;
+
+    color: var(--text-muted);
+}
+
+.attendance-empty h3 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.attendance-empty p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Отсутствие учебных занятий
+======================================== */
+
+.attendance-no-lessons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+}
+
+.attendance-no-lessons .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Условные обозначения
+======================================== */
+
+.attendance-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 20px 24px;
+}
+
+.attendance-legend h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.attendance-legend-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+}
+
+.attendance-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.attendance-legend-code {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.attendance-legend-code.attendance-cell-missing {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-secondary),
+        var(--surface-secondary) 5px,
+        var(--surface) 5px,
+        var(--surface) 10px
+    );
+
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Контекстные меню
+======================================== */
+
+.attendance-cell-menu,
+.attendance-lesson-menu {
+    position: fixed;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 280px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+
+    padding: 6px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.16),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+
+    overflow-y: auto;
+}
+
+.attendance-lesson-menu {
+    width: 240px;
+}
+
+
+/* ========================================
+   Заголовки контекстных меню
+======================================== */
+
+.attendance-cell-menu-header,
+.attendance-lesson-menu-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 12px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.attendance-cell-menu-header strong,
+.attendance-lesson-menu-header strong {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.attendance-cell-menu-header > span,
+.attendance-lesson-menu-header > span {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   Список статусов посещаемости
+======================================== */
+
+.attendance-cell-menu-statuses {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 6px 0;
+}
+
+.attendance-status-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 8px;
+
+    background: transparent;
+
+    color: var(--text);
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background var(--transition);
+}
+
+.attendance-status-option:hover {
+    background: var(--surface-hover);
+}
+
+.attendance-status-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.attendance-status-option.attendance-status-selected {
+    background: var(--accent-background);
+}
+
+.attendance-status-option-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.attendance-status-option-name {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.attendance-status-check {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    color: var(--accent-text);
+
+    visibility: hidden;
+}
+
+.attendance-status-selected .attendance-status-check {
+    visibility: visible;
+}
+
+
+/* ========================================
+   Дополнительные действия меню
+======================================== */
+
+.attendance-cell-menu-footer {
+    padding-top: 6px;
+
+    border-top: 1px solid var(--border);
+}
+
+.attendance-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 12px 10px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.attendance-menu-button:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.attendance-menu-button .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+.attendance-menu-danger {
+    color: var(--danger);
+}
+
+.attendance-menu-danger:hover {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.attendance-dialog {
+    box-sizing: border-box;
+
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.attendance-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+.attendance-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+
+/* ========================================
+   Заголовки диалоговых окон
+======================================== */
+
+.attendance-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.attendance-dialog-header > div {
+    min-width: 0;
+}
+
+.attendance-dialog-header h2 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.attendance-dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.attendance-dialog-header .icon-button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   Формы диалоговых окон
+======================================== */
+
+#attendance-create-form,
+#attendance-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    margin: 0;
+}
+
+.attendance-date-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.attendance-date-fields .form-group {
+    min-width: 0;
+
+    margin: 0;
+}
+
+.attendance-dialog .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.attendance-dialog textarea.form-control {
+    min-height: 120px;
+
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+#attendance-comment-length {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Информация в диалоговых окнах
+======================================== */
+
+.attendance-dialog-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.attendance-dialog-notice > .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.attendance-dialog-notice p {
+    margin: 0;
+}
+
+.attendance-dialog-notice p + p {
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   Кнопки диалоговых окон
+======================================== */
+
+.attendance-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.attendance-dialog-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.attendance-comment-actions {
+    justify-content: space-between;
+}
+
+
+/* ========================================
+   Удаление учебного занятия
+======================================== */
+
+.attendance-delete-information {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.attendance-delete-information > span {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.attendance-delete-information > strong {
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.attendance-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+}
+
+.attendance-delete-warning .nav-icon {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+.attendance-delete-warning p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Ошибки
+======================================== */
+
+.attendance-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Состояние загрузки
+======================================== */
+
+.attendance-table-wrapper[aria-busy="true"] {
+    cursor: progress;
+}
+
+.attendance-page button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Адаптация под небольшие экраны
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .attendance-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .attendance-toolbar {
+        align-items: flex-start;
+    }
+
+    .attendance-toolbar-actions {
+        gap: 12px;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .attendance-page {
+        --attendance-student-width: 230px;
+    }
+
+    .attendance-panel {
+        padding: 20px;
+    }
+
+    .attendance-search {
+        flex-basis: 100%;
+
+        max-width: none;
+    }
+
+    .attendance-toolbar-actions {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .attendance-page {
+        --attendance-number-width: 36px;
+        --attendance-student-width: 200px;
+        --attendance-lesson-width: 56px;
+        --attendance-row-height: 38px;
+
+        gap: 20px;
+    }
+
+    .attendance-summary {
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .attendance-panel {
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .attendance-panel-header {
+        flex-wrap: wrap;
+    }
+
+    .attendance-panel-header h2 {
+        font-size: 18px;
+    }
+
+    .attendance-table {
+        font-size: 12px;
+    }
+
+    .attendance-table .attendance-student-column {
+        padding: 8px;
+    }
+
+    .attendance-legend {
+        padding: 16px;
+    }
+
+    .attendance-legend-items {
+        gap: 12px 16px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .attendance-page {
+        --attendance-number-width: 30px;
+        --attendance-student-width: 145px;
+        --attendance-lesson-width: 52px;
+        --attendance-statistics-width: 90px;
+
+        gap: 16px;
+    }
+
+    .attendance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .attendance-summary-item > strong {
+        font-size: 16px;
+    }
+
+    .attendance-panel {
+        padding: 12px;
+    }
+
+    .attendance-panel-actions {
+        width: 100%;
+    }
+
+    .attendance-panel-actions .button {
+        justify-content: center;
+
+        width: 100%;
+    }
+
+    .attendance-toolbar-actions {
+        gap: 12px;
+    }
+
+    .attendance-checkbox {
+        font-size: 12px;
+    }
+
+    .attendance-table-wrapper {
+        max-height: 65vh;
+        max-height: 65dvh;
+    }
+
+    .attendance-student-name {
+        font-size: 12px;
+    }
+
+    .attendance-lesson-date {
+        font-size: 12px;
+    }
+
+    .attendance-lesson-time {
+        font-size: 10px;
+    }
+
+    .attendance-panel-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .attendance-notice {
+        padding: 12px;
+    }
+
+    .attendance-dialog-content {
+        gap: 20px;
+
+        padding: 16px;
+    }
+
+    .attendance-date-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-dialog-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .attendance-dialog-actions .button {
+        width: 100%;
+    }
+
+    .attendance-dialog-actions-group {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   Ограничение анимаций
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .attendance-page *,
+    .attendance-page *::before,
+    .attendance-page *::after {
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+}

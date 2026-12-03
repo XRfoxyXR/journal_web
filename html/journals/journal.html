@@ -1,0 +1,569 @@
+{% extends "base.html" %}
+
+{% block title %}{{ journal.subject_name if journal else 'Учебный журнал' }} — Journal{% endblock %}
+
+{% block breadcrumb %}Учебные журналы / Учебный журнал{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/journals/journal.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="journal-page">
+
+    <!-- Возвращение к списку журналов -->
+
+    <a href="/journals" class="journal-back-link">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M5 12h14"/>
+        </svg>
+
+        <span>Учебные журналы</span>
+
+    </a>
+
+
+    <!-- Ошибка загрузки журнала -->
+
+    {% if journal_error %}
+
+        <div class="journal-error" role="alert">
+
+            {{ journal_error }}
+
+        </div>
+
+    {% endif %}
+
+
+    {% if journal %}
+
+        <!-- Заголовок страницы -->
+
+        <header class="page-header">
+
+            <div class="journal-page-heading">
+
+                <span class="journal-subject-code">
+
+                    {{ journal.subject_code }}
+
+                </span>
+
+                <h1>{{ journal.subject_name }}</h1>
+
+                <p>
+
+                    {{ journal.group_name }} · {{ journal.year_name }} учебный год
+
+                </p>
+
+            </div>
+
+            <div class="page-actions">
+
+                <a href="/journals/{{ journal.id }}"
+                   class="icon-button"
+                   title="Обновить журнал"
+                   aria-label="Обновить журнал">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5 8a8 8 0 0 1 13-3l2 2"/>
+                        <path d="M19 16a8 8 0 0 1-13 3l-2-2"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Основная информация о журнале -->
+
+        <section class="card journal-summary">
+
+            <div class="journal-summary-header">
+
+                <h2>Информация о журнале</h2>
+
+                {% if journal_is_active %}
+
+                    <span class="status status-success">
+
+                        Активен
+
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-danger">
+
+                        Неактивен
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Основные сведения -->
+
+            <div class="journal-information">
+
+                <!-- Учебная группа -->
+
+                <div class="journal-information-item">
+
+                    <div class="journal-information-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-information-content">
+
+                        <span class="journal-information-label">
+
+                            Учебная группа
+
+                        </span>
+
+                        <strong class="journal-information-value">
+
+                            {{ journal.group_name }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Учебный год -->
+
+                <div class="journal-information-item">
+
+                    <div class="journal-information-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M16 3v4M8 3v4M3 10h18"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-information-content">
+
+                        <span class="journal-information-label">
+
+                            Учебный год
+
+                        </span>
+
+                        <strong class="journal-information-value">
+
+                            {{ journal.year_name }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Курс -->
+
+                <div class="journal-information-item">
+
+                    <div class="journal-information-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m2 10 10-5 10 5-10 5-10-5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            <path d="M22 10v6"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-information-content">
+
+                        <span class="journal-information-label">
+
+                            Курс
+
+                        </span>
+
+                        <strong class="journal-information-value">
+
+                            {{ journal.course_number }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Семестр -->
+
+                <div class="journal-information-item">
+
+                    <div class="journal-information-icon">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M16 3v4M8 3v4M3 10h18"/>
+                            <path d="M8 14h2M14 14h2M8 17h2M14 17h2"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-information-content">
+
+                        <span class="journal-information-label">
+
+                            Семестр
+
+                        </span>
+
+                        <strong class="journal-information-value">
+
+                            {{ journal.semester }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Количественные показатели -->
+
+            <div class="journal-statistics">
+
+                <!-- Активные студенты -->
+
+                <div class="journal-statistic">
+
+                    <span class="journal-statistic-label">
+
+                        Активные студенты
+
+                    </span>
+
+                    <strong class="journal-statistic-value">
+
+                        {{ journal.active_students_count }}
+
+                    </strong>
+
+                    <span class="journal-statistic-hint">
+
+                        Всего студентов: {{ journal.students_count }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- Неактивные студенты -->
+
+                <div class="journal-statistic">
+
+                    <span class="journal-statistic-label">
+
+                        Неактивные студенты
+
+                    </span>
+
+                    <strong class="journal-statistic-value">
+
+                        {{ journal.students_count - journal.active_students_count }}
+
+                    </strong>
+
+                    <span class="journal-statistic-hint">
+
+                        Неактивные записи студентов
+
+                    </span>
+
+                </div>
+
+
+                <!-- Темы дисциплины -->
+
+                <div class="journal-statistic">
+
+                    <span class="journal-statistic-label">
+
+                        Темы дисциплины
+
+                    </span>
+
+                    <strong class="journal-statistic-value">
+
+                        {{ journal.topics_count }}
+
+                    </strong>
+
+                    <span class="journal-statistic-hint">
+
+                        Всего тем в журнале
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Информация о состоянии журнала -->
+
+        {% if not journal.group_is_active %}
+
+            <div class="journal-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <div>
+
+                    <strong>Учебная группа деактивирована</strong>
+
+                    <p>
+
+                        Журнал доступен для просмотра.
+                        Изменение посещаемости и оценок недоступно.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% elif not journal.is_active %}
+
+            <div class="journal-notice">
+
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v5M12 7h.01"/>
+                </svg>
+
+                <div>
+
+                    <strong>Учебный журнал деактивирован</strong>
+
+                    <p>
+
+                        Журнал доступен только для просмотра.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Разделы учебного журнала -->
+
+        <section class="journal-sections">
+
+            <header class="journal-sections-header">
+
+                <h2>Разделы журнала</h2>
+
+                <p>
+
+                    Выберите раздел для работы с учебным журналом.
+
+                </p>
+
+            </header>
+
+
+            <div class="journal-sections-grid">
+
+                <!-- Посещаемость -->
+
+                <a href="/journals/{{ journal.id }}/attendance"
+                   class="card journal-section-card">
+
+                    <div class="journal-section-header">
+
+                        <div class="journal-section-icon">
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                <path d="M16 3v4M8 3v4M3 10h18"/>
+                                <path d="m8 15 3 3 5-5"/>
+                            </svg>
+
+                        </div>
+
+                        <svg class="nav-icon journal-section-arrow"
+                             viewBox="0 0 24 24">
+
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-section-content">
+
+                        <h3>Посещаемость</h3>
+
+                        <p>
+
+                            Журнал учебных занятий,
+                            отметки посещаемости студентов
+                            и статистика пропусков.
+
+                        </p>
+
+                    </div>
+
+                    <div class="journal-section-footer">
+
+                        Открыть журнал посещаемости
+
+                    </div>
+
+                </a>
+
+
+                <!-- Успеваемость -->
+
+                <a href="/journals/{{ journal.id }}/grades"
+                   class="card journal-section-card">
+
+                    <div class="journal-section-header">
+
+                        <div class="journal-section-icon">
+
+                            <svg class="nav-icon" viewBox="0 0 24 24">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                <path d="M8 7h8"/>
+                                <path d="M8 11h6"/>
+                            </svg>
+
+                        </div>
+
+                        <svg class="nav-icon journal-section-arrow"
+                             viewBox="0 0 24 24">
+
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-section-content">
+
+                        <h3>Успеваемость</h3>
+
+                        <p>
+
+                            Журнал оценок студентов по темам
+                            дисциплины и информация о выполнении
+                            учебных заданий.
+
+                        </p>
+
+                    </div>
+
+                    <div class="journal-section-footer">
+
+                        Открыть журнал успеваемости
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Администрирование учебного журнала -->
+
+        {% if is_admin %}
+
+            <section class="card journal-admin-panel">
+
+                <div class="journal-admin-information">
+
+                    <h2>Администрирование</h2>
+
+                    <p>
+
+                        Управление параметрами учебного журнала
+                        и полномочиями пользователей.
+
+                    </p>
+
+                </div>
+
+                <div class="journal-admin-actions">
+
+                    <a href="/admin/journals?group_id={{ journal.group_id }}&amp;subject_id={{ journal.subject_id }}"
+                       class="button button-secondary">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="m16 3 5 5"/>
+                            <path d="m4 15 12-12 5 5L9 20l-5 1z"/>
+                        </svg>
+
+                        <span>Управление журналом</span>
+
+                    </a>
+
+                    <a href="/admin/access/journals/{{ journal.id }}"
+                       class="button button-secondary">
+
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+
+                        <span>Управление доступом</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

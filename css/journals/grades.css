@@ -1,0 +1,2536 @@
+/* ========================================
+   Основная страница
+======================================== */
+
+.grades-page {
+    --grades-number-width: 44px;
+    --grades-student-width: 270px;
+    --grades-topic-width: 48px;
+    --grades-statistics-width: 76px;
+    --grades-row-height: 38px;
+
+    --grades-missing-background: rgba(239, 68, 68, 0.12);
+    --grades-missing-color: #ef4444;
+
+    --grades-debt-background: rgba(239, 68, 68, 0.16);
+    --grades-debt-color: #ef4444;
+
+    --grades-pending-background: rgba(59, 130, 246, 0.14);
+    --grades-pending-color: #3b82f6;
+
+    --grades-transferred-background: rgba(34, 197, 94, 0.14);
+    --grades-transferred-color: #16a34a;
+
+    --grades-changed-background: rgba(234, 179, 8, 0.16);
+    --grades-changed-color: #ca8a04;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+.grades-page [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   Возвращение к учебному журналу
+======================================== */
+
+.grades-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color var(--transition);
+}
+
+.grades-back-link:hover {
+    color: var(--accent-text);
+}
+
+.grades-back-link .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Заголовок страницы
+======================================== */
+
+.grades-page .page-header > div:first-child {
+    min-width: 0;
+}
+
+.grades-page .page-header p {
+    overflow-wrap: anywhere;
+}
+
+.grades-page .page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.grades-page .page-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    text-decoration: none;
+}
+
+.grades-page .page-actions .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Основная информация о журнале
+======================================== */
+
+.grades-summary {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+
+    padding: 20px 24px;
+}
+
+.grades-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.grades-summary-item > span {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-summary-item > strong {
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Общая статистика успеваемости
+======================================== */
+
+.grades-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.grades-statistics-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 20px;
+}
+
+.grades-statistics-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: var(--radius-small);
+}
+
+.grades-statistics-icon .nav-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.grades-statistics-neutral {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+.grades-statistics-success {
+    background: var(--success-background);
+
+    color: var(--success);
+}
+
+.grades-statistics-danger {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+.grades-statistics-warning {
+    background: var(--grades-changed-background);
+
+    color: var(--grades-changed-color);
+}
+
+.grades-statistics-information {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.grades-statistics-information > span {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-statistics-information > strong {
+    color: var(--text);
+
+    font-size: 26px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Информационные сообщения
+======================================== */
+
+.grades-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.grades-notice > .nav-icon {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+.grades-notice > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.grades-notice strong {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.grades-notice p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Панель журнала успеваемости
+======================================== */
+
+.grades-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 24px;
+}
+
+.grades-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.grades-panel-header > div:first-child {
+    min-width: 0;
+}
+
+.grades-panel-header h2 {
+    margin: 0 0 6px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.grades-panel-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.grades-panel-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.grades-panel-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grades-panel-actions .nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   Инструменты таблицы
+======================================== */
+
+.grades-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.grades-search {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 180px;
+    max-width: 400px;
+}
+
+.grades-search > .nav-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.grades-search .form-control {
+    width: 100%;
+
+    padding-left: 42px;
+}
+
+.grades-toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.grades-filter {
+    min-width: 180px;
+}
+
+.grades-filter .form-control {
+    width: 100%;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   Переключатели отображения
+======================================== */
+
+.grades-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.grades-checkbox input {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    margin: 0;
+
+    accent-color: var(--accent-solid);
+
+    cursor: pointer;
+}
+
+.grades-checkbox:hover {
+    color: var(--text);
+}
+
+
+/* ========================================
+   Состояние сохранения
+======================================== */
+
+.grades-save-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.grades-save-indicator {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    background: var(--text-muted);
+
+    border-radius: 50%;
+}
+
+.grades-save-indicator[data-state="idle"] {
+    background: var(--text-muted);
+}
+
+.grades-save-indicator[data-state="saving"] {
+    background: var(--accent-solid);
+
+    animation: grades-pulse 1s infinite;
+}
+
+.grades-save-indicator[data-state="saved"] {
+    background: var(--success);
+}
+
+.grades-save-indicator[data-state="error"] {
+    background: var(--danger);
+}
+
+@keyframes grades-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+}
+
+
+/* ========================================
+   Контейнер таблицы
+======================================== */
+
+.grades-table-wrapper {
+    position: relative;
+
+    width: 100%;
+    max-height: 70vh;
+    max-height: 70dvh;
+
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    overflow: auto;
+
+    overscroll-behavior: contain;
+
+    isolation: isolate;
+}
+
+
+/* ========================================
+   Таблица успеваемости
+======================================== */
+
+.grades-table {
+    width: max-content;
+    min-width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.grades-table th,
+.grades-table td {
+    box-sizing: border-box;
+
+    height: var(--grades-row-height);
+
+    padding: 0;
+
+    background: var(--surface);
+
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.grades-table tr > :last-child {
+    border-right: none;
+}
+
+.grades-table tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   Закрепление заголовков
+======================================== */
+
+.grades-table thead th {
+    position: sticky;
+    top: 0;
+
+    z-index: 4;
+
+    height: 54px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Столбец с номерами студентов
+======================================== */
+
+.grades-table .grades-number-column {
+    position: sticky;
+    left: 0;
+
+    z-index: 2;
+
+    width: var(--grades-number-width);
+    min-width: var(--grades-number-width);
+    max-width: var(--grades-number-width);
+
+    background: var(--surface);
+
+    color: var(--text-muted);
+
+    text-align: center;
+}
+
+.grades-table thead .grades-number-column {
+    z-index: 6;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   Закреплённый столбец ФИО
+======================================== */
+
+.grades-table .grades-student-column {
+    position: sticky;
+    left: var(--grades-number-width);
+
+    z-index: 2;
+
+    width: var(--grades-student-width);
+    min-width: var(--grades-student-width);
+    max-width: var(--grades-student-width);
+
+    padding: 8px 12px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border-right: 2px solid var(--border);
+
+    font-weight: 500;
+
+    text-align: left;
+}
+
+.grades-table thead .grades-student-column {
+    z-index: 6;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    font-weight: 600;
+}
+
+.grades-student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.grades-student-name {
+    display: block;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-student-status {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   Строки студентов
+======================================== */
+
+.grades-student-row:nth-child(even) > * {
+    background: var(--surface-secondary);
+}
+
+.grades-student-row:hover > * {
+    background: var(--surface-hover);
+}
+
+.grades-student-row.grades-student-inactive
+    .grades-student-column {
+    color: var(--text-muted);
+}
+
+.grades-student-row.grades-student-inactive
+    .grades-number-column {
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Столбцы тем дисциплины
+======================================== */
+
+.grades-table .grades-topic-column,
+.grades-table .grades-cell {
+    width: var(--grades-topic-width);
+    min-width: var(--grades-topic-width);
+    max-width: var(--grades-topic-width);
+}
+
+.grades-topic-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-height: 54px;
+
+    padding: 4px;
+}
+
+
+/* ========================================
+   Номер темы
+======================================== */
+
+.grades-topic-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 4px 2px;
+
+    background: transparent;
+
+    color: var(--text);
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.grades-topic-number:hover {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+}
+
+.grades-topic-number:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+
+/* ========================================
+   Меню управления темой
+======================================== */
+
+.grades-topic-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 18px;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    border: none;
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.grades-topic-menu-button:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.grades-topic-menu-button .nav-icon {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* ========================================
+   Ограниченные темы
+======================================== */
+
+.grades-table .grades-topic-restricted {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-secondary),
+        var(--surface-secondary) 5px,
+        var(--surface) 5px,
+        var(--surface) 10px
+    );
+}
+
+.grades-topic-restricted .grades-topic-number {
+    color: var(--text-muted);
+}
+
+.grades-topic-lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-muted);
+}
+
+.grades-topic-lock .nav-icon {
+    width: 13px;
+    height: 13px;
+}
+
+
+/* ========================================
+   Ячейки оценок
+======================================== */
+
+.grades-cell {
+    position: relative;
+}
+
+.grades-cell-button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: calc(var(--grades-row-height) - 1px);
+
+    padding: 4px;
+
+    background: transparent;
+
+    color: inherit;
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background var(--transition);
+}
+
+.grades-cell-button:hover {
+    background: rgba(128, 128, 128, 0.08);
+
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.grades-cell-button:focus-visible {
+    outline: none;
+
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.grades-cell-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: calc(var(--grades-row-height) - 1px);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+.grades-cell-button .grades-cell-value {
+    min-height: 0;
+
+    color: inherit;
+}
+
+.grades-cell-readonly > .grades-cell-value {
+    cursor: default;
+}
+
+
+/* ========================================
+   Цветовые состояния оценок
+======================================== */
+
+/* Работа не сдана */
+
+.grades-table .grades-cell[data-status="missing"],
+.grades-legend-value[data-status="missing"] {
+    background: var(--grades-missing-background);
+
+    color: var(--grades-missing-color);
+}
+
+
+/* Неудовлетворительная оценка */
+
+.grades-table .grades-cell[data-status="debt"],
+.grades-legend-value[data-status="debt"] {
+    background: var(--grades-debt-background);
+
+    color: var(--grades-debt-color);
+}
+
+
+/* Оценка не перенесена */
+
+.grades-table .grades-cell[data-status="not_transferred"],
+.grades-legend-value[data-status="not_transferred"] {
+    background: var(--grades-pending-background);
+
+    color: var(--grades-pending-color);
+}
+
+
+/* Оценка перенесена */
+
+.grades-table .grades-cell[data-status="transferred"],
+.grades-legend-value[data-status="transferred"] {
+    background: var(--grades-transferred-background);
+
+    color: var(--grades-transferred-color);
+}
+
+
+/* Оценка изменена после переноса */
+
+.grades-table .grades-cell[data-status="changed"],
+.grades-legend-value[data-status="changed"] {
+    background: var(--grades-changed-background);
+
+    color: var(--grades-changed-color);
+}
+
+
+/* ========================================
+   Фильтрация оценок
+======================================== */
+
+.grades-table .grades-cell[data-status].grades-cell-filtered {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+}
+
+.grades-cell-filtered .grades-cell-value {
+    opacity: 0.35;
+}
+
+.grades-cell-filtered .grades-cell-commented::after {
+    opacity: 0.35;
+}
+
+
+/* ========================================
+   Индикатор наличия комментария
+======================================== */
+
+.grades-cell-commented {
+    position: relative;
+}
+
+.grades-cell-commented::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top: 7px solid var(--accent-solid);
+    border-left: 7px solid transparent;
+
+    content: "";
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   Состояния редактирования ячейки
+======================================== */
+
+.grades-cell.grades-cell-selected {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.grades-cell.grades-cell-saving {
+    opacity: 0.65;
+
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.grades-cell.grades-cell-saving
+    .grades-cell-button {
+    cursor: wait;
+}
+
+.grades-cell.grades-cell-error {
+    box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+
+/* ========================================
+   Количество задолженностей
+======================================== */
+
+.grades-table .grades-statistics-column {
+    width: var(--grades-statistics-width);
+    min-width: var(--grades-statistics-width);
+    max-width: var(--grades-statistics-width);
+
+    padding: 8px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border-left: 2px solid var(--border);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.grades-table thead .grades-statistics-column {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: normal;
+}
+
+.grades-table tbody .grades-debt-column {
+    background: var(--surface-secondary);
+
+    color: var(--text-muted);
+}
+
+.grades-table tbody .grades-debt-column[data-has-debt="true"] {
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Нижняя часть таблицы
+======================================== */
+
+.grades-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.grades-panel-footer strong {
+    color: var(--text);
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   Отсутствие данных
+======================================== */
+
+.grades-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 200px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+}
+
+.grades-empty > .nav-icon {
+    width: 42px;
+    height: 42px;
+
+    color: var(--text-muted);
+}
+
+.grades-empty h3 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.grades-empty p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Отсутствие тем дисциплины
+======================================== */
+
+.grades-no-topics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 14px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+}
+
+.grades-no-topics .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+.grades-no-topics a {
+    color: var(--accent-text);
+
+    font-weight: 500;
+
+    text-decoration: none;
+}
+
+.grades-no-topics a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   Условные обозначения
+======================================== */
+
+.grades-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 20px 24px;
+}
+
+.grades-legend h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.grades-legend-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+}
+
+.grades-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.grades-legend-value {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   Контекстные меню
+======================================== */
+
+.grades-cell-menu,
+.grades-topic-menu {
+    position: fixed;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 320px;
+    max-width: calc(100vw - 24px);
+
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+
+    padding: 6px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.16),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+
+    overflow-y: auto;
+}
+
+.grades-topic-menu {
+    width: 280px;
+}
+
+
+/* ========================================
+   Заголовки контекстных меню
+======================================== */
+
+.grades-cell-menu-header,
+.grades-topic-menu-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 12px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.grades-cell-menu-header strong,
+.grades-topic-menu-header strong {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-cell-menu-header > span,
+.grades-topic-menu-header > span {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Информация об оценке
+======================================== */
+
+.grades-cell-menu-information {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 12px;
+}
+
+.grades-menu-information-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.grades-menu-information-row > span {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.grades-menu-information-row > strong {
+    max-width: 60%;
+
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+#grades-menu-current-grade,
+#grades-menu-transferred-grade {
+    font-size: 16px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Выбор оценки
+======================================== */
+
+.grades-cell-menu-grades {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.grades-menu-section-title {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.grades-grade-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.grades-grade-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 8px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+}
+
+.grades-grade-option:hover {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border-color: var(--accent);
+}
+
+.grades-grade-option[data-grade="2"] {
+    color: var(--danger);
+}
+
+.grades-grade-option.grades-grade-selected {
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border-color: var(--accent);
+}
+
+.grades-grade-option.grades-grade-selected[data-grade="2"] {
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border-color: var(--danger);
+}
+
+.grades-grade-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   Комментарий к оценке
+======================================== */
+
+.grades-cell-menu-comment {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.grades-cell-menu-comment p {
+    max-height: 140px;
+
+    margin: 0;
+    padding: 10px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+
+/* ========================================
+   Дополнительные действия меню
+======================================== */
+
+.grades-cell-menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding-top: 6px;
+
+    border-top: 1px solid var(--border);
+}
+
+.grades-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 12px 10px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.grades-menu-button:hover {
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.grades-menu-button .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+.grades-menu-success {
+    color: var(--success);
+}
+
+.grades-menu-success:hover {
+    background: var(--success-background);
+
+    color: var(--success);
+}
+
+.grades-menu-danger {
+    color: var(--danger);
+}
+
+.grades-menu-danger:hover {
+    background: var(--danger-background);
+
+    color: var(--danger);
+}
+
+
+/* ========================================
+   Диалоговые окна
+======================================== */
+
+.grades-dialog {
+    box-sizing: border-box;
+
+    width: min(520px, calc(100% - 32px));
+
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    overflow: auto;
+}
+
+.grades-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+.grades-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+.grades-topics-dialog {
+    width: min(720px, calc(100% - 32px));
+}
+
+.grades-transfer-dialog {
+    width: min(760px, calc(100% - 32px));
+}
+
+
+/* ========================================
+   Заголовки диалоговых окон
+======================================== */
+
+.grades-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.grades-dialog-header > div {
+    min-width: 0;
+}
+
+.grades-dialog-header h2 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.grades-dialog-header p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-dialog-header .icon-button {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   Поиск тем дисциплины
+======================================== */
+
+.grades-topics-search {
+    flex: none;
+
+    width: 100%;
+    max-width: none;
+}
+
+
+/* ========================================
+   Список тем дисциплины
+======================================== */
+
+.grades-topics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    max-height: 50vh;
+    max-height: 50dvh;
+
+    overflow-y: auto;
+}
+
+.grades-topic-list-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: var(--surface-secondary);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.grades-topic-list-item:hover {
+    background: var(--surface-hover);
+
+    border-color: var(--accent);
+}
+
+.grades-topic-list-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    flex-shrink: 0;
+
+    padding: 6px;
+
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border-radius: var(--radius-small);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.grades-topic-list-information {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.grades-topic-list-information > strong {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-topic-list-information > span {
+    display: -webkit-box;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.grades-topic-list-item > .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   Информация о теме дисциплины
+======================================== */
+
+.grades-topic-information {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.grades-topic-information > span {
+    color: var(--accent-text);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.grades-topic-information > strong {
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-topic-information > p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-topic-information > p:empty {
+    display: none;
+}
+
+
+/* ========================================
+   Статистика отдельной темы
+======================================== */
+
+.grades-topic-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.grades-topic-statistics-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 14px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.grades-topic-statistics-item > span {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.grades-topic-statistics-item > strong {
+    color: var(--text);
+
+    font-size: 24px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#grades-topic-passed-count {
+    color: var(--success);
+}
+
+#grades-topic-debt-count {
+    color: var(--danger);
+}
+
+#grades-topic-pending-count {
+    color: var(--grades-changed-color);
+}
+
+
+/* ========================================
+   Форма редактирования комментария
+======================================== */
+
+#grades-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    margin: 0;
+}
+
+.grades-dialog .form-control {
+    width: 100%;
+    min-width: 0;
+}
+
+.grades-dialog textarea.form-control {
+    min-height: 120px;
+
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+#grades-comment-length {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Информация в диалоговых окнах
+======================================== */
+
+.grades-dialog-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: var(--accent-background);
+
+    color: var(--accent-text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.grades-dialog-notice > .nav-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.grades-dialog-notice p {
+    margin: 0;
+}
+
+.grades-dialog-notice p + p {
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   Кнопки диалоговых окон
+======================================== */
+
+.grades-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.grades-dialog-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.grades-comment-actions {
+    justify-content: space-between;
+}
+
+
+/* ========================================
+   Информация о переносе оценок
+======================================== */
+
+.grades-transfer-information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.grades-transfer-information > span {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+.grades-transfer-information > strong {
+    color: var(--accent-text);
+
+    font-size: 26px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Таблица переносимых оценок
+======================================== */
+
+.grades-transfer-table-wrapper {
+    width: 100%;
+
+    max-height: 320px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    overflow: auto;
+}
+
+.grades-transfer-table {
+    width: 100%;
+    min-width: 440px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    font-size: 13px;
+}
+
+.grades-transfer-table th,
+.grades-transfer-table td {
+    padding: 10px 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+.grades-transfer-table thead th {
+    position: sticky;
+    top: 0;
+
+    z-index: 1;
+
+    background: var(--surface-secondary);
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.grades-transfer-table tbody td {
+    color: var(--text);
+
+    overflow-wrap: anywhere;
+}
+
+.grades-transfer-table tbody tr:nth-child(even) {
+    background: var(--surface-secondary);
+}
+
+.grades-transfer-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+.grades-transfer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.grades-transfer-table th:last-child,
+.grades-transfer-table td:last-child {
+    width: 70px;
+
+    text-align: center;
+}
+
+.grades-transfer-table td:last-child {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   Подтверждение действий
+======================================== */
+
+.grades-transfer-confirmation,
+.grades-reset-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    color: var(--text);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.grades-transfer-confirmation input,
+.grades-reset-confirmation input {
+    margin-top: 3px;
+}
+
+
+/* ========================================
+   Информация об изменяемой оценке
+======================================== */
+
+.grades-record-information {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 16px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.grades-record-information > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.grades-record-information span {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.grades-record-information strong {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+#grades-reset-current-grade,
+#grades-reset-transferred-grade,
+#grades-delete-current-grade {
+    font-size: 20px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   Предупреждение об удалении оценки
+======================================== */
+
+.grades-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+}
+
+.grades-delete-warning .nav-icon {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.grades-delete-warning p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   Ошибки
+======================================== */
+
+.grades-error {
+    padding: 14px 16px;
+
+    background: var(--danger-background);
+
+    color: var(--danger);
+
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Состояние загрузки
+======================================== */
+
+.grades-table-wrapper[aria-busy="true"] {
+    cursor: progress;
+}
+
+.grades-page button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   Адаптация под небольшие экраны
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .grades-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grades-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grades-toolbar {
+        align-items: flex-start;
+    }
+
+    .grades-toolbar-actions {
+        gap: 12px;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .grades-page {
+        --grades-student-width: 230px;
+    }
+
+    .grades-panel {
+        padding: 20px;
+    }
+
+    .grades-search {
+        flex-basis: 100%;
+
+        max-width: none;
+    }
+
+    .grades-toolbar-actions {
+        width: 100%;
+    }
+
+    .grades-panel-header {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .grades-page {
+        --grades-number-width: 36px;
+        --grades-student-width: 200px;
+        --grades-topic-width: 44px;
+        --grades-statistics-width: 68px;
+
+        gap: 20px;
+    }
+
+    .grades-summary {
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .grades-statistics {
+        gap: 12px;
+    }
+
+    .grades-statistics-card {
+        padding: 16px;
+    }
+
+    .grades-statistics-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .grades-statistics-icon .nav-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .grades-statistics-information > strong {
+        font-size: 22px;
+    }
+
+    .grades-panel {
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .grades-panel-header h2 {
+        font-size: 18px;
+    }
+
+    .grades-table {
+        font-size: 12px;
+    }
+
+    .grades-table .grades-student-column {
+        padding: 8px;
+    }
+
+    .grades-legend {
+        padding: 16px;
+    }
+
+    .grades-legend-items {
+        gap: 12px 16px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .grades-page {
+        --grades-number-width: 30px;
+        --grades-student-width: 145px;
+        --grades-topic-width: 40px;
+        --grades-statistics-width: 58px;
+
+        gap: 16px;
+    }
+
+    .grades-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grades-summary-item > strong {
+        font-size: 16px;
+    }
+
+    .grades-statistics-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+
+        padding: 14px;
+    }
+
+    .grades-statistics-information > span {
+        font-size: 12px;
+    }
+
+    .grades-panel {
+        padding: 12px;
+    }
+
+    .grades-panel-actions {
+        width: 100%;
+    }
+
+    .grades-panel-actions .button {
+        justify-content: center;
+
+        width: 100%;
+    }
+
+    .grades-toolbar-actions {
+        gap: 12px;
+    }
+
+    .grades-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .grades-checkbox {
+        font-size: 12px;
+    }
+
+    .grades-table-wrapper {
+        max-height: 65vh;
+        max-height: 65dvh;
+    }
+
+    .grades-student-name {
+        font-size: 12px;
+    }
+
+    .grades-topic-number {
+        font-size: 12px;
+    }
+
+    .grades-cell-value {
+        font-size: 14px;
+    }
+
+    .grades-panel-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grades-notice {
+        padding: 12px;
+    }
+
+    .grades-dialog-content {
+        gap: 20px;
+
+        padding: 16px;
+    }
+
+    .grades-topic-list-item {
+        gap: 10px;
+
+        padding: 10px;
+    }
+
+    .grades-topic-list-number {
+        min-width: 34px;
+        min-height: 34px;
+
+        font-size: 13px;
+    }
+
+    .grades-topic-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .grades-topic-statistics-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .grades-dialog-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .grades-dialog-actions .button {
+        width: 100%;
+    }
+
+    .grades-dialog-actions-group {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   Ограничение анимаций
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .grades-page *,
+    .grades-page *::before,
+    .grades-page *::after {
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+}
