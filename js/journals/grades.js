@@ -1805,38 +1805,8 @@
         );
 
         setText(
-            "grades-active-students-count",
-            data.active_students_count
-        );
-
-        setText(
-            "grades-topics-count",
-            data.topics_count
-        );
-
-        setText(
             "grades-table-topics-count",
             data.topics_count
-        );
-
-        setText(
-            "grades-total-count",
-            data.grades_count
-        );
-
-        setText(
-            "grades-passed-count",
-            data.passed_count
-        );
-
-        setText(
-            "grades-debt-count",
-            data.debt_count
-        );
-
-        setText(
-            "grades-pending-transfer-count",
-            data.pending_transfer_count
         );
 
         setText(

@@ -54,6 +54,18 @@
 
                 </p>
 
+                <p class="grades-journal-information">
+
+                    <span id="grades-group-name">{{ journal.group_name }}</span>
+                    ·
+                    <span id="grades-year-name">{{ journal.year_name }}</span>
+                    ·
+                    <span id="grades-course-number">{{ journal.course_number }}</span> курс
+                    ·
+                    <span id="grades-semester">{{ journal.semester }}</span> семестр
+
+                </p>
+
             {% endif %}
 
         </div>
@@ -109,195 +121,6 @@
 
 
     {% if journal %}
-
-        <!-- Основная информация о журнале -->
-
-        <section class="card grades-summary">
-
-            <div class="grades-summary-item">
-
-                <span>Учебная группа</span>
-
-                <strong id="grades-group-name">
-
-                    {{ journal.group_name }}
-
-                </strong>
-
-            </div>
-
-            <div class="grades-summary-item">
-
-                <span>Учебный год</span>
-
-                <strong id="grades-year-name">
-
-                    {{ journal.year_name }}
-
-                </strong>
-
-            </div>
-
-            <div class="grades-summary-item">
-
-                <span>Курс</span>
-
-                <strong id="grades-course-number">
-
-                    {{ journal.course_number }}
-
-                </strong>
-
-            </div>
-
-            <div class="grades-summary-item">
-
-                <span>Семестр</span>
-
-                <strong id="grades-semester">
-
-                    {{ journal.semester }}
-
-                </strong>
-
-            </div>
-
-            <div class="grades-summary-item">
-
-                <span>Активные студенты</span>
-
-                <strong id="grades-active-students-count">
-
-                    {{ active_students_count }}
-
-                </strong>
-
-            </div>
-
-            <div class="grades-summary-item">
-
-                <span>Темы дисциплины</span>
-
-                <strong id="grades-topics-count">
-
-                    {{ topics_count }}
-
-                </strong>
-
-            </div>
-
-        </section>
-
-
-        <!-- Общая статистика успеваемости -->
-
-        <section class="grades-statistics">
-
-            <div class="card grades-statistics-card">
-
-                <div class="grades-statistics-icon grades-statistics-neutral">
-
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                        <rect x="4" y="3" width="16" height="18" rx="2"/>
-                        <path d="M8 8h8M8 12h8M8 16h5"/>
-                    </svg>
-
-                </div>
-
-                <div class="grades-statistics-information">
-
-                    <span>Выставлено оценок</span>
-
-                    <strong id="grades-total-count">
-
-                        {{ grades_count }}
-
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="card grades-statistics-card">
-
-                <div class="grades-statistics-icon grades-statistics-success">
-
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="m8 12 3 3 5-6"/>
-                    </svg>
-
-                </div>
-
-                <div class="grades-statistics-information">
-
-                    <span>Сдано работ</span>
-
-                    <strong id="grades-passed-count">
-
-                        {{ passed_count }}
-
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="card grades-statistics-card">
-
-                <div class="grades-statistics-icon grades-statistics-danger">
-
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 7v6M12 17h.01"/>
-                    </svg>
-
-                </div>
-
-                <div class="grades-statistics-information">
-
-                    <span>Задолженности</span>
-
-                    <strong id="grades-debt-count">
-
-                        {{ debt_count }}
-
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="card grades-statistics-card">
-
-                <div class="grades-statistics-icon grades-statistics-warning">
-
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 6v6l4 2"/>
-                    </svg>
-
-                </div>
-
-                <div class="grades-statistics-information">
-
-                    <span>Ожидают переноса</span>
-
-                    <strong id="grades-pending-transfer-count">
-
-                        {{ pending_transfer_count }}
-
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </section>
-
 
         <!-- Режим просмотра -->
 
@@ -397,13 +220,6 @@
                 <div>
 
                     <h2>Журнал успеваемости</h2>
-
-                    <p>
-
-                        Учёт результатов выполнения работ
-                        по темам дисциплины
-
-                    </p>
 
                 </div>
 
@@ -900,7 +716,7 @@
 
                     <strong id="grades-visible-students-count">
 
-                        {{ students_count }}
+                        {{ active_students_count }}
 
                     </strong>
 

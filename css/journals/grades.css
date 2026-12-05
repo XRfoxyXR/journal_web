@@ -77,6 +77,15 @@
     overflow-wrap: anywhere;
 }
 
+.grades-page .page-header .grades-journal-information {
+    margin-top: 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 .grades-page .page-actions {
     display: flex;
     align-items: center;
@@ -95,134 +104,6 @@
 .grades-page .page-actions .nav-icon {
     width: 18px;
     height: 18px;
-}
-
-
-/* ========================================
-   Основная информация о журнале
-======================================== */
-
-.grades-summary {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 20px;
-
-    padding: 20px 24px;
-}
-
-.grades-summary-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    min-width: 0;
-}
-
-.grades-summary-item > span {
-    color: var(--text-secondary);
-
-    font-size: 13px;
-
-    overflow-wrap: anywhere;
-}
-
-.grades-summary-item > strong {
-    color: var(--text);
-
-    font-size: 18px;
-    font-weight: 600;
-
-    font-variant-numeric: tabular-nums;
-
-    overflow-wrap: anywhere;
-}
-
-
-/* ========================================
-   Общая статистика успеваемости
-======================================== */
-
-.grades-statistics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.grades-statistics-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    min-width: 0;
-
-    padding: 20px;
-}
-
-.grades-statistics-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
-
-    flex-shrink: 0;
-
-    border-radius: var(--radius-small);
-}
-
-.grades-statistics-icon .nav-icon {
-    width: 24px;
-    height: 24px;
-}
-
-.grades-statistics-neutral {
-    background: var(--accent-background);
-
-    color: var(--accent-text);
-}
-
-.grades-statistics-success {
-    background: var(--success-background);
-
-    color: var(--success);
-}
-
-.grades-statistics-danger {
-    background: var(--danger-background);
-
-    color: var(--danger);
-}
-
-.grades-statistics-warning {
-    background: var(--grades-changed-background);
-
-    color: var(--grades-changed-color);
-}
-
-.grades-statistics-information {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-
-    min-width: 0;
-}
-
-.grades-statistics-information > span {
-    color: var(--text-secondary);
-
-    font-size: 13px;
-
-    overflow-wrap: anywhere;
-}
-
-.grades-statistics-information > strong {
-    color: var(--text);
-
-    font-size: 26px;
-    font-weight: 600;
-
-    font-variant-numeric: tabular-nums;
 }
 
 
@@ -305,21 +186,12 @@
 }
 
 .grades-panel-header h2 {
-    margin: 0 0 6px;
+    margin: 0;
 
     color: var(--text);
 
     font-size: 20px;
     font-weight: 600;
-}
-
-.grades-panel-header p {
-    margin: 0;
-
-    color: var(--text-secondary);
-
-    font-size: 14px;
-    line-height: 1.5;
 }
 
 .grades-panel-actions {
@@ -2273,14 +2145,6 @@
 
 @media (max-width: 1200px) {
 
-    .grades-summary {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .grades-statistics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .grades-toolbar {
         align-items: flex-start;
     }
@@ -2330,34 +2194,6 @@
         gap: 20px;
     }
 
-    .grades-summary {
-        gap: 16px;
-
-        padding: 16px;
-    }
-
-    .grades-statistics {
-        gap: 12px;
-    }
-
-    .grades-statistics-card {
-        padding: 16px;
-    }
-
-    .grades-statistics-icon {
-        width: 38px;
-        height: 38px;
-    }
-
-    .grades-statistics-icon .nav-icon {
-        width: 20px;
-        height: 20px;
-    }
-
-    .grades-statistics-information > strong {
-        font-size: 22px;
-    }
-
     .grades-panel {
         gap: 16px;
 
@@ -2396,26 +2232,6 @@
         --grades-statistics-width: 58px;
 
         gap: 16px;
-    }
-
-    .grades-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .grades-summary-item > strong {
-        font-size: 16px;
-    }
-
-    .grades-statistics-card {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-
-        padding: 14px;
-    }
-
-    .grades-statistics-information > span {
-        font-size: 12px;
     }
 
     .grades-panel {

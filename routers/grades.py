@@ -936,31 +936,17 @@ def prepare_grades_table(
 
     # подготовка статистики журнала
 
-    active_students = [
-        student
+    active_students_count = sum(
+        1
         for student in students
         if student["is_active"]
-    ]
+    )
 
     pending_transfer_count = sum(
         student["statistics"][
             "pending_transfer_count"
         ]
         for student in students
-    )
-
-    debt_count = sum(
-        student["statistics"][
-            "debt_count"
-        ]
-        for student in active_students
-    )
-
-    passed_count = sum(
-        student["statistics"][
-            "passed_count"
-        ]
-        for student in active_students
     )
 
 
@@ -992,21 +978,11 @@ def prepare_grades_table(
 
         "students_count": len(students),
 
-        "active_students_count": len(
-            active_students
-        ),
+        "active_students_count": active_students_count,
 
         "topics_count": len(topics),
 
-        "grades_count": len(
-            result["grades"]
-        ),
-
         "pending_transfer_count": pending_transfer_count,
-
-        "debt_count": debt_count,
-
-        "passed_count": passed_count,
 
         "can_edit": permissions["can_edit"],
 
@@ -1071,13 +1047,7 @@ async def grades_page(
 
         "topics_count": 0,
 
-        "grades_count": 0,
-
         "pending_transfer_count": 0,
-
-        "debt_count": 0,
-
-        "passed_count": 0,
 
         "can_edit": False,
 
