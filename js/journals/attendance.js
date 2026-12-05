@@ -27,10 +27,6 @@ const studentSearch = document.getElementById("attendance-student-search");
 
 const showInactive = document.getElementById("attendance-show-inactive");
 
-const scrollStart = document.getElementById("attendance-scroll-start");
-
-const scrollEnd = document.getElementById("attendance-scroll-end");
-
 
 /* ========================================
    Элементы таблицы
@@ -57,11 +53,6 @@ const visibleStudentsCount = document.getElementById(
 const studentsCount = document.getElementById(
     "attendance-students-count"
 );
-
-const tableLessonsCount = document.getElementById(
-    "attendance-table-lessons-count"
-);
-
 
 /* ========================================
    Состояние сохранения
@@ -1071,6 +1062,8 @@ function renderTableBody(data) {
                 "attendance-student-inactive"
             );
 
+            row.hidden = !showInactive.checked;
+
         }
 
 
@@ -1357,16 +1350,6 @@ function renderSummary(data) {
     setText(
         "attendance-semester",
         data.journal.semester
-    );
-
-    setText(
-        "attendance-active-students-count",
-        data.active_students_count
-    );
-
-    setText(
-        "attendance-lessons-count",
-        data.lessons_count
     );
 
     setText(
@@ -2829,36 +2812,6 @@ showInactive?.addEventListener("change", () => {
     closeMenus();
 
     filterStudents();
-
-});
-
-
-/* ========================================
-   Управление прокруткой таблицы
-======================================== */
-
-// переход к первому занятию
-
-scrollStart?.addEventListener("click", () => {
-
-    tableWrapper.scrollTo({
-        left: 0,
-
-        behavior: "auto"
-    });
-
-});
-
-
-// переход к последнему занятию
-
-scrollEnd?.addEventListener("click", () => {
-
-    tableWrapper.scrollTo({
-        left: tableWrapper.scrollWidth,
-
-        behavior: "auto"
-    });
 
 });
 

@@ -53,6 +53,18 @@
 
                 </p>
 
+                <p class="attendance-journal-information">
+
+                    <span id="attendance-group-name">{{ journal.group_name }}</span>
+                    ·
+                    <span id="attendance-year-name">{{ journal.year_name }}</span>
+                    ·
+                    <span id="attendance-course-number">{{ journal.course_number }}</span> курс
+                    ·
+                    <span id="attendance-semester">{{ journal.semester }}</span> семестр
+
+                </p>
+
             {% endif %}
 
         </div>
@@ -110,85 +122,6 @@
 
 
     {% if journal %}
-
-        <!-- Основная информация о журнале -->
-
-        <section class="card attendance-summary">
-
-            <div class="attendance-summary-item">
-
-                <span>Учебная группа</span>
-
-                <strong id="attendance-group-name">
-
-                    {{ journal.group_name }}
-
-                </strong>
-
-            </div>
-
-            <div class="attendance-summary-item">
-
-                <span>Учебный год</span>
-
-                <strong id="attendance-year-name">
-
-                    {{ journal.year_name }}
-
-                </strong>
-
-            </div>
-
-            <div class="attendance-summary-item">
-
-                <span>Курс</span>
-
-                <strong id="attendance-course-number">
-
-                    {{ journal.course_number }}
-
-                </strong>
-
-            </div>
-
-            <div class="attendance-summary-item">
-
-                <span>Семестр</span>
-
-                <strong id="attendance-semester">
-
-                    {{ journal.semester }}
-
-                </strong>
-
-            </div>
-
-            <div class="attendance-summary-item">
-
-                <span>Активные студенты</span>
-
-                <strong id="attendance-active-students-count">
-
-                    {{ active_students_count }}
-
-                </strong>
-
-            </div>
-
-            <div class="attendance-summary-item">
-
-                <span>Учебные занятия</span>
-
-                <strong id="attendance-lessons-count">
-
-                    {{ lessons_count }}
-
-                </strong>
-
-            </div>
-
-        </section>
-
 
         <!-- Режим просмотра -->
 
@@ -281,12 +214,6 @@
 
                     <h2>Журнал посещаемости</h2>
 
-                    <p>
-
-                        Учёт посещаемости учебных занятий
-
-                    </p>
-
                 </div>
 
                 <div class="attendance-panel-actions">
@@ -340,32 +267,6 @@
                         <span>Показать неактивных студентов</span>
 
                     </label>
-
-                    <button type="button"
-                            class="icon-button"
-                            id="attendance-scroll-start"
-                            title="К первому занятию"
-                            aria-label="К первому занятию">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="M5 5v14"/>
-                            <path d="m17 6-6 6 6 6"/>
-                        </svg>
-
-                    </button>
-
-                    <button type="button"
-                            class="icon-button"
-                            id="attendance-scroll-end"
-                            title="К последнему занятию"
-                            aria-label="К последнему занятию">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="M19 5v14"/>
-                            <path d="m7 6 6 6-6 6"/>
-                        </svg>
-
-                    </button>
 
                 </div>
 
@@ -707,7 +608,7 @@
 
                     <strong id="attendance-visible-students-count">
 
-                        {{ students_count }}
+                        {{ active_students_count }}
 
                     </strong>
 

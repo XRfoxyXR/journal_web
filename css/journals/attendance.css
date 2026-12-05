@@ -62,6 +62,15 @@
     overflow-wrap: anywhere;
 }
 
+.attendance-page .page-header .attendance-journal-information {
+    margin-top: 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 .attendance-page .page-actions {
     display: flex;
     align-items: center;
@@ -80,46 +89,6 @@
 .attendance-page .page-actions .nav-icon {
     width: 18px;
     height: 18px;
-}
-
-
-/* ========================================
-   Основная информация о журнале
-======================================== */
-
-.attendance-summary {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 20px;
-
-    padding: 20px 24px;
-}
-
-.attendance-summary-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    min-width: 0;
-}
-
-.attendance-summary-item > span {
-    color: var(--text-secondary);
-
-    font-size: 13px;
-
-    overflow-wrap: anywhere;
-}
-
-.attendance-summary-item > strong {
-    color: var(--text);
-
-    font-size: 18px;
-    font-weight: 600;
-
-    font-variant-numeric: tabular-nums;
-
-    overflow-wrap: anywhere;
 }
 
 
@@ -202,21 +171,12 @@
 }
 
 .attendance-panel-header h2 {
-    margin: 0 0 6px;
+    margin: 0;
 
     color: var(--text);
 
     font-size: 20px;
     font-weight: 600;
-}
-
-.attendance-panel-header p {
-    margin: 0;
-
-    color: var(--text-secondary);
-
-    font-size: 14px;
-    line-height: 1.5;
 }
 
 .attendance-panel-actions {
@@ -1634,10 +1594,6 @@
 
 @media (max-width: 1200px) {
 
-    .attendance-summary {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
     .attendance-toolbar {
         align-items: flex-start;
     }
@@ -1683,12 +1639,6 @@
         gap: 20px;
     }
 
-    .attendance-summary {
-        gap: 16px;
-
-        padding: 16px;
-    }
-
     .attendance-panel {
         gap: 16px;
 
@@ -1731,14 +1681,6 @@
         --attendance-statistics-width: 90px;
 
         gap: 16px;
-    }
-
-    .attendance-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .attendance-summary-item > strong {
-        font-size: 16px;
     }
 
     .attendance-panel {
