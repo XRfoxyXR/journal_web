@@ -852,10 +852,6 @@ def prepare_grades_table(
                 topic["id"]
             ),
 
-            "number_label": str(
-                topic["position"]
-            ).zfill(2),
-
             "can_edit": (
                 permissions["can_edit"]
                 and topic["id"] in permissions[

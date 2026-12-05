@@ -49,19 +49,11 @@
 
     const refreshButton = getElement("grades-refresh");
 
-    const topicsButton = getElement("grades-topics-button");
-
     const transferAllButton = getElement("grades-transfer-all-button");
 
     const studentSearch = getElement("grades-student-search");
 
-    const statusFilter = getElement("grades-status-filter");
-
     const showInactive = getElement("grades-show-inactive");
-
-    const scrollStart = getElement("grades-scroll-start");
-
-    const scrollEnd = getElement("grades-scroll-end");
 
 
     /* ========================================
@@ -123,41 +115,6 @@
     const resetCellButton = getElement("grades-reset-cell-button");
 
     const deleteCellButton = getElement("grades-delete-cell-button");
-
-
-    /* ========================================
-       Меню управления темой
-    ======================================== */
-
-    const topicMenu = getElement("grades-topic-menu");
-
-    const topicInformationButton = getElement(
-        "grades-topic-information-button"
-    );
-
-    const transferTopicButton = getElement(
-        "grades-transfer-topic-button"
-    );
-
-
-    /* ========================================
-       Диалог списка тем
-    ======================================== */
-
-    const topicsDialog = getElement("grades-topics-dialog");
-
-    const topicsSearch = getElement("grades-topics-search");
-
-    const topicsList = getElement("grades-topics-list");
-
-    const topicsEmpty = getElement("grades-topics-empty");
-
-
-    /* ========================================
-       Диалог информации о теме
-    ======================================== */
-
-    const topicDialog = getElement("grades-topic-dialog");
 
 
     /* ========================================
@@ -243,8 +200,6 @@
     let needsRefresh = false;
 
     let selectedCell = null;
-
-    let selectedTopic = null;
 
     let commentRecord = null;
 
@@ -630,34 +585,12 @@
 
             }
 
-            const listItems = topicsList.querySelectorAll(
-                ".grades-topic-list-item"
-            );
-
-            let description = "";
-
-            for (const item of listItems) {
-
-                if (item.dataset.topicId === topicId) {
-
-                    description = (
-                        item.dataset.topicDescription || ""
-                    );
-
-                    break;
-
-                }
-
-            }
-
             return {
                 id: topicId,
 
                 name: column.dataset.topicName,
 
                 position: column.dataset.topicPosition,
-
-                description: description,
 
                 element: column
             };
@@ -722,13 +655,9 @@
 
             statusName: cell.dataset.statusName,
 
-            transferStatus: cell.dataset.transferStatus,
-
             transferStatusName: cell.dataset.transferStatusName,
 
             hasGrade: cell.dataset.hasGrade === "true",
-
-            isDebt: cell.dataset.isDebt === "true",
 
             canEdit: cell.dataset.canEdit === "true",
 
@@ -845,12 +774,6 @@
 
         refreshButton.disabled = isBusy;
 
-        if (topicsButton) {
-
-            topicsButton.disabled = isBusy;
-
-        }
-
         if (transferAllButton) {
 
             transferAllButton.hidden = !canTransfer;
@@ -881,15 +804,6 @@
             for (const button of buttons) {
 
                 button.disabled = isBusy;
-
-                if (
-                    needsRefresh
-                    && button.dataset.action === "topic-menu"
-                ) {
-
-                    button.disabled = true;
-
-                }
 
             }
 
@@ -994,63 +908,6 @@
 
 
     /* ========================================
-       Фильтрация оценок
-    ======================================== */
-
-    function matchesStatus(cell, filter) {
-
-        const hasGrade = (
-            cell.dataset.hasGrade === "true"
-        );
-
-        const isDebt = (
-            cell.dataset.isDebt === "true"
-        );
-
-        const transferStatus = (
-            cell.dataset.transferStatus
-        );
-
-        switch (filter) {
-
-            case "debt":
-
-                return isDebt;
-
-            case "pending":
-
-                return (
-                    hasGrade
-                    && (
-                        transferStatus === "not_transferred"
-                        || transferStatus === "changed"
-                    )
-                );
-
-            case "transferred":
-
-                return (
-                    hasGrade
-                    && transferStatus === "transferred"
-                );
-
-            case "changed":
-
-                return (
-                    hasGrade
-                    && transferStatus === "changed"
-                );
-
-            default:
-
-                return true;
-
-        }
-
-    }
-
-
-    /* ========================================
        Поиск и фильтрация студентов
     ======================================== */
 
@@ -1065,8 +922,6 @@
         const query = normalizeSearch(
             studentSearch.value
         );
-
-        const filter = statusFilter.value;
 
         const includeInactive = showInactive.checked;
 
@@ -1093,44 +948,11 @@
                 || isActive
             );
 
-            const cells = row.querySelectorAll(
-                ".grades-cell"
-            );
-
-            let hasMatchingCells = (
-                filter === "all"
-            );
-
-
-            // фильтрация отдельных оценок
-
-            for (const cell of cells) {
-
-                const matches = matchesStatus(
-                    cell,
-                    filter
-                );
-
-                cell.classList.toggle(
-                    "grades-cell-filtered",
-                    !matches
-                );
-
-                if (matches) {
-
-                    hasMatchingCells = true;
-
-                }
-
-            }
-
-
             // определение видимости студента
 
             const visible = (
                 matchesSearch
                 && matchesActivity
-                && hasMatchingCells
             );
 
             row.hidden = !visible;
@@ -1248,64 +1070,18 @@
                 "grades-topic-header"
             );
 
-            const number = createElement(
-                "button",
-                "grades-topic-number",
-                topic.number_label
+            const name = createElement(
+                "span",
+                "grades-topic-name",
+                topic.name
             );
 
-            number.type = "button";
-
-            number.dataset.action = "topic-info";
-
-            number.dataset.topicId = topic.id;
-
-            number.setAttribute(
-                "aria-label",
-                `Тема ${topic.position}. ${topic.name}`
-            );
-
-            header.appendChild(number);
+            header.appendChild(name);
 
 
-            // управление оценками темы
+            // ограничение доступа к теме
 
-            if (data.can_transfer) {
-
-                const button = createElement(
-                    "button",
-                    "grades-topic-menu-button"
-                );
-
-                button.type = "button";
-
-                button.dataset.action = "topic-menu";
-
-                button.dataset.topicId = topic.id;
-
-                button.title = "Управление оценками темы";
-
-                button.setAttribute(
-                    "aria-label",
-                    `Управление оценками темы ${topic.name}`
-                );
-
-                button.setAttribute(
-                    "aria-haspopup",
-                    "dialog"
-                );
-
-                button.appendChild(
-                    createIcon([
-                        "M12 5h.01",
-                        "M12 12h.01",
-                        "M12 19h.01"
-                    ])
-                );
-
-                header.appendChild(button);
-
-            } else if (
+            if (
                 data.can_edit
                 && !topic.can_edit
             ) {
@@ -1404,18 +1180,12 @@
 
         cell.dataset.statusName = record.status_name;
 
-        cell.dataset.transferStatus = record.transfer_status;
-
         cell.dataset.transferStatusName = (
             record.transfer_status_name
         );
 
         cell.dataset.hasGrade = String(
             record.has_grade
-        );
-
-        cell.dataset.isDebt = String(
-            record.is_debt
         );
 
 
@@ -1689,96 +1459,6 @@
 
 
     /* ========================================
-       Формирование списка тем
-    ======================================== */
-
-    function renderTopicsList(topics) {
-
-        const fragment = document.createDocumentFragment();
-
-        for (const topic of topics) {
-
-            const button = createElement(
-                "button",
-                "grades-topic-list-item"
-            );
-
-            button.type = "button";
-
-            button.dataset.action = "select-topic";
-
-            button.dataset.topicId = topic.id;
-
-            button.dataset.topicName = topic.name;
-
-            button.dataset.topicPosition = topic.position;
-
-            button.dataset.topicDescription = (
-                topic.description || ""
-            );
-
-
-            // номер темы
-
-            const number = createElement(
-                "span",
-                "grades-topic-list-number",
-                topic.number_label
-            );
-
-
-            // информация о теме
-
-            const information = createElement(
-                "span",
-                "grades-topic-list-information"
-            );
-
-            const name = createElement(
-                "strong",
-                "",
-                topic.name
-            );
-
-            information.appendChild(name);
-
-            if (topic.description) {
-
-                const description = createElement(
-                    "span",
-                    "",
-                    topic.description
-                );
-
-                information.appendChild(description);
-
-            }
-
-
-            // иконка перехода
-
-            const icon = createIcon([
-                "m9 18 6-6-6-6"
-            ]);
-
-            button.append(
-                number,
-                information,
-                icon
-            );
-
-            fragment.appendChild(button);
-
-        }
-
-        topicsList.replaceChildren(fragment);
-
-        filterTopics();
-
-    }
-
-
-    /* ========================================
        Обновление основной информации
     ======================================== */
 
@@ -1911,8 +1591,6 @@
         renderTableHead(data);
 
         renderTableBody(data);
-
-        renderTopicsList(data.topics);
 
         renderSummary(data);
 
@@ -2328,8 +2006,6 @@
 
         cellMenu.hidden = true;
 
-        topicMenu.hidden = true;
-
         if (selectedCell) {
 
             selectedCell.element.classList.remove(
@@ -2339,8 +2015,6 @@
         }
 
         selectedCell = null;
-
-        selectedTopic = null;
 
         activeMenu = null;
 
@@ -2755,359 +2429,6 @@
 
 
     /* ========================================
-       Поиск тем дисциплины
-    ======================================== */
-
-    function filterTopics() {
-
-        const query = normalizeSearch(
-            topicsSearch.value
-        );
-
-        const items = topicsList.querySelectorAll(
-            ".grades-topic-list-item"
-        );
-
-        let visibleCount = 0;
-
-        for (const item of items) {
-
-            const name = normalizeSearch(
-                item.dataset.topicName
-            );
-
-            const position = normalizeSearch(
-                item.dataset.topicPosition
-            );
-
-            const description = normalizeSearch(
-                item.dataset.topicDescription
-            );
-
-            const matches = (
-                name.includes(query)
-                || position.includes(query)
-                || position.padStart(2, "0").includes(query)
-                || description.includes(query)
-            );
-
-            item.hidden = !matches;
-
-            if (matches) {
-
-                visibleCount++;
-
-            }
-
-        }
-
-        topicsEmpty.hidden = visibleCount !== 0;
-
-    }
-
-
-    /* ========================================
-       Открытие списка тем
-    ======================================== */
-
-    function openTopicsDialog() {
-
-        if (isBusy) {
-
-            return;
-
-        }
-
-        closeMenus();
-
-        topicsSearch.value = "";
-
-        filterTopics();
-
-        topicsDialog.showModal();
-
-        topicsSearch.focus();
-
-    }
-
-
-    /* ========================================
-       Прокрутка к выбранной теме
-    ======================================== */
-
-    function scrollToTopic(topicId) {
-
-        const topic = getTopic(topicId);
-
-        if (!topic) {
-
-            return;
-
-        }
-
-        const numberColumn = tableHead.querySelector(
-            ".grades-number-column"
-        );
-
-        const studentColumn = tableHead.querySelector(
-            ".grades-student-column"
-        );
-
-        const fixedWidth = (
-            numberColumn.getBoundingClientRect().width
-            + studentColumn.getBoundingClientRect().width
-        );
-
-        const wrapperRect = (
-            tableWrapper.getBoundingClientRect()
-        );
-
-        const topicRect = (
-            topic.element.getBoundingClientRect()
-        );
-
-        tableWrapper.scrollLeft += (
-            topicRect.left
-            - wrapperRect.left
-            - fixedWidth
-        );
-
-        const button = topic.element.querySelector(
-            ".grades-topic-number"
-        );
-
-        if (button) {
-
-            button.focus({
-                preventScroll: true
-            });
-
-        }
-
-    }
-
-
-    /* ========================================
-       Получение статистики темы
-    ======================================== */
-
-    function getTopicStatistics(topicId) {
-
-        const statistics = {
-            passedCount: 0,
-
-            debtCount: 0,
-
-            pendingCount: 0
-        };
-
-        if (!tableBody) {
-
-            return statistics;
-
-        }
-
-        const rows = tableBody.querySelectorAll(
-            ".grades-student-row"
-        );
-
-        for (const row of rows) {
-
-            const isActive = (
-                row.dataset.isActive === "true"
-            );
-
-            const cells = row.querySelectorAll(
-                ".grades-cell"
-            );
-
-            for (const cell of cells) {
-
-                if (
-                    cell.dataset.topicId !== topicId
-                ) {
-
-                    continue;
-
-                }
-
-
-                // задолженности и сданные работы
-                // учитываются только для активных студентов
-
-                if (isActive) {
-
-                    if (cell.dataset.isDebt === "true") {
-
-                        statistics.debtCount++;
-
-                    } else if (
-                        cell.dataset.hasGrade === "true"
-                    ) {
-
-                        statistics.passedCount++;
-
-                    }
-
-                }
-
-
-                // ожидающие переноса оценки
-                // учитываются для всех студентов
-
-                if (
-                    cell.dataset.transferStatus === "not_transferred"
-                    || cell.dataset.transferStatus === "changed"
-                ) {
-
-                    statistics.pendingCount++;
-
-                }
-
-            }
-
-        }
-
-        return statistics;
-
-    }
-
-
-    /* ========================================
-       Открытие информации о теме
-    ======================================== */
-
-    function openTopicDialog(topicId) {
-
-        if (isBusy) {
-
-            return;
-
-        }
-
-        const topic = getTopic(topicId);
-
-        if (!topic) {
-
-            return;
-
-        }
-
-        const statistics = getTopicStatistics(
-            topicId
-        );
-
-        closeMenus();
-
-        if (topicsDialog.open) {
-
-            topicsDialog.close();
-
-        }
-
-        setText(
-            "grades-topic-position",
-            `Тема № ${topic.position}`
-        );
-
-        setText(
-            "grades-topic-name",
-            topic.name
-        );
-
-        setText(
-            "grades-topic-description",
-            topic.description
-        );
-
-        setText(
-            "grades-topic-passed-count",
-            statistics.passedCount
-        );
-
-        setText(
-            "grades-topic-debt-count",
-            statistics.debtCount
-        );
-
-        setText(
-            "grades-topic-pending-count",
-            statistics.pendingCount
-        );
-
-        topicDialog.showModal();
-
-    }
-
-
-    /* ========================================
-       Меню управления темой
-    ======================================== */
-
-    function openTopicMenu(button) {
-
-        if (
-            !canTransfer
-            || isBusy
-            || needsRefresh
-        ) {
-
-            return;
-
-        }
-
-        if (activeMenuAnchor === button) {
-
-            closeMenus(true);
-
-            return;
-
-        }
-
-        const topic = getTopic(
-            button.dataset.topicId
-        );
-
-        if (!topic) {
-
-            return;
-
-        }
-
-        closeMenus();
-
-        selectedTopic = topic;
-
-        const statistics = getTopicStatistics(
-            topic.id
-        );
-
-        setText(
-            "grades-topic-menu-name",
-
-            `${topic.position}. ${topic.name}`
-        );
-
-        setText(
-            "grades-topic-menu-information",
-
-            `Ожидают переноса: `
-            + statistics.pendingCount
-        );
-
-        transferTopicButton.disabled = (
-            getPendingRecords(topic.id).length === 0
-        );
-
-        openMenu(
-            topicMenu,
-            button
-        );
-
-    }
-
-
-    /* ========================================
        Редактирование комментариев
     ======================================== */
 
@@ -3270,7 +2591,7 @@
        Получение оценок для переноса
     ======================================== */
 
-    function getPendingRecords(topicId = null) {
+    function getPendingRecords() {
 
         const records = [];
 
@@ -3288,15 +2609,6 @@
         );
 
         for (const cell of cells) {
-
-            if (
-                topicId !== null
-                && cell.dataset.topicId !== topicId
-            ) {
-
-                continue;
-
-            }
 
             const record = getCellRecord(cell);
 
@@ -3484,37 +2796,6 @@
             `${record.studentName} — `
             + `${record.topicPosition}. `
             + record.topicName
-
-        );
-
-    }
-
-
-    /* ========================================
-       Подтверждение переноса темы
-    ======================================== */
-
-    function openTopicTransferDialog() {
-
-        if (!selectedTopic) {
-
-            return;
-
-        }
-
-        const topic = selectedTopic;
-
-        const records = getPendingRecords(
-            topic.id
-        );
-
-        openTransferDialog(
-
-            records,
-
-            `Подтверждение переноса оценок по теме `
-            + `«${topic.position}. ${topic.name}». `
-            + "Учитываются все студенты, включая скрытых."
 
         );
 
@@ -3854,20 +3135,6 @@
 
                 break;
 
-            case "topic-info":
-
-                openTopicDialog(
-                    button.dataset.topicId
-                );
-
-                break;
-
-            case "topic-menu":
-
-                openTopicMenu(button);
-
-                break;
-
         }
 
     });
@@ -3917,73 +3184,6 @@
         "click",
         openDeleteDialog
     );
-
-
-    /* ========================================
-       Обработчики меню темы
-    ======================================== */
-
-    topicInformationButton.addEventListener(
-        "click",
-
-        () => {
-
-            if (!selectedTopic) {
-
-                return;
-
-            }
-
-            openTopicDialog(
-                selectedTopic.id
-            );
-
-        }
-
-    );
-
-    transferTopicButton.addEventListener(
-        "click",
-        openTopicTransferDialog
-    );
-
-
-    /* ========================================
-       Обработчики списка тем
-    ======================================== */
-
-    topicsButton?.addEventListener(
-        "click",
-        openTopicsDialog
-    );
-
-    topicsSearch.addEventListener(
-        "input",
-        filterTopics
-    );
-
-    topicsList.addEventListener("click", event => {
-
-        const button = event.target.closest(
-            ".grades-topic-list-item"
-        );
-
-        if (
-            !button
-            || isBusy
-        ) {
-
-            return;
-
-        }
-
-        const topicId = button.dataset.topicId;
-
-        topicsDialog.close();
-
-        scrollToTopic(topicId);
-
-    });
 
 
     /* ========================================
@@ -4098,10 +3298,6 @@
     // запрет закрытия во время сохранения
 
     for (const dialog of [
-
-        topicsDialog,
-
-        topicDialog,
 
         commentDialog,
 
@@ -4258,53 +3454,11 @@
 
     });
 
-    statusFilter?.addEventListener("change", () => {
-
-        closeMenus();
-
-        filterStudents();
-
-    });
-
     showInactive?.addEventListener("change", () => {
 
         closeMenus();
 
         filterStudents();
-
-    });
-
-
-    /* ========================================
-       Управление прокруткой таблицы
-    ======================================== */
-
-    // переход к первой теме
-
-    scrollStart?.addEventListener("click", () => {
-
-        tableWrapper.scrollTo({
-
-            left: 0,
-
-            behavior: "auto"
-
-        });
-
-    });
-
-
-    // переход к последней теме
-
-    scrollEnd?.addEventListener("click", () => {
-
-        tableWrapper.scrollTo({
-
-            left: tableWrapper.scrollWidth,
-
-            behavior: "auto"
-
-        });
 
     });
 

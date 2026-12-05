@@ -226,19 +226,6 @@
                 <div class="grades-panel-actions">
 
                     <button type="button"
-                            class="button button-secondary"
-                            id="grades-topics-button">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="M8 6h13M8 12h13M8 18h13"/>
-                            <path d="M3 6h.01M3 12h.01M3 18h.01"/>
-                        </svg>
-
-                        <span>Темы</span>
-
-                    </button>
-
-                    <button type="button"
                             class="button button-primary"
                             id="grades-transfer-all-button"
                             {% if not can_transfer %}hidden{% endif %}
@@ -280,46 +267,6 @@
 
                 <div class="grades-toolbar-actions">
 
-                    <div class="grades-filter">
-
-                        <select class="form-control"
-                                id="grades-status-filter"
-                                aria-label="Фильтр оценок">
-
-                            <option value="all">
-
-                                Все оценки
-
-                            </option>
-
-                            <option value="debt">
-
-                                Задолженности
-
-                            </option>
-
-                            <option value="pending">
-
-                                Ожидают переноса
-
-                            </option>
-
-                            <option value="transferred">
-
-                                Перенесённые
-
-                            </option>
-
-                            <option value="changed">
-
-                                Изменённые после переноса
-
-                            </option>
-
-                        </select>
-
-                    </div>
-
                     <label class="grades-checkbox">
 
                         <input type="checkbox"
@@ -328,32 +275,6 @@
                         <span>Показать неактивных студентов</span>
 
                     </label>
-
-                    <button type="button"
-                            class="icon-button"
-                            id="grades-scroll-start"
-                            title="К первой теме"
-                            aria-label="К первой теме">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="M5 5v14"/>
-                            <path d="m17 6-6 6 6 6"/>
-                        </svg>
-
-                    </button>
-
-                    <button type="button"
-                            class="icon-button"
-                            id="grades-scroll-end"
-                            title="К последней теме"
-                            aria-label="К последней теме">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="M19 5v14"/>
-                            <path d="m7 6 6 6-6 6"/>
-                        </svg>
-
-                    </button>
 
                 </div>
 
@@ -432,35 +353,13 @@
 
                                     <div class="grades-topic-header">
 
-                                        <button type="button"
-                                                class="grades-topic-number"
-                                                data-action="topic-info"
-                                                data-topic-id="{{ topic.id }}"
-                                                aria-label="Тема {{ topic.position }}. {{ topic.name }}">
+                                        <span class="grades-topic-name">
 
-                                            {{ topic.number_label }}
+                                            {{ topic.name }}
 
-                                        </button>
+                                        </span>
 
-                                        {% if can_transfer %}
-
-                                            <button type="button"
-                                                    class="grades-topic-menu-button"
-                                                    data-action="topic-menu"
-                                                    data-topic-id="{{ topic.id }}"
-                                                    title="Управление оценками темы"
-                                                    aria-label="Управление оценками темы {{ topic.name }}"
-                                                    aria-haspopup="dialog">
-
-                                                <svg class="nav-icon" viewBox="0 0 24 24">
-                                                    <circle cx="12" cy="5" r="1"/>
-                                                    <circle cx="12" cy="12" r="1"/>
-                                                    <circle cx="12" cy="19" r="1"/>
-                                                </svg>
-
-                                            </button>
-
-                                        {% elif can_edit and not topic.can_edit %}
+                                        {% if can_edit and not topic.can_edit %}
 
                                             <span class="grades-topic-lock"
                                                   title="Редактирование темы недоступно">
@@ -561,10 +460,8 @@
                                         data-transferred-grade="{{ cell.transferred_grade if cell.transferred_grade is not none else '' }}"
                                         data-status="{{ cell.status }}"
                                         data-status-name="{{ cell.status_name }}"
-                                        data-transfer-status="{{ cell.transfer_status }}"
                                         data-transfer-status-name="{{ cell.transfer_status_name }}"
                                         data-has-grade="{{ 'true' if cell.has_grade else 'false' }}"
-                                        data-is-debt="{{ 'true' if cell.is_debt else 'false' }}"
                                         data-can-edit="{{ 'true' if cell.can_edit else 'false' }}"
                                         data-can-comment="{{ 'true' if cell.can_comment else 'false' }}"
                                         data-can-delete="{{ 'true' if cell.can_delete else 'false' }}"
@@ -1058,323 +955,6 @@
     </div>
 
 
-    <!-- Меню управления темой -->
-
-    <div class="grades-topic-menu"
-         id="grades-topic-menu"
-         role="dialog"
-         aria-label="Управление оценками темы"
-         hidden>
-
-        <header class="grades-topic-menu-header">
-
-            <strong id="grades-topic-menu-name">
-
-                Тема дисциплины
-
-            </strong>
-
-            <span id="grades-topic-menu-information">
-
-            </span>
-
-        </header>
-
-        <button type="button"
-                class="grades-menu-button"
-                id="grades-topic-information-button">
-
-            <svg class="nav-icon" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 11v5M12 7h.01"/>
-            </svg>
-
-            <span>Информация о теме</span>
-
-        </button>
-
-        <button type="button"
-                class="grades-menu-button grades-menu-success"
-                id="grades-transfer-topic-button">
-
-            <svg class="nav-icon" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="m8 12 3 3 5-6"/>
-            </svg>
-
-            <span>Подтвердить перенос темы</span>
-
-        </button>
-
-    </div>
-
-
-    <!-- Диалог списка тем -->
-
-    <dialog class="grades-dialog grades-topics-dialog"
-            id="grades-topics-dialog"
-            aria-labelledby="grades-topics-title">
-
-        <div class="grades-dialog-content">
-
-            <header class="grades-dialog-header">
-
-                <div>
-
-                    <h2 id="grades-topics-title">
-
-                        Темы дисциплины
-
-                    </h2>
-
-                    <p>
-
-                        Список тем текущего учебного журнала.
-
-                    </p>
-
-                </div>
-
-                <button type="button"
-                        class="icon-button"
-                        data-close-dialog="grades-topics-dialog"
-                        aria-label="Закрыть">
-
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                        <path d="m6 6 12 12M18 6 6 18"/>
-                    </svg>
-
-                </button>
-
-            </header>
-
-
-            <!-- Поиск темы -->
-
-            <div class="grades-search grades-topics-search">
-
-                <svg class="nav-icon" viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7"/>
-                    <path d="m20 20-4-4"/>
-                </svg>
-
-                <input type="search"
-                       class="form-control"
-                       id="grades-topics-search"
-                       placeholder="Поиск темы"
-                       aria-label="Поиск темы"
-                       autocomplete="off">
-
-            </div>
-
-
-            <!-- Список тем -->
-
-            <div class="grades-topics-list"
-                 id="grades-topics-list">
-
-                {% for topic in topics %}
-
-                    <button type="button"
-                            class="grades-topic-list-item"
-                            data-action="select-topic"
-                            data-topic-id="{{ topic.id }}"
-                            data-topic-name="{{ topic.name }}"
-                            data-topic-position="{{ topic.position }}"
-                            data-topic-description="{{ topic.description or '' }}">
-
-                        <span class="grades-topic-list-number">
-
-                            {{ topic.number_label }}
-
-                        </span>
-
-                        <span class="grades-topic-list-information">
-
-                            <strong>
-
-                                {{ topic.name }}
-
-                            </strong>
-
-                            {% if topic.description %}
-
-                                <span>
-
-                                    {{ topic.description }}
-
-                                </span>
-
-                            {% endif %}
-
-                        </span>
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="m9 18 6-6-6-6"/>
-                        </svg>
-
-                    </button>
-
-                {% endfor %}
-
-            </div>
-
-
-            <!-- Отсутствие тем -->
-
-            <div class="grades-empty"
-                 id="grades-topics-empty"
-                 {% if topics %}hidden{% endif %}>
-
-                <h3>Темы отсутствуют</h3>
-
-                <p>
-
-                    Нет тем, соответствующих параметрам поиска.
-
-                </p>
-
-            </div>
-
-
-            <footer class="grades-dialog-actions">
-
-                <button type="button"
-                        class="button button-secondary"
-                        data-close-dialog="grades-topics-dialog">
-
-                    Закрыть
-
-                </button>
-
-            </footer>
-
-        </div>
-
-    </dialog>
-
-
-    <!-- Диалог информации о теме -->
-
-    <dialog class="grades-dialog"
-            id="grades-topic-dialog"
-            aria-labelledby="grades-topic-title">
-
-        <div class="grades-dialog-content">
-
-            <header class="grades-dialog-header">
-
-                <div>
-
-                    <h2 id="grades-topic-title">
-
-                        Информация о теме
-
-                    </h2>
-
-                    <p>
-
-                        Тема текущей учебной дисциплины.
-
-                    </p>
-
-                </div>
-
-                <button type="button"
-                        class="icon-button"
-                        data-close-dialog="grades-topic-dialog"
-                        aria-label="Закрыть">
-
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                        <path d="m6 6 12 12M18 6 6 18"/>
-                    </svg>
-
-                </button>
-
-            </header>
-
-
-            <!-- Название темы -->
-
-            <div class="grades-topic-information">
-
-                <span id="grades-topic-position">
-
-                    Тема №
-
-                </span>
-
-                <strong id="grades-topic-name">
-
-                </strong>
-
-                <p id="grades-topic-description">
-
-                </p>
-
-            </div>
-
-
-            <!-- Статистика темы -->
-
-            <div class="grades-topic-statistics">
-
-                <div class="grades-topic-statistics-item">
-
-                    <span>Сдано работ</span>
-
-                    <strong id="grades-topic-passed-count">
-
-                        0
-
-                    </strong>
-
-                </div>
-
-                <div class="grades-topic-statistics-item">
-
-                    <span>Задолженности</span>
-
-                    <strong id="grades-topic-debt-count">
-
-                        0
-
-                    </strong>
-
-                </div>
-
-                <div class="grades-topic-statistics-item">
-
-                    <span>Ожидают переноса</span>
-
-                    <strong id="grades-topic-pending-count">
-
-                        0
-
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <footer class="grades-dialog-actions">
-
-                <button type="button"
-                        class="button button-secondary"
-                        data-close-dialog="grades-topic-dialog">
-
-                    Закрыть
-
-                </button>
-
-            </footer>
-
-        </div>
-
-    </dialog>
-
-
     <!-- Диалог редактирования комментария -->
 
     <dialog class="grades-dialog"
@@ -1627,8 +1207,8 @@
                     За одну операцию можно подтвердить перенос
                     не более {{ max_records }} оценок.
 
-                    Выберите меньшее количество оценок,
-                    например отдельную тему.
+                    Подтверждайте перенос отдельных оценок,
+                    пока количество ожидающих переноса не уменьшится.
 
                 </p>
 
