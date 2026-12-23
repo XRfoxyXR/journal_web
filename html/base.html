@@ -73,42 +73,6 @@
                     <span>Журналы</span>
                 </a>
 
-                {% if 'admin' in roles or 'teacher' in roles or 'group' in roles %}
-
-                    <a href="/assessments"
-                       class="sidebar-link{% if current_path.startswith('/assessments') %} active{% endif %}"
-                       title="Аттестации">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <rect x="5" y="4" width="14" height="18" rx="2"/>
-                            <rect x="9" y="2" width="6" height="4" rx="1"/>
-                            <path d="m9 12 2 2 4-4"/>
-                            <path d="M9 18h6"/>
-                        </svg>
-
-                        <span>Аттестации</span>
-                    </a>
-
-                {% endif %}
-
-                {% if 'admin' in roles or 'teacher' in roles %}
-
-                    <a href="/reports"
-                       class="sidebar-link{% if current_path.startswith('/reports') %} active{% endif %}"
-                       title="Отчётность">
-
-                        <svg class="nav-icon" viewBox="0 0 24 24">
-                            <path d="M3 3v18h18"/>
-                            <path d="M8 16v-5"/>
-                            <path d="M13 16V7"/>
-                            <path d="M18 16V4"/>
-                        </svg>
-
-                        <span>Отчётность</span>
-                    </a>
-
-                {% endif %}
-
                 {% if 'admin' in roles %}
 
                     <div class="sidebar-divider"></div>

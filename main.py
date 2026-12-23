@@ -19,7 +19,6 @@ from routers.topics import router as topics_router
 from routers.journals import router as journals_router
 from routers.access import router as access_router
 from routers.user_journals import router as user_journals_router
-from routers.attendance import router as attendance_router
 from routers.grades import router as grades_router
 
 
@@ -59,7 +58,6 @@ app.include_router(topics_router)
 app.include_router(journals_router)
 app.include_router(access_router)
 app.include_router(user_journals_router)
-app.include_router(attendance_router)
 app.include_router(grades_router)
 
 # подключение статических файлов: CSS, JavaScript и Files
